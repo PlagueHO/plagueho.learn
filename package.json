@@ -21,10 +21,10 @@
     "test:lab-scripts": "node --test scripts/generate-vitepress-labs.test.mjs scripts/lab-task-lists.test.mjs scripts/validate-lab-frontmatter.test.mjs"
   },
   "devDependencies": {
-    "@slidev/cli": "^53.1.0",
+    "@slidev/cli": "^53.2.0",
     "@slidev/theme-default": "^0.25.0",
     "@slidev/theme-seriph": "^0.25.0",
-    "markdownlint-cli2": "^0.24.0",
+    "markdownlint-cli2": "^0.24.2",
     "medium-zoom": "^1.1.2",
     "vitepress": "^1.6.4"
   },
