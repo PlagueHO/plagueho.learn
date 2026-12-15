@@ -61,6 +61,43 @@ setupAmplification(deck);
 setupReadiness(deck);
 setupOperatingModel(deck);
 
+function setupDesignThinkingClip() {
+  if (new URLSearchParams(window.location.search).has('receiver') || deck.isPrintView()) return;
+
+  const slide = document.querySelector('#design-thinking');
+  const button = slide.querySelector('[data-max-power]');
+  const player = slide.querySelector('#max-power-player');
+  const openLabel = button.textContent;
+  function closeClip() {
+    player.replaceChildren();
+    player.hidden = true;
+    button.textContent = openLabel;
+    button.setAttribute('aria-expanded', 'false');
+  }
+
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    if (deck.getCurrentSlide() !== slide || deck.isOverview() || deck.isPaused()) return;
+    if (!player.hidden) {
+      closeClip();
+      return;
+    }
+
+    const frame = document.createElement('iframe');
+    frame.title = 'The Max Power Way on YouTube';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.src = 'https://www.youtube.com/embed/7P0JM3h7IQk';
+    player.append(frame);
+    player.hidden = false;
+    button.textContent = 'Close Max Power clip';
+    button.setAttribute('aria-expanded', 'true');
+  });
+  for (const event of ['slidechanged', 'overviewshown', 'paused']) deck.on(event, closeClip);
+  for (const event of ['beforeprint', 'pagehide']) window.addEventListener(event, closeClip);
+}
+
+setupDesignThinkingClip();
+
 let speakerWindow = null;
 let stopSpeakerWindowTracking = null;
 let notesPanel = null;

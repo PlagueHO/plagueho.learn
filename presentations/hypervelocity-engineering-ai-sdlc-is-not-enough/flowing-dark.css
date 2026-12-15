@@ -90,15 +90,13 @@
 :root[data-theme="flowing-dark"] #lifecycle-ai .tooling-ribbon {
   background: linear-gradient(90deg, var(--purple-tint), #19392f 52%, var(--warm-tint));
 }
-:root[data-theme="flowing-dark"] :is(
-  #lifecycle-ai .tooling-mark-note, #lifecycle-example .context-core.tone-teal
-) { color: #83d6be; stroke: #83d6be; }
+:root[data-theme="flowing-dark"] #lifecycle-ai .tooling-mark-note { color: #83d6be; stroke: #83d6be; }
+:root[data-theme="flowing-dark"] #lifecycle-example .context-core.tone-teal { stroke: #83d6be; }
 :root[data-theme="flowing-dark"] #lifecycle-example .context-guess { color: var(--warm-ink); }
 :root[data-theme="flowing-dark"] #lifecycle-example .context-ribbon.tone-warm { stroke: var(--warm-tint); }
 :root[data-theme="flowing-dark"] #lifecycle-example .context-ribbon.tone-teal { stroke: #19392f; }
 :root[data-theme="flowing-dark"] :is(
-  #team-support .team-hub-icon .ico, #team-support .team-hub strong,
-  #outcome-measures .outcome-act strong
+  #team-support .team-hub-icon .ico, #team-support .team-hub strong, #outcome-measures .outcome-act strong
 ) { color: var(--purple); }
 :root[data-theme="flowing-dark"] :is(
   #framework-toolkit .framework-chip, #framework-toolkit .framework-chip .ico,

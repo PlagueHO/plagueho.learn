@@ -5,13 +5,13 @@
   "type": "module",
   "presentation": {
     "title": "Hypervelocity Engineering - Why adding AI to the SDLC is not enough",
-    "info": "An engineering operating model for technical leaders and senior engineers, with a practical HVE-Core starter guide. Three 30-minute parts total 90 minutes, including demos. Unplanned Q&A is separate.",
+    "info": "An engineering operating model for technical leaders and senior engineers, with a practical HVE-Core starter guide. The 18-minute introduction, 30-minute practitioner guide, and 30-minute demo total 78 minutes, including demos. Unplanned Q&A is separate.",
     "tags": [
       "Hypervelocity Engineering",
       "AI",
       "HVE-Core"
     ],
-    "duration": 90
+    "duration": 78
   },
   "scripts": {
     "build": "node build.mjs",

@@ -53,8 +53,13 @@ export function createSchedule(slides) {
   let total = 0;
   const parts = [];
   const entries = slides.map(slide => {
-    const duration = Number(slide.getAttribute('data-timing'));
+    const timing = slide.getAttribute('data-timing');
     const part = slide.getAttribute('data-part');
+    if (part === 'appendix') {
+      if (timing !== null) throw new Error(`Appendix slide ${slide.id} must not have a data-timing value.`);
+      return { slide, start: total, end: total, duration: 0, part: null };
+    }
+    const duration = Number(timing);
     if (!Number.isFinite(duration) || duration <= 0) {
       throw new Error(`Slide ${slide.id} needs a positive data-timing value. Edit slide-meta.mjs and rebuild.`);
     }
@@ -70,6 +75,7 @@ export function createSchedule(slides) {
     total = entry.end;
     return entry;
   });
+  if (!parts.length) throw new Error('No scheduled slides are available for the timing plan.');
   return { entries, parts, total };
 }
 
@@ -78,14 +84,13 @@ export function timingStatus(schedule, index, elapsed) {
   if (!entry) throw new Error(`Slide index ${index} is outside the timing plan.`);
   if (!Number.isFinite(elapsed) || elapsed < 0) throw new Error('Elapsed time must be a non-negative number.');
   const percentage = (time, total) => Math.max(0, Math.min(100, time / total * 100));
-  const pace = elapsed < entry.start - 30 ? 'Ahead / Slow down'
-    : elapsed > entry.end + 30 ? 'Behind / Speed up' : 'On time';
   return {
     ...entry,
     elapsed,
-    pace,
+    pace: !entry.part ? null : elapsed < entry.start - 30 ? 'Ahead / Slow down'
+      : elapsed > entry.end + 30 ? 'Behind / Speed up' : 'On time',
     totalProgress: percentage(elapsed, schedule.total),
-    partProgress: percentage(elapsed - entry.part.start, entry.part.duration),
+    partProgress: entry.part ? percentage(elapsed - entry.part.start, entry.part.duration) : null,
     overrun: Math.max(0, elapsed - schedule.total),
   };
 }
@@ -269,29 +274,33 @@ export function setupSpeakerTiming(deck, view = window) {
     try {
       const index = deck.getSlides().indexOf(currentSlide);
       const state = timingStatus(schedule, index, timer.elapsed());
+      const { part } = state;
+      const countdown = part ? slideCountdown(state.duration, state.elapsed, entered) : null;
+      const notScheduled = 'Not scheduled';
       const write = (name, value) => output(panel, `[data-time="${name}"]`, value);
       write('elapsed', formatTiming(state.elapsed));
       const clock = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       write('clock', clock);
-      write('part', `${state.part.name} (${formatTiming(state.part.duration)})`);
-      write('part-number', `Part ${schedule.parts.indexOf(state.part) + 1}/${schedule.parts.length}`);
-      for (const name of ['duration', 'start', 'end']) write(name, formatTiming(state[name]));
-      for (const name of ['part', 'total']) {
-        const value = state[`${name}Progress`];
-        panel.querySelector(`[data-time="${name}-progress"]`).value = value;
-      }
-      write('part-percent', `${state.partProgress.toFixed(1)}%`);
+      write('part', part ? `${part.name} (${formatTiming(part.duration)})` : 'Appendix');
+      write('part-number', part ? `Part ${schedule.parts.indexOf(part) + 1}/${schedule.parts.length}` : 'Appendix');
+      for (const name of ['duration', 'start', 'end']) write(name, part ? formatTiming(state[name]) : notScheduled);
+      panel.querySelector('[data-time="total-progress"]').value = state.totalProgress;
+      const partProgress = panel.querySelector('[data-time="part-progress"]');
+      partProgress.hidden = !part;
+      partProgress.value = state.partProgress ?? 0;
+      write('part-percent', part ? `${state.partProgress.toFixed(1)}%` : '');
       write('total-duration', formatTiming(schedule.total));
-      const countdown = slideCountdown(state.duration, state.elapsed, entered);
       output(notesHeader, '[data-slide="position"]', `Slide ${index + 1} / ${schedule.entries.length}`);
-      output(notesHeader, '[data-slide="duration"]', formatSlideDuration(state.duration));
-      output(notesHeader, '[data-slide="countdown"]', formatTiming(Math.ceil(countdown.remaining)));
+      output(notesHeader, '[data-slide="duration"]', part ? formatSlideDuration(state.duration) : notScheduled);
+      output(notesHeader, '[data-slide="countdown"]', countdown ? formatTiming(Math.ceil(countdown.remaining)) : '');
+      notesHeader.querySelector('.hve-slide-remaining').hidden = !part;
       output(notesHeader, '[data-slide="cue"]', timer.paused ? 'Timer paused'
-        : countdown.urgent ? '10 seconds or less remaining' : '');
-      notesHeader.dataset.urgent = String(countdown.urgent);
+        : countdown?.urgent ? '10 seconds or less remaining' : '');
+      notesHeader.dataset.urgent = String(countdown?.urgent ?? false);
       notesHeader.dataset.paused = String(timer.paused);
-      const status = `${timer.paused ? 'Paused' : 'Running'} · ${state.pace}`;
-      write('pace', state.pace.split(' / ')[0]);
+      const pace = state.pace?.split(' / ')[0];
+      const status = `${timer.paused ? 'Paused' : 'Running'} · ${state.pace ?? notScheduled}`;
+      write('pace', pace ?? notScheduled);
       write('status', status);
       const toggle = panel.querySelector('[data-timer="toggle"]');
       const action = timer.paused ? 'Resume timer' : 'Pause timer';
@@ -299,10 +308,12 @@ export function setupSpeakerTiming(deck, view = window) {
       toggle.title = action;
       toggle.setAttribute('aria-pressed', String(timer.paused));
       panel.dataset.paused = String(timer.paused);
-      const details = `${status}. Elapsed ${formatTiming(state.elapsed)}. Clock ${clock}. ${state.part.name}: `
-        + `${state.partProgress.toFixed(1)}% of ${formatTiming(state.part.duration)}. `
-        + `Total ${state.totalProgress.toFixed(1)}% of ${formatTiming(schedule.total)}. `
-        + `Slide duration ${formatTiming(state.duration)}. Planned ${formatTiming(state.start)} to ${formatTiming(state.end)}.`;
+      const totalDetails = `Total ${state.totalProgress.toFixed(1)}% of ${formatTiming(schedule.total)}.`;
+      const slideDetails = part
+        ? `${part.name}: ${state.partProgress.toFixed(1)}% of ${formatTiming(part.duration)}. ${totalDetails} `
+          + `Slide duration ${formatTiming(state.duration)}. Planned ${formatTiming(state.start)} to ${formatTiming(state.end)}.`
+        : `Appendix. ${totalDetails}`;
+      const details = `${status}. Elapsed ${formatTiming(state.elapsed)}. Clock ${clock}. ${slideDetails}`;
       panel.title = details;
       const track = panel.querySelector('.hve-total-track');
       track.setAttribute('aria-label', details);
@@ -314,10 +325,10 @@ export function setupSpeakerTiming(deck, view = window) {
         if (part) marker.style.top = `${part.start / schedule.total * 100}%`;
       }
       const overrun = panel.querySelector('[data-time="overrun"]');
-      overrun.hidden = state.overrun === 0;
+      overrun.hidden = !part || state.overrun === 0;
       write('overrun', `+${formatTiming(state.overrun)}`);
       overrun.title = `Over planned total by ${formatTiming(state.overrun)}`;
-      panel.dataset.pace = state.pace.split(' / ')[0].toLowerCase().replace(' ', '-');
+      panel.dataset.pace = pace?.toLowerCase().replace(' ', '-') ?? '';
     } catch (error) {
       showError(error);
     }

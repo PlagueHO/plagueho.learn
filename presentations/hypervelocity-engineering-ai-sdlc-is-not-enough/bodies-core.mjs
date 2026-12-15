@@ -1,5 +1,5 @@
 /**
- * HVE-Core practitioner and demo slide bodies (slides 24 to 41, except the team pass).
+ * HVE-Core practitioner and demo slide bodies, except the team pass.
  * Parameters: none. Each key is a slide id; each value is the slide body HTML.
  * Usage: import { coreBodies } from './bodies-core.mjs'.
  */
