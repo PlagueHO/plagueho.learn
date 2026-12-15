@@ -29,6 +29,7 @@ export const chapters = ['The outcome gap', 'How HVE changes the work', 'Making 
 const partLabels = {
   'deep-dive': '<b>Diving deeper into HVE-Core</b>',
   demos: '<b>Demos</b> · Public teaching scenario',
+  appendix: '<b>Appendix</b> · Optional discussion',
 };
 
 const pillarNumbers = {

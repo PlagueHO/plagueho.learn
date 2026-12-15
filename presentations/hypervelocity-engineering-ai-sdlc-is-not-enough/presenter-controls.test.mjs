@@ -28,6 +28,7 @@ test('one shared toolbar contains all tools, two themes, and valid section route
   const themes = markup.match(/<select aria-label="Presentation theme">([\s\S]*?)<\/select>/)[1];
   assert.equal((themes.match(/<option /g) ?? []).length, 2);
   assert.equal((markup.match(/role="group"/g) ?? []).length, 7);
+  assert.match(markup, /<a href="#\/appendix">Appendix<\/a>/);
   for (const [, id] of markup.matchAll(/href="#\/([^"]+)"/g)) assert.ok(slides.some(slide => slide.id === id));
   const rendered = renderSlides();
   assert.doesNotMatch(rendered, /data-action="overview"|data-action="notes"|Presentation sections/);
@@ -332,7 +333,6 @@ test('dark theme text and control pairs have readable contrast', async () => {
   }
   // Reveal's .reveal-viewport sets a black foreground and white background.
   assert.match(css, /:root\[data-theme="flowing-dark"\] body \{ background: var\(--paper\); color: var\(--ink\); \}/);
-  assert.ok(css.includes('#team-support .team-badge:not(.team-solid)'));
 });
 
 test('the built shell ships player assets and both themes without remote dependencies', async () => {

@@ -143,7 +143,7 @@ html.print-pdf .reveal .slides section { height: 720px !important; }
   background: var(--warm);
 }
 
-/* Approved handoff comic and its three cause-and-effect points. */
+/* Appendix: handoff comic and its three cause-and-effect points. */
 #team-example .team-story { display: flex; flex: 1; min-height: 0; flex-direction: column; justify-content: space-between; gap: 16px; }
 #team-example .team-figure { margin: 0; }
 #team-example .team-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; }
@@ -163,41 +163,16 @@ html.print-pdf .reveal .slides section { height: 720px !important; }
   position: absolute; inset: 0; display: block; width: 100%; height: 100%;
   margin: 0; max-width: none; max-height: none; object-fit: contain;
 }
-#design-thinking .dt-context { color: var(--muted); font-size: 24px; font-weight: 400; }
-
-/* A request in pencil stays provisional; the decision and AI-speed risk sit below. */
-#design-example .value-figure {
-  display: flex; flex: 1; min-height: 0; align-items: center; justify-content: center; margin: 0;
+#design-thinking .dt-player:not([hidden]) {
+  position: absolute; inset: 0; display: grid; place-items: center; background: var(--paper);
 }
-#design-example .value-draft { position: relative; isolation: isolate; width: 1040px; transform: rotate(-.8deg); }
-#design-example .value-draft::before {
-  content: ""; position: absolute; z-index: -1; inset: 8px 8px -8px; transform: rotate(1.6deg);
-  border: 1px solid var(--edge); border-radius: 12px; background: var(--purple-tint);
+#design-thinking .dt-player iframe {
+  width: auto; height: 100%; aspect-ratio: 16 / 9; border: 0; margin: 0;
 }
-#design-example .value-sheet {
-  position: relative; min-height: 252px; padding: 34px 40px; border: 1px solid var(--edge);
-  border-radius: 12px 48px 12px 12px; background: linear-gradient(145deg, #ffffff 60%, #fff5ed);
-  box-shadow: 0 10px 28px rgba(92, 45, 145, .10);
-}
-#design-example .value-sheet::after {
-  content: ""; position: absolute; top: -1px; right: -1px; width: 48px; height: 48px;
-  border-radius: 0 12px 0 10px; background: linear-gradient(45deg, #eddef9 48%, var(--paper) 50%);
-  box-shadow: -3px 3px 8px rgba(92, 45, 145, .08);
-}
-#design-example .value-request {
-  width: fit-content; max-width: 780px; margin: 0; padding: 0 4px; font-size: 44px;
-  font-weight: 650; line-height: 1.18;
-  background: linear-gradient(transparent 78%, #ffe1c1 78%, #ffe1c1 94%, transparent 94%);
-}
-#design-example .value-principle { max-width: 880px; margin: 24px 0 0; font-size: 30px; line-height: 1.3; }
-#design-example .value-principle strong { color: var(--purple); font-weight: 600; }
-#design-example .value-pencil {
-  position: absolute; top: -18px; right: -14px; display: block; width: 210px; height: 210px;
-  overflow: visible; transform: rotate(-4deg); filter: drop-shadow(3px 6px 3px rgba(92, 45, 145, .13));
-}
-#design-example .takeaway { font-size: 28px; }
-#design-example .value-why {
-  display: inline-block; margin-top: 6px; color: var(--muted); font-size: 26px; font-weight: 400;
+#design-thinking .dt-clip-actions { margin: 0 auto; }
+#design-thinking [data-max-power][hidden] { display: none; }
+@media print {
+  #design-thinking .dt-player, #design-thinking [data-max-power] { display: none !important; }
 }
 
 #accelerators .accelerator-figure {
@@ -376,11 +351,46 @@ html.print-pdf .reveal .slides section { height: 720px !important; }
   display: inline-block; margin-top: 6px; color: var(--muted); font-size: 26px; font-weight: 400;
 }
 
+/* Appendix: keep the original pencil and draft-sheet illustration. */
+#design-example .value-figure {
+  display: flex; flex: 1; min-height: 0; align-items: center; justify-content: center; margin: 0;
+}
+#design-example .value-draft { position: relative; isolation: isolate; width: 1040px; transform: rotate(-.8deg); }
+#design-example .value-draft::before {
+  content: ""; position: absolute; z-index: -1; inset: 8px 8px -8px; transform: rotate(1.6deg);
+  border: 1px solid var(--edge); border-radius: 12px; background: var(--purple-tint);
+}
+#design-example .value-sheet {
+  position: relative; min-height: 252px; padding: 34px 40px; border: 1px solid var(--edge);
+  border-radius: 12px 48px 12px 12px; background: linear-gradient(145deg, #ffffff 60%, #fff5ed);
+  box-shadow: 0 10px 28px rgba(92, 45, 145, .10);
+}
+#design-example .value-sheet::after {
+  content: ""; position: absolute; top: -1px; right: -1px; width: 48px; height: 48px;
+  border-radius: 0 12px 0 10px; background: linear-gradient(45deg, #eddef9 48%, var(--paper) 50%);
+  box-shadow: -3px 3px 8px rgba(92, 45, 145, .08);
+}
+#design-example .value-request {
+  width: fit-content; max-width: 780px; margin: 0; padding: 0 4px; font-size: 44px;
+  font-weight: 650; line-height: 1.18;
+  background: linear-gradient(transparent 78%, #ffe1c1 78%, #ffe1c1 94%, transparent 94%);
+}
+#design-example .value-principle { max-width: 880px; margin: 24px 0 0; font-size: 30px; line-height: 1.3; }
+#design-example .value-principle strong { color: var(--purple); font-weight: 600; }
+#design-example .value-pencil {
+  position: absolute; top: -18px; right: -14px; display: block; width: 210px; height: 210px;
+  overflow: visible; transform: rotate(-4deg); filter: drop-shadow(3px 6px 3px rgba(92, 45, 145, .13));
+}
+#design-example .takeaway { font-size: 28px; }
+#design-example .value-why {
+  display: inline-block; margin-top: 6px; color: var(--muted); font-size: 26px; font-weight: 400;
+}
+
 #lifecycle-example .context-scene { flex: 1; min-height: 0; margin: 0 16px; display: flex; flex-direction: column; justify-content: center; }
-#lifecycle-example .context-scene :where(p, ul, ol) { margin: 0; padding: 0; list-style: none; }
-#lifecycle-example .tone-purple { --cap-ink: #5c2d91; --cap-tint: #eee5fa; --cap-edge: #cbb6e8; }
-#lifecycle-example .tone-teal { --cap-ink: #1b786e; --cap-tint: #dcefe9; --cap-edge: #b1d6c9; }
-#lifecycle-example .tone-warm { --cap-ink: #9c3e08; --cap-tint: #ffead7; --cap-edge: #ecc7a8; }
+#lifecycle-example .context-scene :where(p, ol) { margin: 0; padding: 0; list-style: none; }
+#lifecycle-example .tone-purple { --cap-ink: #5c2d91; --cap-edge: #cbb6e8; }
+#lifecycle-example .tone-teal { --cap-ink: #1b786e; --cap-edge: #b1d6c9; }
+#lifecycle-example .tone-warm { --cap-ink: #9c3e08; --cap-edge: #ecc7a8; }
 #lifecycle-example .context-map { position: relative; flex: none; width: 1088px; height: 288px; margin: 0 auto; }
 #lifecycle-example .context-routes { position: absolute; inset: 0; width: 1088px; height: 288px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 #lifecycle-example .context-ribbon { stroke-width: 14px; }
@@ -467,13 +477,13 @@ html.print-pdf .reveal .slides section { height: 720px !important; }
 #framework-toolkit .takeaway { font-size: 28px; }
 #framework-toolkit .framework-why { display: inline-block; margin-top: 6px; color: var(--muted); font-size: 26px; font-weight: 400; }
 
-/* Whole-team support: HVE-Core hub with six role spokes */
+/* Appendix: HVE-Core hub with six role spokes. */
 #team-support .team-scene { position: relative; flex: none; height: 332px; margin: 0 16px; }
-#team-support .team-scene :where(h3, p, ul, li) { margin: 0; padding: 0; list-style: none; }
-#team-support .tone-purple { --cap-ink: #5c2d91; --cap-tint: #eee5fa; --cap-edge: #cbb6e8; }
-#team-support .tone-teal { --cap-ink: #1b786e; --cap-tint: #dcefe9; --cap-edge: #b1d6c9; }
-#team-support .tone-warm { --cap-ink: #9c3e08; --cap-tint: #ffead7; --cap-edge: #ecc7a8; }
-#team-support .tone-gold { --cap-ink: #86580f; --cap-tint: #fff1d1; --cap-edge: #e6cd96; }
+#team-support .team-scene :where(ul, li) { margin: 0; padding: 0; list-style: none; }
+#team-support .tone-purple { --cap-ink: #5c2d91; --cap-edge: #cbb6e8; }
+#team-support .tone-teal { --cap-ink: #1b786e; --cap-edge: #b1d6c9; }
+#team-support .tone-warm { --cap-ink: #9c3e08; --cap-edge: #ecc7a8; }
+#team-support .tone-gold { --cap-ink: #86580f; --cap-edge: #e6cd96; }
 #team-support .team-spokes { position: absolute; inset: 0 auto auto 0; width: 1120px; height: 288px; }
 #team-support .team-spoke { fill: none; stroke: var(--cap-ink); stroke-width: 5px; stroke-linecap: round; opacity: .55; }
 #team-support .team-side { position: absolute; top: 0; display: flex; flex-direction: column; justify-content: space-between; width: 360px; height: 288px; }
@@ -685,20 +695,12 @@ html.print-pdf #constraints-pillars .pillar-column.fragment { opacity: 1; visibi
 }
 .section-divider h2 strong { color: var(--warm-ink); font-weight: inherit; }
 .section-divider :is(.chrome-top, .chrome-bottom, .slide-content) { display: none; }
-#outcomes-question .slide-content { display: contents; }
 .section-divider .kicker { position: absolute; z-index: 3; top: 50%; left: 0; right: 0; margin: -92px 0 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .section-divider .kicker b { color: var(--purple); font-size: 22px; font-weight: 650; }
 .kicker-bar { display: flex; gap: 6px; }
 .kicker-bar u { display: block; width: 56px; height: 5px; border-radius: 3px; background: #e3d9f2; text-decoration: none; }
 .kicker-bar u.on { background: var(--purple); }
 .section-divider .kicker ~ h2 { margin-top: 18px; }
-#outcomes-question h2,
-#outcomes-question .kicker { top: 35%; }
-#outcomes-question .section-divider-art {
-  position: absolute; z-index: 2; bottom: 20px; left: 50%; display: block;
-  width: 560px; height: auto; transform: translateX(-50%);
-}
-
 /* Icons and arrows */
 .ico { width: 32px; height: 32px; flex: none; color: var(--purple); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .arr { flex: none; align-self: center; justify-self: center; width: 44px; height: 22px; fill: none; stroke: var(--warm); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
@@ -1024,7 +1026,7 @@ html.print-pdf #constraints-pillars .pillar-column.fragment { opacity: 1; visibi
 .sw-wait { background: repeating-linear-gradient(135deg, #fff3ea 0 4px, #fbdcc4 4px 8px); border: 1.5px solid #f4d0b8; }
 .sw-check { border: 2px solid var(--purple); background: var(--purple-tint); }
 
-/* Slide 2: year-scaled milestone arrow. Defaults are the complete static view. */
+/* Appendix: year-scaled delivery milestones. */
 .reveal .milestone-figure { gap: 12px; }
 .milestone-timeline { position: relative; height: 300px; margin: 0 32px; }
 .reveal .milestone-arrow { position: absolute; top: 140px; left: 0; width: 100%; height: 28px; overflow: visible; fill: #bca2dc; }
@@ -1068,7 +1070,7 @@ html:not(.print-pdf) body.deck-ready .reveal:not(.overview) #delivery-eras.prese
 }
 @keyframes hve-milestone-mark { from { opacity: 0; } to { opacity: 1; } }
 
-/* Slide 3: selected box-free fault line. */
+/* Appendix: more output above the same fault line. */
 .cracks-composition { display: flex; flex-direction: column; gap: 12px; height: 210px; }
 .output-copy { display: flex; gap: 64px; align-items: center; justify-content: space-between; padding: 0 72px; font-size: 32px; font-weight: 650; line-height: 1.2; }
 .output-copy span { display: flex; align-items: center; gap: 12px; }
@@ -1077,11 +1079,10 @@ html:not(.print-pdf) body.deck-ready .reveal:not(.overview) #delivery-eras.prese
 .reveal .fault-beam { position: absolute; left: 0; bottom: -6px; width: 100%; height: 20px; overflow: visible; fill: none; stroke: var(--purple); stroke-width: 3; stroke-linejoin: round; }
 .fracture-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
 .fracture { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.crack { flex: none; width: 46px; height: 82px; overflow: visible; fill: none; stroke: var(--warm); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
-.fracture .crack { width: 40px; height: 64px; }
+.fracture .crack { flex: none; width: 40px; height: 64px; overflow: visible; fill: none; stroke: var(--warm); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
 .fracture-label { display: block; font-size: 22px; font-weight: 600; line-height: 1.2; text-align: center; }
 
-/* Slide 7: delivered request against unmet need */
+/* Appendix: delivered request against unmet need. */
 .panel {
   display: flex;
   flex-direction: column;
@@ -1112,7 +1113,7 @@ html:not(.print-pdf) body.deck-ready .reveal:not(.overview) #delivery-eras.prese
 .panel.warm .ico,
 .panel.warm strong { color: var(--warm-ink); }
 .gap-link { display: flex; align-items: center; }
-.gap-link i { flex: 1; border-top: 3px dashed var(--warm); }
+.gap-link i { flex: 1; border-top: 3px solid var(--warm); }
 .gap-link b {
   display: grid;
   place-items: center;

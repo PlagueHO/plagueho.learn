@@ -12,7 +12,7 @@ Distinguish public source statements from presentation synthesis. The four-pilla
 
 ### Introduction talk track
 
-Slides 1-23 now use spoken text only. ISE and FDE delivery experience supplies the context; the examples and concise connections remain teaching material, not measured customer results. The supplied summary is not the original whitepaper. No precise publication chronology is asserted without public evidence.
+Slides 1-16 use a short spoken narrative and separate reveal cues. The queue and assumption examples are teaching models, not measured customer results. The optional clip is a prompt for discussion, not evidence.
 
 The public [FY27 skilling roadmap](https://partner.microsoft.com/en-us/blog/article/skilling-updates-2026-issue-7) places the Frontier Transformation Engineer journey in Microsoft's partner skilling focus. The [LevelUp journey](https://skillupwithlevelup.com/frontier) lists required HVE Framework assessment. These support wider backing, not adoption by every Microsoft team.
 
@@ -24,7 +24,7 @@ The public pages' HTML was checked because simplified text extraction omitted th
 
 The deck presents HVE as an operating model for shared ownership, continuous value validation, reusable expertise, and expert-led AI support. It distinguishes AI-assisted delivery from an AI-powered product and keeps customer evidence, human judgment, and required assurance visible.
 
-The 41-slide deck has a locked leadership section (slides 1-23), a practical HVE-Core starter guide (slides 24-36), and demo support (slides 37-41). Issue #67 replaces repeated concepts with installation, starter requests, illustrative artifacts, reviewed handoffs, and a connected order-update example. The separate Apex Dynamics demo remains unchanged apart from installation claim corrections.
+The 42-slide deck has an 18-minute leadership section (slides 1-16), a 30-minute HVE-Core starter guide (slides 17-29), a 30-minute demo (slides 30-34), and an untimed Appendix (slides 35-42). The Appendix keeps seven earlier slides and their public source references. The practitioner order-update example and separate Apex Dynamics demo remain unchanged.
 
 ### Use of the supplied guide
 

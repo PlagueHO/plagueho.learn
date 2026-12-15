@@ -2,9 +2,9 @@
 
 An independent Reveal.js presentation for technical leaders, engineering managers, and senior engineers. It sits beside the unchanged [original Slidev presentation](../hypervelocity-engineering/slides.md).
 
-The deck has 41 slides in three 30-minute parts: Introduction to HVE (slides 1-23), Diving deeper into HVE-Core (slides 24-36), and Demos (slides 37-41). The full plan totals 90 minutes, including live demo time. Unplanned Q&A is separate. See [OUTLINE.md](./OUTLINE.md) for the approved narrative, slide order, and visual plan.
+The deck has 42 slides. The 78-minute plan covers Introduction to HVE (slides 1-16, 18 minutes), Diving deeper into HVE-Core (slides 17-29, 30 minutes), and Demos (slides 30-34, 30 minutes). The optional Appendix (slides 35-42) preserves seven earlier slides for discussion. It has no time allocation. See [OUTLINE.md](./OUTLINE.md) for the slide order and visual plan.
 
-The practitioner section starts with Copilot CLI plugin installation and a first bounded RPI task. It continues the illustrative order-update case through DT Coach, UX UI Designer, requirements, reviewed handoffs, Security and Responsible AI support, saved artifacts, customization, and maintenance. Slide 36 switches to the unchanged Apex Dynamics demo.
+The practitioner section starts with Copilot CLI plugin installation and a first bounded RPI task. It uses the illustrative order-update case through DT Coach, UX UI Designer, requirements, reviewed handoffs, Security and Responsible AI support, saved artifacts, customization, and maintenance. Slide 29 switches to the unchanged Apex Dynamics demo.
 
 The current [CLI plugin guide](https://microsoft.github.io/hve-core/docs/getting-started/methods/cli-plugins/) documents VS Code discovery of CLI-installed plugins and instruction loading through `applyTo`. The deck does not extend that claim to every Copilot client or the desktop app. Examples are illustrative, not customer findings or measured results.
 
@@ -54,10 +54,10 @@ One floating icon toolbar sits at the bottom of the window. It contains section 
 |---|---|
 | Next or previous slide or phase | Arrow keys, Space, or Page Up and Page Down |
 | First or last slide | Home or End |
-| Replay or pause motion on slides 5, 7, and 8 | Contextual Replay motion and Pause motion toolbar buttons; replay keeps the current phase |
+| Replay or pause motion on slides 3-5 | Contextual Replay motion and Pause motion toolbar buttons; replay keeps the current phase |
 | Slide overview | Escape or the Overview toolbar button |
 | Speaker view with notes and timer | S or the Notes toolbar button |
-| Pause for questions | B, the Pause toolbar button, or the existing question buttons on slides 23, 35, and 41 |
+| Pause for questions | B, the Pause toolbar button, or the existing question buttons on slides 16, 28, and 34 |
 | Resume | B, Escape, or the resume button |
 | Present mode | P or the Present toolbar button |
 | Fullscreen | F or the Fullscreen toolbar button |
@@ -71,7 +71,7 @@ One floating icon toolbar sits at the bottom of the window. It contains section 
 | Undo the last drawing | Ctrl+Z |
 | Clear all drawings | X |
 | Leave the drawing tools | Escape |
-| Jump between sections | Section menu in the toolbar |
+| Jump between sections | Sections menu in the toolbar, including the optional Appendix |
 | Select a theme | Theme selector in the toolbar |
 | Show keyboard help | Keys toolbar button |
 | Browser print layout | Append `?print-pdf` before the URL hash |
@@ -98,7 +98,7 @@ Arrow keys move focus between toolbar buttons. In the swatch palette, Left and R
 
 Tab also reaches the swatches, thickness presets, theme selector, and section links. Native controls keep their normal keyboard behavior. Shortcuts do not advance the deck while a button, link, input, or selector has focus.
 
-Flowing blend is the default light theme. Select Flowing dark for a dark canvas. Theme URLs use `?theme=flowing-blend` or `?theme=flowing-dark` before the slide hash. For example, `?theme=flowing-dark#/handoffs/1` opens the dark theme at slide 5's final phase.
+Flowing blend is the default light theme. Select Flowing dark for a dark canvas. Theme URLs use `?theme=flowing-blend` or `?theme=flowing-dark` before the slide hash. For example, `?theme=flowing-dark#/handoffs/1` opens the dark theme at the final handoffs phase on slide 3.
 
 Theme changes apply without reloading and preserve the current slide and phase. Reload, Back, and Forward keep the selected theme. Other query parameters, including `print-pdf`, stay in the URL.
 
@@ -108,13 +108,13 @@ Speaker view needs HTTP and permission to open a popup. The notes window keeps i
 
 If the browser blocks the popup, the deck shows the notes in an inline panel at the bottom of the slide. Press S or select Close to hide the panel. Notes ship with the public deck; do not put private information in them. See [MDN's `Window.moveTo()` reference](https://developer.mozilla.org/en-US/docs/Web/API/Window/moveTo) for browser limits.
 
-Slides 1-23 contain exact spoken text, with public sources linked separately. Seven stage cues are permitted: two literal `<click>` lines on slide 5, one on slide 10, and four on slide 11. Each marks an animation advance. They appear as text in popup and inline notes.
+Slides 1-16 contain a short talk track about decisions, feedback, and review. The Chapter 1 divider on slide 2 introduces the outcome question. Public sources appear separately. There are seven `<click>` cues: two on slide 3, one on slide 7, and four on slide 8. They mark animation advances in popup and inline notes.
 
-The introduction notes follow the live transcript, with transcription errors, false starts, and production cues removed. They use a casual, inclusive voice and occasional familiar comparisons. Slide 13 keeps the corrected point about two weeks being a long feedback delay when a feature can take days or hours to build. The slide allocations remain unchanged.
+On the Design Thinking slide, select *Open Max Power clip*, then use the YouTube player's Play control. Select *Close Max Power clip* to return to the diagram. Leaving the slide also closes the player. Use *Watch on YouTube* if inline playback is blocked. Offline, skip the clip and use the same question on the slide.
 
-Slide 11 has one cue before each pillar, in reveal order. Tests exclude the cues from the 3,200-word ceiling, the 120 spoken words per allocated minute on slides 1-22, and the 400-word limit on slide 23. Rehearse to confirm delivery within 30 minutes.
+The 18-minute allocation leaves room for the motion, clip, and audience responses. Rehearse the introduction with the speaker timer; the allocation is not a measurement of speaking pace.
 
-Practitioner notes contain starter requests, artifact paths, human decisions, and claim limits. Demo notes retain the live route, with current installation guidance. Each part has a 30-minute allocation. The shorter deeper section needs rehearsal; the timing estimates do not measure personal speaking pace.
+Practitioner notes contain starter requests, artifact paths, human decisions, and claim limits. Demo notes retain the live route, with current installation guidance. These two parts each have a 30-minute allocation.
 
 ### Speaker timing
 
@@ -122,9 +122,9 @@ In *Default* speaker layout, drag the vertical divider to change the Current pre
 
 The Upcoming preview hides player controls and slide action buttons. The Current preview keeps its controls. These changes do not affect the main presentation.
 
-The narrow timing strip beside the notes shows elapsed time, pause/reset icons, pace, total progress, planned total (`1:30:00`), and part percentage. Hover over the strip for details. Focus the progress line to read the details with a screen reader. Buttons have *Pause timer*, *Resume timer*, and *Reset timer* labels.
+The narrow timing strip beside the notes shows elapsed time, pause/reset icons, pace, total progress, planned total (`1:18:00`), and part percentage. Hover over the strip for details. Focus the progress line to read the details with a screen reader. Buttons have *Pause timer*, *Resume timer*, and *Reset timer* labels.
 
-The notes header shows *Slide n / 41*, the slide allocation, and its remaining time. Use *Decrease font size* and *Increase font size* for 2 px steps from 16 to 40 px. The default is Arial at 20 px. The selector also offers Verdana, Georgia, and Monospace. All fonts are local. Settings affect only note text. Long notes scroll below the header.
+The notes header shows the slide position, allocation, and remaining time. Use *Decrease font size* and *Increase font size* for 2 px steps from 16 to 40 px. The default is Arial at 20 px. The selector also offers Verdana, Georgia, and Monospace. All fonts are local. Settings affect only note text. Long notes scroll below the header.
 
 The full notes header stays on one compact row. It uses text-only controls at 12 px, matching the *Elapsed* label, with no control boxes or visible horizontal scrollbar. Tab reaches each control. In narrow panels, focus brings off-screen controls into view. With the header focused, Left/Right moves along the row without changing slides.
 
@@ -150,13 +150,17 @@ The timing details include the active part, its allocation, the current slide's 
 
 Progress is limited to 0-100%. Elapsed time continues past the planned total. The strip shows overrun as `+minutes:seconds`. All elapsed-based indicators use the same timer. Pace guidance uses *Ahead*, *On time*, or *Behind* text, not colour alone. The full details include the *Slow down* or *Speed up* instruction.
 
-Section jumps and backward navigation keep the fixed 90-minute schedule. They change the current planned slide window but do not reset elapsed time or remove skipped slides from the total. The per-visit countdown can therefore differ from pace guidance. For example, an early jump to a later part starts a full slide countdown but can show *Ahead / Slow down*. Animation advances do not change timing.
+Section jumps and backward navigation keep the fixed 78-minute schedule. They change the current planned slide window but do not reset elapsed time or remove skipped slides from the total. The per-visit countdown can therefore differ from pace guidance. For example, an early jump to a later part starts a full slide countdown but can show *Ahead / Slow down*. Animation advances do not change timing.
+
+On Appendix slides, the speaker view shows *Not scheduled* instead of a countdown or pace guidance. The elapsed timer continues unless you pause it. When you return to a scheduled slide, its countdown starts again.
 
 ### Edit timing estimates
 
-Edit each slide's `minutes` field in `slide-meta.mjs`. This is the only source for runtime duration values. `deck.mjs` converts the values to seconds in `data-timing` attributes. For example, `minutes: 2.75` on slide 5 becomes `data-timing="165"`. The speaker panel calculates slide starts, part totals, and the total duration from those attributes.
+Edit the scheduled slide's `minutes` field in `slide-meta.mjs`. Do not set `minutes` on Appendix slides.
 
-Keep each part at 30 minutes and the full deck at 90 minutes. The tests check those totals and require positive durations on all 41 slides. Keep the allocation tables in `OUTLINE.md` and the demo substep cut-offs in `DEMO-SCRIPT.md` consistent. After an edit, run `npm run build` and reload the deck and speaker popup.
+`deck.mjs` converts the values to seconds in `data-timing` attributes. For example, `minutes: 1.75` on the handoffs slide becomes `data-timing="105"`. The speaker panel calculates slide starts, part totals, and the total duration from those attributes.
+
+Keep the three parts at 18, 30, and 30 minutes. Keep the allocation tables in `OUTLINE.md` and the demo substep cut-offs in `DEMO-SCRIPT.md` consistent. After an edit, run `npm run build` and reload the deck and speaker popup.
 
 For PDF export, open `http://127.0.0.1:3043/?print-pdf`, wait for the slides to load, then use the browser's Print command. Enable background graphics. See the [Reveal.js PDF guide](https://revealjs.com/pdf-export/).
 
@@ -172,15 +176,15 @@ Slide-specific content and visual intent are in [OUTLINE.md](./OUTLINE.md). Keep
 | `slides.mjs` | Merges slide metadata with slide bodies and keeps the order |
 | `amplification.mjs` | Slide-7 wheel motion, rule propagation, reuse, and static viewing states |
 | `readiness.mjs` | Slide-8 feature arrivals, readiness backlog, and rework motion |
-| `finite-motion.mjs` | Shared bounded-motion lifecycle and SVG token positioning for slides 7 and 8 |
+| `finite-motion.mjs` | Shared bounded-motion lifecycle and SVG token positioning for the assumptions and readiness slides |
 | `operating-model.mjs` | Slide-10 single-advance model replacement and complete static viewing states |
 | `slide-meta.mjs` | Slide IDs, parts, timing, titles, speaker notes, and wave presets |
-| `bodies-leadership.mjs` | Body markup for the 23 leadership slides and the retained practitioner team pass on slide 35; section separators have empty bodies |
+| `bodies-leadership.mjs` | Body markup for the leadership slides and the practitioner team pass; section separators have empty bodies |
 | `bodies-core.mjs` | Body markup for the deeper HVE-Core and demo slides |
 | `diagrams.mjs` | Shared diagram parts: nodes, chains, loops, lanes, bands, return paths, and icons |
 | `sources.mjs` | Public sources for each slide |
-| `qr.mjs` | Self-contained QR code encoder for the slide 23 links; tests pin its output |
-| `DEMO-SCRIPT.md` | Live demo runbook for slides 37-41: time plan, commands, prompts, and fallbacks |
+| `qr.mjs` | Self-contained QR code encoder for the leadership wrap links |
+| `DEMO-SCRIPT.md` | Live demo runbook for slides 30-34: time plan, commands, prompts, and fallbacks |
 | `waves.mjs` | Static Flowing blend background with slide-scoped SVG definitions |
 | `images/` | Local presenter photo, presenter-supplied team and Design Thinking PNGs, and earlier original illustrations, copied into the build |
 | `index.html` | Accessible presentation shell and build insertion marker |
@@ -192,7 +196,7 @@ Slide-specific content and visual intent are in [OUTLINE.md](./OUTLINE.md). Keep
 | `presenter-controls.mjs` | Shared toolbar, keyboard safety, navigation, zoom, themes, Present mode, and fullscreen |
 | `presenter-controls.css` | Bottom toolbar, responsive groups, focus, panels, and Present-mode visibility |
 | `flowing-dark.css` | Dark palette and diagram overrides; original images and brand marks stay unchanged |
-| `cadence.mjs` | Slide 5 phases, bounded motion, static views, and merged-slide link aliases |
+| `cadence.mjs` | Handoffs phases, bounded motion, static views, and retired slide links |
 | `annotations.mjs` | Presentation tools: red laser pointer, boxes, arrows, freehand, 12 drawing colours, undo, and clear |
 | `build.mjs` | Static build with local runtime assets |
 | `serve.mjs` | Local preview server |
@@ -201,7 +205,7 @@ Slide-specific content and visual intent are in [OUTLINE.md](./OUTLINE.md). Keep
 
 Content slides use a shared grid: header, title, diagram, takeaway, and footer. Section separators show only the centered title and background. Diagrams use shared parts in `diagrams.mjs`, with slide-specific layouts where needed. Conceptual flows are labelled as illustrative.
 
-Slide 2 has a scaled timeline entry animation. Slides 5, 7, and 8 use bounded motion or native Reveal.js fragments. Slide 10 has a single model-replacement transition. Complete static views remain available.
+Slides 3-5 use bounded motion or native Reveal.js fragments. Slide 7 has a single transition from serial handoffs to the learning loop. Complete static views remain available.
 
 The light canvas, large headings, purple and tangerine accents, static Flowing blend background, horizontal pillars, and recurring customer-and-crew loop follow the selected visual direction. All text and diagrams are original. Private photos, transcripts, and the supplied internal-source guide are not included. The deck avoids unsupported productivity claims and private customer results.
 

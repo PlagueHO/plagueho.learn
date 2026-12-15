@@ -2,105 +2,143 @@
 // Slide bodies and diagrams live in slides.mjs.
 
 export const slideMeta = [
-  {"id":"hve","part":"leadership","minutes":1,"title":"Hypervelocity Engineering<em>Why adding AI to the SDLC is not enough</em>","notes":"Kia ora. I'm Daniel Scott-Raynsford, a partner solution architect at Microsoft in Auckland. After 20-odd years, I'm a recovering software engineer! Most days, I help teams improve how they build software and build AI solutions in Azure.\nConversations start with two questions. Are we using AI tools properly? Are we getting value from our tokens?\nFair questions. But when building becomes faster than deciding, how does the way we work need to change?\nThat's Hypervelocity Engineering, or HVE. Beyond prompts, skills, and agents, we own outcomes, learn with end users, co-create, and reuse expertise with AI across delivery.\nWe'll connect Microsoft's engineering experience to HVE-Core. We don't need to install anything to use these principles. Let's explore them now.","sources":["engineering","fde"],"className":"opening","wave":"cover-cradle"},
-  {"id":"delivery-eras","part":"leadership","minutes":0.75,"title":"Software delivery changed.<br><em>So did responsibility.</em>","notes":"We've made changes like this before. Packaged software meant coordinating releases. Agile shortened feedback cycles. Cloud brought responsibility for the running service. DevOps brought development and operations closer together.\nCo-engineering went further: build with the customer and leave them able to operate and improve the result.\nThese dates are reference points, not invention dates. The practices overlap. We haven't replaced them; we've built on top of them.\nAI raises another question about responsibility, not just tools. Faster implementation changes what we need from the rest of delivery.","sources":["engineering","fde","cics","agile","devops","cloud","coengineering","copilotx"],"className":"","wave":"stream-progression"},
-  {"id":"outcomes-question","part":"leadership","chapter":1,"minutes":0.25,"title":"We’re delivering code faster. Are we delivering <strong>better outcomes?</strong>","notes":"So here's the question behind the whole session. We're delivering code faster, but are we delivering better outcomes? Those aren't the same thing. Let's look at why.","sources":["engineering","dora"],"className":"section-divider","wave":"center-halo"},
-  {"id":"agentic-cracks","part":"leadership","minutes":0.75,"title":"More code does not mean<br><em>better outcomes.</em>","notes":"More code. More prototypes. Both are useful, but they don't tell us whether we're solving the right problem.\nThe cracks are familiar: handoffs, waiting for decisions, wrong problems, late feedback, late assurance. AI didn't invent them. Faster output makes them harder to ignore.\nImagine agents doing most implementation. We're asking what would need to change, not predicting what will happen. Who chooses the problem? Who accepts the result?\nWe don't need slower engineering or a new central approval queue. We need evidence and people who can act.","sources":["engineering","fde"],"className":"","wave":"center-halo"},
-  {"id":"handoffs","part":"leadership","minutes":2.75,"title":"Development got faster.<br><em>The operating model did not.</em>","notes":"Let's separate three kinds of work: planning and decisions, implementation and testing, and review and learning.\nIn this first picture, implementation takes a long time. Our planning meetings and reviews are arranged around how long the build takes. We plan a batch or a sprint, hand it over, wait for the build, then come back to review.\nThat doesn't mean coding was always the slowest task. It's a model of one delivery pattern. Agile and DevOps already give us ways to shorten these loops.\n<click>\nNow implementation gets smaller and faster. That's the change AI can help us make. But the people, meetings, decisions, and handoffs around it haven't changed.\nWe can finish another increment while the previous question is still waiting for an answer. We can produce something else before anyone has reviewed the last thing.\n<click>\nThat's what the final picture exposes: decision waits and review queues. The markers are work ready for review, not accepted outcomes. The wheel speeds are illustrations, not measured productivity.\nIt reminds me of making one lane of a road faster while leaving the junction unchanged. The queue just moves.\nThe answer isn't to switch off the fast lane. It's to unblock the junction. That's what we'll explore: how we change the operating model around faster implementation.\nBut first, are we building the right thing?","sources":["engineering","dora"],"className":"cadence-slide","wave":"split-diagonal"},
-  {"id":"dashboard-request","part":"leadership","minutes":1.5,"title":"Delivering software faster.<br><em>But not delivering the outcome.</em>","notes":"Here's a made-up example. It's probably one you've heard. Customers keep calling support about their orders. The request comes back: reduce order calls, let's build an AI chatbot.\nWe build it quickly. It works as specified. Fantastic. Job done?\nThe carrier moves a delivery from Friday to Monday. The order record still says Friday. Nobody owns getting that update into the order system and through to the customer. So the chatbot confidently repeats Friday.\nThis isn't a hallucination. It's a reliable answer from unreliable information. The green check means we shipped a chatbot, not that we helped the customer.\nFaster implementation didn't create the missing handoff. It helped us deliver the requested answer before checking the problem.\nCan the customer trust the new delivery date and know what to do next? That's what we need to test. That's a proposed success criterion, not a result we've measured. Now consider what happens when unanswered questions reach implementation.","sources":["engineering","dt"],"className":"","wave":"center-halo"},
   {
-    "id": "feedback-window",
-    "part": "leadership",
-    "minutes": 1.5,
-    "title": "Unanswered questions become<br><em>business decisions in code.</em>",
-    "notes": "The slow planning loop still has an open business question. The product manager, domain expert, and solution owner haven't validated an answer with end users.\nIf business validation can't keep pace with implementation, an agent can fill that gap with an assumption. Nobody has approved that business rule, but the code already uses it.\nThat rule spreads into product behaviour, tests, and later increments. The tests can pass because they check the chosen rule. They don't establish whether the business wanted that rule.\nThe return arc shows later work reusing the same assumption. These are copies of an unchecked choice made by an agent, not separate validated decisions confirmed by the solution owner.\nThe guess might be right. We just haven't checked it, and now more code relies on it. Engineers still own technical decisions within their scope.\nThe question is still open. The product already contains an answer. There's another gap when that work reaches release.",
-    "sources": ["engineering", "fde"],
-    "className": "",
-    "wave": "split-diagonal"
-  },
-  {
-    "id": "production-early",
-    "part": "leadership",
-    "minutes": 1.25,
-    "title": "Features arrive faster.<br><em>Production readiness falls behind.</em>",
-    "notes": "The fast implementation wheel produces features. On the right, acceptance tests, assurance and security checks, and release readiness still receive much of their work late.\nThose are kinds of work, not three teams or mandatory serial gates. That work is happening. It just can't keep up with the features coming in.\nIf features arrive faster than readiness work can handle them, the backlog grows. These markers are separate pieces of work, unlike the copies of one assumption we just saw.\nThe return line shows a late finding. Fixing it can mean changing existing code and dependent work.\nThis isn't an argument for skipping checks or blaming specialists. Nor is it inevitable with AI. It's what can happen when volume changes but the delivery system doesn't.\nWe've got three gaps: the wrong problem, unchecked business assumptions, and features that aren't ready to release. Faster code alone closes none of them.",
-    "sources": ["engineering", "accelerators"],
-    "className": "",
-    "wave": "stream-progression"
-  },
-  {"id":"outcomes-response","part":"leadership","chapter":2,"minutes":0.25,"title":"From faster code delivery to <strong>better business outcomes.</strong>","notes":"Those gaps need more than faster coding. HVE asks us to change how we work around that speed. Let's start with the handoffs.","sources":["engineering","dora"],"className":"section-divider","wave":"center-halo"},
-  {
-    "id": "hve-model",
-    "part": "leadership",
-    "minutes": 0.5,
-    "title": "Hypervelocity Engineering<br><em>How we change the delivery operating model</em>",
-    "notes": "We pass the work from one group to the next. The next build starts before the feedback comes back.\n<click>\nEnd users and the expert crew join a short learning loop. Shape the idea with the right people, validate, build, and get immediate feedback.\nReadiness and required independent review stay. A turn isn't necessarily a release. A prototype isn't production-ready.",
-    "sources": ["engineering", "fde"],
-    "className": "",
-    "wave": "center-halo"
-  },
-  {"id":"constraints-pillars","part":"leadership","minutes":1.25,"title":"Four pillars address<br><em>the challenges exposed by AI-accelerated delivery.</em>","notes":"These are things teams have learned by delivering software with customers. We're bringing them together.\nMicrosoft Industry Solutions Engineering, or ISE, has brought customer co-engineering and Forward Deployed Engineering experience into this approach. The lesson is to leave customers with capability, not just code.\nThe four pillars bring that together:\n<click>\nmultidisciplinary teams,\n<click>\nDesign Thinking,\n<click>\nreusable accelerators,\n<click>\nand AI throughout delivery. They aren't inventions that replace good engineering.\nBuilding HVE capability and understanding is a priority across Microsoft internally and in how we work with customers and partners. That doesn't mean every team already works this way.\nWhatever our role, the useful question is how these practices help us work together. Let's start with the team.","sources":["engineering","fde","accelerators"],"className":"","wave":"split-diagonal"},
-  {
-    id: 'teams',
-    part: 'leadership',
-    minutes: 1.75,
-    title: 'Pillar 1: Multidisciplinary teams.<br><em>Shared work, shared decisions.</em>',
-    notes: "At the center is one jointly owned outcome. Not my backlog and your backlog, with a hopeful integration at the end.\nCustomer and domain knowledge shape our need. Product and engineering turn that into choices and working increments. Relevant specialists join when their expertise is needed.\nA named decision owner makes responsibility clear. Shared duties stop work falling through the cracks. Pairing and mentoring leave the customer team able to carry on.\nWe keep checking what we're trying to achieve, what matters next, what we're assuming, and who needs to decide. That's daily work, not another weekly status meeting or sprint review.\nA small team means focused, not a prescribed headcount. We don't suddenly have identical skills or unlimited approval rights. Required independent review and separation of duties stay.\nThe change is that expertise helps shape decisions while they can still change. We don't just pass a document over the wall and hope its context survives. Here's what that looks like.",
+    id: 'hve', part: 'leadership', minutes: 0.5, className: 'opening', wave: 'cover-cradle',
+    title: 'Hypervelocity Engineering<em>Why adding AI to the SDLC is not enough</em>',
+    notes: `Kia ora. I'm Daniel, a recovering software engineer. I spend a lot of time talking to teams about how they build software with AI. We often start with tools and tokens. Fair questions. But say we get really good at writing code faster.`,
     sources: ['engineering', 'fde'],
-    className: '',
-    wave: 'cover-cradle',
   },
   {
-    "id": "team-example",
-    "part": "leadership",
-    "minutes": 1.75,
-    "title": "Expertise stays.<br><em>Handoffs change.</em>",
-    "notes": "I suspect many of us have seen the picture on the left. Everyone's part is done, but somehow the outcome isn't.\nThe joke is about the handoff, not about people being bad at their jobs. Each person can do good work and still leave a gap between responsibilities.\nOn the right, a small multidisciplinary team shares the goal with the customer and end users. Three things change.\nWe can ask an expert directly and check assumptions together at the time. We share context and build agreement through the work. We can adjust when the evidence changes. We don't have to wait until the end of the cycle. Two weeks is a long wait when a feature takes days or hours to build.\nAgreement isn't proof, though. We still need evidence, decision authority, and time to participate. Required independent review and separation of duties stay where needed.\nThis is a teaching picture, not measured customer evidence or a team-size target. It explains why closer work can help. But a team can agree very efficiently on the wrong thing. That's where pillar two comes in: Design Thinking.",
-    "sources": ["engineering", "fde", "rai"],
-    "className": "",
-    "wave": "split-diagonal"
+    id: 'outcomes-question', part: 'leadership', chapter: 1, minutes: 0.25,
+    className: 'section-divider', wave: 'center-halo',
+    title: 'We’re delivering code faster. Are we delivering <strong>better outcomes?</strong>',
+    notes: `What needs to change across the rest of the business so customers get better outcomes sooner? More and faster do not necessarily mean better. Let's see where work waits.`,
+    sources: ['engineering', 'dora'],
   },
   {
-    id: 'design-thinking',
-    part: 'leadership',
-    minutes: 1.75,
+    id: 'handoffs', part: 'leadership', minutes: 1.75, className: 'cadence-slide', wave: 'split-diagonal',
+    title: 'Development got faster.<br><em>The operating model did not.</em>',
+    notes: `Coding just got faster. Who got busier?
+A lot of the way we work made sense when we knew implementation would take a while. We'd agree the work, give it to engineering, and come back when there was something to review. There was time to line people up.
+<click>
+Now a team can be on to the next change before anyone answers a question about the last one. We haven't made it any easier to get time with the customer or get a decision from the person who owns it.
+<click>
+The kitchen got faster. Did anyone get dinner sooner?
+That's the bit I want us to notice. We can get faster at our part and leave the customer waiting just as long. And waiting isn't the only thing that can go wrong.`,
+    sources: ['engineering', 'dora'],
+  },
+  {
+    id: 'feedback-window', part: 'leadership', minutes: 1.5, wave: 'split-diagonal',
+    title: 'Unanswered questions become<br><em>business decisions in code.</em>',
+    notes: `Think about a question like, "Who gets to make an exception to this policy?" An engineer can decide how to implement an exception. That's not the same as deciding who can grant one.
+If the person who owns that decision isn't available, the agent can make a plausible guess and keep going. The tests can pass because they test the rule we wrote, not the rule the business wanted. If it ships, the next feature can treat that guess as settled policy.
+The guess might even be right. The problem is that nobody checked it before other work started to depend on it. Speed makes that worth catching early.`,
+    sources: ['engineering', 'fde'],
+  },
+  {
+    id: 'production-early', part: 'leadership', minutes: 1.25, wave: 'stream-progression',
+    title: 'Features arrive faster.<br><em>Production readiness falls behind.</em>',
+    notes: `Say you used to get security involved after a few Sprints. That might have worked when a few Sprints meant one substantial feature to review. If more work reaches them in the same time, they don't suddenly have more hours to give you.
+Meanwhile the team has moved on. A late finding can send people back to change work they thought was finished. The answer isn't to tell the reviewers to hurry up, or to skip the review. It's to work out what we could have checked while the design was still easy to change.`,
+    sources: ['engineering', 'accelerators'],
+  },
+  {
+    id: 'outcomes-response', part: 'leadership', chapter: 2, minutes: 0.5,
+    className: 'section-divider', wave: 'center-halo',
+    title: 'From faster code delivery to <strong>better business outcomes.</strong>',
+    notes: `There are two jobs here. Get useful changes to people sooner, and make sure what we're sending is actually useful. We don't fix one by ignoring the other. What if we used some of that speed to get a better answer before we built more?`,
+    sources: ['engineering', 'dora'],
+  },
+  {
+    id: 'hve-model', part: 'leadership', minutes: 1, wave: 'center-halo',
+    title: 'Hypervelocity Engineering<br><em>How we change the delivery operating model</em>',
+    notes: `When a request moves from one team to the next, a small question can make the whole trip back. By the time the answer arrives, it can be expensive to act on.
+<click>
+I'd rather keep the customer and the people doing the work close enough to learn together. Sometimes the fastest useful thing we can do is put a rough idea in front of someone and find out why it won't help.
+A turn can end with a decision, not a release. That's still progress. You haven't skipped a check. You've made it easier to act on what you learn.`,
+    sources: ['engineering', 'fde'],
+  },
+  {
+    id: 'constraints-pillars', part: 'leadership', minutes: 0.75, wave: 'split-diagonal',
+    title: 'Four pillars address<br><em>the challenges exposed by AI-accelerated delivery.</em>',
+    notes: `None of this throws out good engineering. The point is to make these practices work together.
+<click>
+Get the people who can decide closer to the work.
+<click>
+Give them a way to check that the work is worth doing.
+<click>
+Let them start with expertise they don't have to build from scratch.
+<click>
+And give the rest of the team the same chance to speed up as engineering.`,
+    sources: ['engineering', 'fde', 'accelerators'],
+  },
+  {
+    id: 'teams', part: 'leadership', minutes: 1.75, wave: 'cover-cradle',
+    title: 'Pillar 1: Multidisciplinary teams.<br><em>Shared work, clear decisions.</em>',
+    notes: `When I say a small multidisciplinary team, I don't mean everybody has to be an expert in everything. I mean the people who share an outcome can stay aligned without putting every change in front of a room full of people.
+Name who can decide. When a choice comes up, give that person the question, the evidence, and the options. Get help from a specialist if the team can't answer it. Don't leave it to whoever happens to be writing the code.
+I still want planning, coordination, and a chance to inspect what we made. But if work can change this afternoon, why should the decision wait for the next stand-up, Sprint Review, or planning meeting? Keep those purposes. Bring the relevant people together when there's something to decide. That doesn't mean every change needs a meeting or that every release needs a new Sprint.`,
+    sources: ['engineering', 'fde', 'scrum'],
+  },
+  {
+    id: 'design-thinking', part: 'leadership', minutes: 2.5, wave: 'center-halo',
     title: 'Pillar 2: Design Thinking. <em>Validate value throughout.</em>',
-    notes: "Design Thinking helps us check that we're solving the right problem, and change course when we learn something.\nIn the first diamond, we explore what people need, then focus on the problem. A request is someone's proposed answer. It isn't proof that we understand the need.\nIn the second diamond, we compare alternatives. We can use faster coding for small prototypes and experiments with end users and domain experts.\nIn implementation, we test the result in real use. Those arrows aren't three sign-off gates. Evidence can send us back to any space.\nRemember the chatbot saying Friday when the carrier says Monday? A nicer conversation doesn't repair the update path. We need a trustworthy revised date and clear next action.\nThat's the opportunity with cheaper implementation: we can test a question sooner. It isn't permission to skip end user feedback or specialist judgment. Technical checks and required assurance still apply.\nLeaders need to provide access to end users, expert time, and decision authority. Otherwise we're asking the team to validate value without the people, expertise, and resources that define the outcome. Let's apply that to the request.",
-    sources: ['dt', 'engineering', 'designcouncil'],
-    className: '',
-    wave: 'center-halo',
+    notes: `Have you ever heard a proposed solution and thought, "We could build that this afternoon"? That's a good moment to stop and ask a question.
+[Optional: Open the Max Power clip and select Play. If unavailable, go straight to the question.]
+What would show that the fast option helps the customer?
+We could build a hundred proofs of concept. Who's going to look at all of them? What will they compare? If we don't know what we're trying to learn, we've just moved work from the people building to the people evaluating it.
+I want everybody on the team thinking about that, not just design and product. Agree on the smallest thing that could change our minds. Get it in front of the people who need it. If we learn the idea won't help, finding that out sooner is a win.`,
+    sources: ['dt', 'engineering', 'designcouncil', 'maxpower'],
   },
   {
-    id: 'design-example',
-    part: 'leadership',
-    minutes: 1.75,
-    title: 'Validate value,<br><em>not just delivery.</em>',
-    notes: "The pencil matters here. Build an AI chatbot is a request we can change, not a promise we're obliged to fulfil.\nThe end user's task is to get a trustworthy revised date and a clear next action. We can agree criteria with end users and domain experts, then test whether the option actually helps them do that.\nWe haven't run those tests in this example. We haven't proved that a chatbot fails or that another interface wins.\nIf the evidence says this option doesn't help, we can change it, stop it, or rethink it. If the evidence is unclear, we need to investigate. The named customer, end user, or product decision owner makes and records the decision.\nWe can stop building the chatbot and still own the job of helping the customer.\nFaster coding can let a wrong assumption grow into more work before anyone checks it. That's a risk, not a measured cost claim. We can use the speed to learn before making a bigger commitment, then give the team a better starting point.",
-    sources: ['engineering', 'dt'],
-    className: '',
-    wave: 'stream-progression',
+    id: 'accelerators', part: 'leadership', minutes: 1, wave: 'center-halo',
+    title: 'Pillar 3: Reusable accelerators.<br><em>Broader capability for every team.</em>',
+    notes: `Teams shouldn't have to rebuild identity, deployment, or monitoring every time. The same goes for how to check a design or write a useful runbook. Give people a starting point for both.
+A security skill off the shelf won't know a bank's controls. And a team working on payments may need different checks from the team handling support tickets. Start with what works. Add the organization's rules, then check what this particular team needs.`,
+    sources: ['accelerators', 'guide', 'roles'],
   },
   {
-    "id": "accelerators",
-    "part": "leadership",
-    "minutes": 1.75,
-    "title": "Pillar 3: Reusable accelerators.<br><em>Broader capability for every team.</em>",
-    "notes": "A focused team can't contain every specialist. Reusable accelerators help us draw on expertise without starting from scratch.\nBut often we haven't defined and recorded what each capability requires in our own organization. What does a data scientist need to know about our systems? What must they check, and what are they responsible for?\nThat knowledge can stay with individuals until we capture it. The library can hold AI agents, Agent Skills, tools, and organizational knowledge from security, operations, design, architecture, data, and engineering.\nThese are capabilities we can draw on, not extra team members. They don't make everyone an expert.\nWe need to build, collect, share, and govern that library, with owners, current sources, and access to relevant, permitted information. We keep specialist review and required independent assurance.\nThe library won't maintain itself. So how does expertise get into it and stay useful?",
-    "sources": ["core", "guide", "roles"],
-    "className": "",
-    "wave": "center-halo",
+    id: 'accelerator-example', part: 'leadership', minutes: 1.25, wave: 'split-diagonal',
+    title: 'Reusable expertise needs<br><em>someone to keep it current.</em>',
+    notes: `My favourite imaginary label is "Security reviewer. Last reviewed: never." Would you put that in charge of your release?
+Writing a skill is the first job. A named expert has to own its sources and check that it still gives sound advice. When a standard changes or a team finds a gap, the owner updates it, tests it, or retires it. Otherwise we've found a really efficient way to share old advice.
+That frees experts to help with the things a reusable check can't settle. It doesn't hand their judgment or sign-off to an agent.`,
+    sources: ['accelerators', 'engineering'],
   },
-  {"id":"accelerator-example","part":"leadership","minutes":1.75,"title":"Pillar 3: Reusable accelerators.<br><em>Reuse expertise, not just infrastructure.</em>",  "notes":"Reusable infrastructure is necessary: identity, environments, logging, monitoring, pipelines. We've been doing that for years. But we can reuse expertise as well.\nThis is an example, not a prescription. We collect what experts know, check it, give someone responsibility for keeping it current, and share it.\nAn expert has a practice that works. Perhaps an authentication review that checks how an existing identity system should be used. We can work with that expert to capture it as an agent, skill, instruction, or check.\nThe asset needs a named owner and checks that must pass. A team then adapts it to the real case, rather than copying it blindly.\nTeams contribute improvements back to the owner. The owner updates the asset or retires it. Otherwise the shared library becomes a very efficient way to distribute stale advice.\nReuse doesn't certify output or replace review. We still need expert judgment and required independent assurance.\nSo the accelerator isn't only a starter repository. It's reviewed knowledge that travels with the work. The fourth pillar puts AI support across that work.","sources":["accelerators","engineering"],"className":"","wave":"split-diagonal"},
-  {"id":"lifecycle-ai","part":"leadership","minutes":1.75,"title":"Pillar 4: AI tooling.<br><em>Amplify the crew across the lifecycle.</em>","notes":"AI support belongs across discovery, definition, design, building, verification, and operation. Not just in the editor.\nBusiness, design, architecture, assurance, engineering, data, and operations can all use it. Those roles aren't each confined to one stage.\nThe shields remind us to bring security and review forward and keep them continuous where suitable. A security agent can help during design, planning, customer research, and coding. It doesn't replace the specialist or required independent review.\nMore speed needs more direction. We need shared standards and context. If a test or a rule can check it directly, run that check. Don't ask the model to guess.\nWe match human review to the risk. A draft summary and a change to checkout authentication don't need identical treatment.\nAI-assisted delivery does not require an AI-powered product. If the product itself uses AI, we add the relevant Responsible AI review.\nThe opportunity is broader assistance, not compulsory automation of everything. People are still at the center and remain accountable. Let's make the inputs to that assistance concrete.","sources":["engineering","rai"],"className":"","wave":"stream-progression"},
-  {"id":"lifecycle-example","part":"leadership","minutes":1.75,"title":"Give AI context, checks,<br><em>and expert judgment.</em>","notes":"Let's take the same request on both sides: add authentication to the checkout flow.\nWithout context, the model can produce a guess that looks informed. A popular library, plausible defaults, perhaps tests built around those defaults. It looks right until it meets our actual system in production.\nNow we add three things.\nRelevant context: our requirements, architecture, identity patterns, governance, and security rules.\nRecorded decisions: kept in files, not in an old chat, so the next session or agent can start from what was agreed.\nExecutable checks: tests and rules that run against each change.\nThen expert judgment. A test can pass because the code follows the rule we wrote. That doesn't tell us whether the rule helps the customer.\nWe need to keep inputs current and focused, and review any model summary before it becomes a recorded decision. Better context doesn't guarantee correct or secure output. Required independent assurance still applies.\nThe request hasn't changed. The evidence around it has. That's how AI support becomes part of engineering practice rather than a convincing answer we hope is right.","sources":["engineering","rai"],"className":"","wave":"dual-column-contrast"},
-  {"id":"outcomes-action","part":"leadership","chapter":3,"minutes":0.25,"title":"How do we make HVE <strong>real in our teams?</strong>","notes":"We've looked at who owns the result, how we check it helps, what we can reuse, and where AI can help. How do we make that real in practice?","sources":["core","engineering"],"className":"section-divider","wave":"center-halo"},
-  {"id":"framework-toolkit","part":"leadership","minutes":1,"title":"HVE is the framework.<br><em>HVE-Core is the toolkit.</em>","notes":"HVE is the framework. It's a methodology we can build into lasting engineering practice, like Agile or DevOps, even as AI coding tools change.\nHVE-Core is the toolkit. It helps apply those practices through agents, skills, instructions, and workflows. It sits with AI assistants, models, and automated checks.\nHVE-Core is optional and replaceable. Installing HVE-Core doesn't change how the team works. We still need people who can make decisions, users who can give feedback, and time for review. It doesn't replace expert judgment or required independent assurance.\nWe choose tools that support how we want to work, while keeping shared ownership and evidence central. Enable the team beyond coding. That's where the toolkit can help.","sources":["core","engineering"],"className":"","wave":"dual-column-contrast"},
-  {"id":"team-support","part":"leadership","minutes":1,"title":"HVE-Core supports<br><em>the whole team.</em>","notes":"HVE-Core provides free, open-source AI agent and skill definitions we can customize with our organizational knowledge, practices, and governance.\nAgents and skills help program managers shape requirements and backlogs, UX designers explore needs with a Design Thinking coach, architects develop decisions and diagrams, and operations teams prepare runbooks and checks. Engineers get support to research, plan, implement, and review.\nA data scientist gets help to plan and build notebooks and dashboards. When they're unavailable, we can make informed decisions without removing specialist responsibility.\nThese are reusable starting points from the Microsoft ISE team, not finished work or guaranteed production readiness. Coverage varies by role. Pillar numbers show connections, not exclusive ownership. People keep responsibility for evidence, judgment, and decisions.","sources":["core","repo","roles","datascience"],"className":"","wave":"center-halo"},
-  {"id":"hve-core-open","part":"leadership","minutes":2,"title":"HVE-Core is open source.<br><em>Make it yours.</em>","notes":"HVE-Core is open source and maintained by Microsoft. We can inspect the definitions, adapt them to our organization, and contribute improvements back to the HVE-Core team. Pull requests are welcome.\nWe don't have to adopt everything. The toolkit will keep changing. Use the parts that help, keep what already works, and start with one team and one real outcome. If we already use spec-driven development or other workflows, we can keep them and adopt only the missing pieces.\nA fork is an option, but it brings an ongoing maintenance cost. The customization guidance helps us choose a smaller change first. New agents, skills, and governance standards are added as the project evolves. We should treat it as patterns and learning, not a fixed target for implementation. It's an evolving way to adapt AI tooling across our delivery workflow.\nJust as we've done with Agile and DevOps, we can adopt HVE's practices, adapt them to our business, and help shape what comes next.\nFind one decision or handoff that slows the work down. Try a small change, then check whether it helps the team and its users. Existing measures like DORA and SPACE are useful, and we still need to check whether we're delivering the right customer outcome.\nThat's the thread from the start: faster code is useful, but better outcomes need a delivery system that can learn and act around it.\nWe often spend multi-day workshops helping teams apply HVE and HVE-Core. The deeper section shows how HVE-Core supports the work in practice. For now, let's take questions, and thank you for being here.","sources":["repo","core","guide","roles"],"className":"closing","wave":"rising-twist"},
+  {
+    id: 'lifecycle-ai', part: 'leadership', minutes: 1.5, wave: 'stream-progression',
+    title: 'Pillar 4: AI tooling.<br><em>Help every role keep up.</em>',
+    notes: `We've talked about shifting left for years. The opportunity now is not just to do a check earlier and tick a box. It's to ask the security question during design, run the relevant check again when the plan changes, and check the result before delivery.
+You don't need a security specialist in every conversation. You do need people to know what to ask, where to get guidance, and when to bring the specialist in. Use agents for repeatable work. Keep required independent review and put exceptions in front of a person.
+Don't stop at release. A product manager can use AI to explore where users get stuck, check that interpretation with someone who knows the data, and use it to pick the next question. That's how the rest of delivery can get faster at learning, not just faster at doing.`,
+    sources: ['engineering', 'rai', 'roles'],
+  },
+  {
+    id: 'outcomes-action', part: 'leadership', chapter: 3, minutes: 0.5,
+    className: 'section-divider', wave: 'center-halo',
+    title: 'How do we make HVE <strong>real in our teams?</strong>',
+    notes: `Think about a change you delivered recently. What could you have decided, learned, or checked sooner? Pick one. That's a better place to start than asking which tool everyone should install.`,
+    sources: ['core', 'engineering'],
+  },
+  {
+    id: 'framework-toolkit', part: 'leadership', minutes: 0.75, wave: 'dual-column-contrast',
+    title: 'HVE is the framework.<br><em>HVE-Core is one toolkit.</em>',
+    notes: `I don't know what we'll be writing software in a couple of years from now. But I think we'll still have to decide what matters, check that we're helping, and get good advice when we need it.
+That's the distinction. HVE is how we work. HVE-Core is a set of assets that can help. If you've already got a good spec-driven workflow or agents of your own, keep them. Use the bits that fill a gap.`,
+    sources: ['core', 'engineering'],
+  },
+  {
+    id: 'hve-core-open', part: 'leadership', minutes: 1.25, className: 'closing', wave: 'rising-twist',
+    title: 'HVE-Core is open source.<br><em>Make it yours.</em>',
+    notes: `Start with one team, one workflow, and one outcome. Suppose you want to catch a risky design choice sooner. Product can record the question and the evidence. An architect can bring in the rules that apply. Engineering and operations can turn repeatable parts into checks. Each can borrow a starting point, then make it fit the work.
+See if it helped you make a better decision sooner. If all you did was generate more material for people to read, change the approach.
+That's what I want us to take away. Use the speed to learn and deliver something that helps. The toolkit is there if you need it. Next we'll put some of it to work.`,
+    sources: ['repo', 'core', 'guide', 'roles'],
+  },
   {
     id: 'deep-dive', part: 'deep-dive', chapter: 1, chapterCount: 1, minutes: 0.5,
     title: 'HVE-Core<br><em>A practical starter guide.</em>',
-    notes: "We'll start with installation and a bounded task, then explore DT, UX, requirements, and specialist support.\nWe continue the illustrative Friday-to-Monday order-update case. The separate Apex Dynamics demo follows later.\nHVE-Core offers reusable agents, skills, and instructions. People keep judgment and responsibility. We can keep spec-driven development or other approaches that work for us. Demo and Q&A time are separate.",
+    notes: "We'll start with installation and a bounded task, then explore DT, UX, requirements, and specialist support.\nWe'll use an illustrative Friday-to-Monday order-update case. The separate Apex Dynamics demo follows later.\nHVE-Core offers reusable agents, skills, and instructions. People keep judgment and responsibility. We can keep spec-driven development or other approaches that work for us. Demo and Q&A time are separate.",
     sources: ['core', 'repo'], className: 'section-divider', wave: 'rising-twist',
   },
   {
@@ -180,4 +218,84 @@ export const slideMeta = [
   {"id":"demo-handoff","minutes":5,"part":"demos","title":"A handoff, then a PRD.<br><em>Not permission to build.</em>","notes":"We'll ask the coach for the Problem Statement Complete handoff and read it before moving on. We keep the confidence markers and mark anything still open as assumed or unknown.\nThen we run PRD Builder from the handoff, with no BRD. A BRD is the right artifact when you need a business case. We skip it here to save time, and we say so.\nWe keep the PRD to prototype scope: a few requirements, testable success criteria, and explicit exclusions.\nA handoff and a PRD are not permission to build.","sources":["handoff","apex"],"className":"","wave":""},
   {"id":"demo-rpi","minutes":13,"part":"demos","title":"Follow the evidence.<br><em>Show the decisions.</em>","notes":"Now the build. Research, plan, implement the first phase only, then review, then start the app. Each stage writes an artifact, and the next stage reads it.\nRun /clear between every stage. The next stage then reads the file, not the chat history. Give each stage the path to the file from the stage before.\nShow the research gaps, the plan and its approval point, the real diff and test results, and the review findings. Then say what phase two still needs.\nCareful: if a step runs past its cut-off, use the labelled prepared artifact and say so. Never invent passing tests, acceptance, or production readiness.","sources":["rpi"],"className":"","wave":""},
   {"id":"recap","minutes":2,"part":"demos","title":"What did the evidence<br><em>actually establish?</em>","notes":"Back to where we started. What did we check, and what still needs a decision?\nSeparate what the demo showed, which is process support, from what it did not: customer validation, organizational adoption, production readiness, and delivery gains. The stakeholder documents are fictional teaching material.\nIf the implementation is incomplete, say so and name the decision that is left. Fill the evidence callouts from the rehearsal or the actual run.\nEnd on the loop: the customer and an expert crew, working the problem together.","sources":["engineering","core","apex"],"className":"closing","wave":"center-halo"},
+  {
+    id: 'appendix', part: 'appendix', className: 'section-divider', wave: 'center-halo',
+    title: 'Appendix: <strong>Optional discussion slides</strong>',
+    notes: 'The scheduled talk is complete. Use these slides when a question calls for more background or an example. The appendix is not part of the planned presentation time.',
+    sources: ['engineering', 'guide'],
+  },
+  {
+    id: 'delivery-eras', part: 'appendix', wave: 'stream-progression',
+    title: 'Software delivery changed.<br><em>So did responsibility.</em>',
+    notes: `We've made changes like this before. Packaged software meant coordinating releases. Agile shortened feedback cycles. Cloud brought responsibility for the running service. DevOps brought development and operations closer together.
+Co-engineering went further: build with the customer and leave them able to operate and improve the result.
+These dates are reference points, not invention dates. The practices overlap. We haven't replaced them; we've built on top of them.
+AI raises another question about responsibility, not just tools. Faster implementation changes what we need from the rest of delivery.`,
+    sources: ['engineering', 'fde', 'cics', 'agile', 'devops', 'cloud', 'coengineering', 'copilotx'],
+  },
+  {
+    id: 'agentic-cracks', part: 'appendix', wave: 'center-halo',
+    title: 'More code does not mean<br><em>better outcomes.</em>',
+    notes: `More code. More prototypes. Both are useful, but they don't tell us whether we're solving the right problem.
+The cracks are familiar: handoffs, waiting for decisions, wrong problems, late feedback, late assurance. AI didn't invent them. Faster output makes them harder to ignore.
+Imagine agents doing most implementation. We're asking what would need to change, not predicting what will happen. Who chooses the problem? Who accepts the result?
+We don't need slower engineering or a new central approval queue. We need evidence and people who can act.`,
+    sources: ['engineering', 'fde'],
+  },
+  {
+    id: 'dashboard-request', part: 'appendix', wave: 'center-halo',
+    title: 'Delivering software faster.<br><em>But not delivering the outcome.</em>',
+    notes: `Here's a made-up example. Customers keep calling support about their orders. The request comes back: reduce order calls, let's build an AI chatbot.
+We build it quickly. It works as specified. Fantastic. Job done?
+The carrier moves a delivery from Friday to Monday. The order record still says Friday. Nobody owns getting that update into the order system and through to the customer. So the chatbot confidently repeats Friday.
+This isn't a hallucination. It's a reliable answer from unreliable information. The green check means we shipped a chatbot, not that we helped the customer.
+Faster implementation didn't create the missing handoff. It helped us deliver the requested answer before checking the problem.
+Can the customer trust the new delivery date and know what to do next? That's what we need to test. That's a proposed success criterion, not a result we've measured.`,
+    sources: ['engineering', 'dt'],
+  },
+  {
+    id: 'team-example', part: 'appendix', wave: 'split-diagonal',
+    title: 'Expertise stays.<br><em>Handoffs change.</em>',
+    notes: `I suspect many of us have seen the picture on the left. Everyone's part is done, but somehow the outcome isn't.
+The joke is about the handoff, not about people being bad at their jobs. Each person can do good work and still leave a gap between responsibilities.
+On the right, a small multidisciplinary team shares the goal with the customer and end users.
+We can ask an expert directly and check assumptions together at the time. We share context and build agreement through the work. We can adjust when the evidence changes. Two weeks is a long wait when a feature takes days or hours to build.
+Agreement isn't proof, though. We still need evidence, decision authority, and time to participate. Required independent review and separation of duties stay where needed.
+This is a teaching picture, not measured customer evidence or a team-size target. It explains why closer work can help.`,
+    sources: ['engineering', 'fde', 'rai'],
+  },
+  {
+    id: 'design-example', part: 'appendix', wave: 'stream-progression',
+    title: 'Validate value,<br><em>not just delivery.</em>',
+    notes: `The pencil matters here. Build an AI chatbot is a request we can change, not a promise we're obliged to fulfil.
+The end user's task is to get a trustworthy revised date and a clear next action. We can agree criteria with end users and domain experts, then test whether the option actually helps them do that.
+We haven't run those tests in this example. We haven't proved that a chatbot fails or that another interface wins.
+If the evidence says this option doesn't help, we can change it, stop it, or rethink it. If the evidence is unclear, we need to investigate. The named customer, end user, or product decision owner makes and records the decision.
+We can stop building the chatbot and still own the job of helping the customer.
+Faster coding can let a wrong assumption grow into more work before anyone checks it. That's a risk, not a measured cost claim. We can use the speed to learn before making a bigger commitment.`,
+    sources: ['engineering', 'dt'],
+  },
+  {
+    id: 'lifecycle-example', part: 'appendix', wave: 'dual-column-contrast',
+    title: 'Give AI context, checks,<br><em>and expert judgment.</em>',
+    notes: `Let's take the same request on both sides: add authentication to the checkout flow.
+Without context, the model can produce a guess that looks informed. A popular library, plausible defaults, perhaps tests built around those defaults. It looks right until it meets our actual system in production.
+Now we add three things.
+Relevant context: our requirements, architecture, identity patterns, governance, and security rules.
+Recorded decisions: kept in files, not in an old chat, so the next session or agent can start from what was agreed.
+Executable checks: tests and rules that run against each change.
+Then expert judgment. A test can pass because the code follows the rule we wrote. That doesn't tell us whether the rule helps the customer.
+We need to keep inputs current and focused, and review any model summary before it becomes a recorded decision. Better context doesn't guarantee correct or secure output. Required independent assurance still applies.
+The request hasn't changed. The evidence around it has.`,
+    sources: ['engineering', 'rai'],
+  },
+  {
+    id: 'team-support', part: 'appendix', wave: 'center-halo',
+    title: 'HVE-Core supports<br><em>the whole team.</em>',
+    notes: `HVE-Core provides free, open-source AI agent and skill definitions we can customize with our organizational knowledge, practices, and governance.
+Agents and skills help program managers shape requirements and backlogs, UX designers explore needs with a Design Thinking coach, architects develop decisions and diagrams, and operations teams prepare runbooks and checks. Engineers get support to research, plan, implement, and review.
+A data scientist gets help to plan and build notebooks and dashboards. When they're unavailable, we can make informed decisions without removing specialist responsibility.
+These are reusable starting points from the Microsoft ISE team, not finished work or guaranteed production readiness. Coverage varies by role. Pillar numbers show connections, not exclusive ownership. People keep responsibility for evidence, judgment, and decisions.`,
+    sources: ['core', 'repo', 'roles', 'datascience'],
+  },
 ];

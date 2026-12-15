@@ -1,13 +1,14 @@
 /**
- * Leadership slide bodies, plus the retained practitioner team pass.
+ * Leadership and appendix slide bodies, plus the retained practitioner team pass.
  * Parameters: none. Each key is a slide id; each value is the slide body HTML.
  * Usage: import { leadershipBodies } from './bodies-leadership.mjs'.
  */
 import {
-  arrow, node, chip, band, fig, takeaway, grid, chain, ret, icon, crack,
+  arrow, node, band, fig, takeaway, grid, icon, crack,
   lane, under, laneGroup, legend,
 } from './diagrams.mjs';
 import { qrSvg } from './qr.mjs';
+import { sources } from './sources.mjs';
 
 const acceleratorCapabilities = [
   ['Security', 'shield', 'purple'], ['SRE / Operations', 'loop', 'teal'],
@@ -29,9 +30,9 @@ const reuseTrail = 'M8 52H104C218 52 218 22 332 22C446 22 446 52 560 52C674 52 6
 const reuseStops = [
   ['person', 'purple', 'Show the way', 'An expert has a practice that works.'],
   ['pencil', 'teal', 'Write it down', 'Make it an agent, skill, instruction, or check.'],
-  ['shield', 'warm', 'Review and own', 'A named owner. Checks must pass.'],
+  ['shield', 'warm', 'Review and own', 'Name an expert. Test against current rules.'],
   ['team', 'purple', 'Teams adapt it', 'Fit it to the real case.'],
-  ['loop', 'teal', 'Update or retire', 'Keep it current or remove it.'],
+  ['loop', 'teal', 'Update or retire', 'Recheck when the rules change.'],
 ];
 
 const toolingStages = [
@@ -47,14 +48,6 @@ const toolingRoles = [
 
 const toolingBadge = (symbol, tone) =>
   `<span class="tooling-badge tone-${tone}" aria-hidden="true">${icon(symbol)}</span>`;
-
-const contextGuessRoute = 'M216 144C262 144 262 46 312 46C360 46 372 84 420 70C468 56 480 24 540 40C600 56 600 92 660 76C720 60 740 34 800 46H880';
-const contextInformedRoute = 'M216 144C262 144 262 188 312 188H880';
-
-const contextGates = [
-  ['document', 'teal', 'Relevant context'], ['book', 'teal', 'Recorded decisions'],
-  ['shield', 'teal', 'Executable checks'], ['team', 'purple', 'Expert judgment'],
-];
 
 const frameworkPrinciples = [
   ['1', 'Multidisciplinary teams', 'Experts share one outcome'],
@@ -113,6 +106,14 @@ const teamSpoke = ([tone], index) => {
 
 const teamLegend = `<ul class="team-legend" aria-label="Pillars">${teamPillars.map(([tone, number, name]) =>
   `<li class="tone-${tone}"><b class="team-badge team-solid">${number}</b><span>${name}</span></li>`).join('')}</ul>`;
+
+const contextGuessRoute = 'M216 144C262 144 262 46 312 46C360 46 372 84 420 70C468 56 480 24 540 40C600 56 600 92 660 76C720 60 740 34 800 46H880';
+const contextInformedRoute = 'M216 144C262 144 262 188 312 188H880';
+const contextGates = [
+  ['document', 'teal', 'Relevant context'], ['book', 'teal', 'Recorded decisions'],
+  ['shield', 'teal', 'Executable checks'], ['team', 'purple', 'Expert judgment'],
+];
+const crackLabels = ['Handoffs', 'Decision waits', 'Wrong problem', 'Late feedback', 'Late assurance'];
 
 function panel(iconName, caption, big, status, state, cls = '') {
   return `<div class="panel${cls ? ` ${cls}` : ''}">${icon(iconName)}<em>${caption}</em><strong>${big}</strong><b class="status ${state}">${icon(state === 'met' ? 'check' : 'question')}${status}</b></div>`;
@@ -180,8 +181,6 @@ function routes(items) {
   return `<nav class="routes">${items.join('')}</nav>`;
 }
 
-const crackLabels = ['Handoffs', 'Decision waits', 'Wrong problem', 'Late feedback', 'Late assurance'];
-
 const closeFields = [
   ['purple', 'team', 'Team', 'One team'],
   ['gold', 'flag', 'Outcome', 'One real outcome'],
@@ -211,7 +210,7 @@ const openQrCard = target => `<div class="wr-qr tone-${target.tone}">
 
 const openFacts = [
   ['purple', 'team', 'Open source', 'Maintained by Microsoft. Pull requests welcome.'],
-  ['teal', 'loop', 'Stay current', 'Fork it. Merge upstream changes when ready.'],
+  ['teal', 'loop', 'Support the whole team', 'Product, design, engineering, and operations can start with assets they adapt.'],
   ['warm', 'pencil', 'Make it yours', 'Use what helps. Drop the rest. Keep your spec-driven and other workflows.'],
 ];
 
@@ -220,17 +219,11 @@ const openFact = ([tone, symbol, title, detail]) => `<li class="wr-fact tone-${t
   `<span class="wr-text"><strong>${title}</strong><span>${detail}</span></span></li>`;
 
 export const leadershipBodies = {
-  hve: `<div class="cover-presenter" role="group" aria-label="Presenter">
-    <img class="cover-photo" src="./images/daniel-scott-raynsford.jpg" alt="Daniel Scott-Raynsford">
-    <div class="presenter-copy"><strong>Daniel Scott-Raynsford</strong><span>Sr. Partner Solution Architect • AI &amp; Apps • Microsoft EPS</span></div>
-  </div>`,
+  appendix: '',
 
   'delivery-eras': fig('Delivery changes and responsibilities on a timeline from 1970 to 2026',
     deliveryTimeline(), 'milestone-figure') +
     takeaway('AI is more than a tool rollout. Like earlier shifts in software delivery, it asks us to rethink how teams organize and deliver outcomes.'),
-
-  'outcomes-question': `<img class="section-divider-art" src="./images/good-news.png" width="1536" height="1024"
-    alt="An AI engine runs through a broken process while people work nearby. The caption says: Good news, we can now do the wrong thing a thousand times faster.">`,
 
   'agentic-cracks': fig('More output above an unchanged delivery model with five unresolved gaps',
     `<div class="cracks-composition">
@@ -244,6 +237,94 @@ export const leadershipBodies = {
         `<div class="fracture">${crack(i)}<strong class="fracture-label">${label}</strong></div>`).join('')}</div>
     </div>`) +
     takeaway('More code and prototypes do not guarantee better outcomes.<br>Evidence and clear decision ownership are required.'),
+
+  'dashboard-request': fig('A delivered chatbot still uses an unchanged order record and misses the carrier update from Friday to Monday',
+    grid('1fr 96px 1fr', [
+      panel('spark', 'The requested solution', '“Reduce order calls.<br>Build an AI chatbot.”', 'Chatbot shipped. Same order record.', 'met'),
+      '<div class="gap-link" aria-hidden="true"><i></i><b>≠</b><i></i></div>',
+      panel('person', 'The unresolved customer problem', 'Carrier: now Monday.<br>Chatbot: still Friday.', 'Missing update. No owner.', 'open', 'warm'),
+    ], 'panels')) + takeaway('Faster implementation can multiply solutions to the wrong problem.<br>The outcome: customers know the revised date and what to do next.'),
+
+  'team-example': `<div class="team-story">
+    <figure class="team-figure" aria-label="Separate handoffs compared with close multidisciplinary work">
+      <div class="team-comparison">
+        <div class="team-scene"><h3>“My part is done.”</h3>
+          <img class="team-scene-art" src="./images/my-part-is-done.png" width="1536" height="1024"
+            alt="Work is thrown over a wall to someone who lacks its context.">
+        </div>
+        <div class="team-scene shared"><h3>“Our outcome works.”</h3>
+          <img class="team-scene-art" src="./images/shared-goal.png" width="1024" height="1024"
+            alt="A close multidisciplinary crew shares one goal and one piece of work, with expert review retained.">
+        </div>
+      </div>
+    </figure>
+    <ul class="team-reasons" aria-label="Why close teamwork helps">
+      <li><strong>Decide sooner</strong><p>Ask experts directly.<br>Check assumptions together.</p></li>
+      <li><strong>Build alignment and buy-in</strong><p>Share context and decisions.<br>Build agreement as you work.</p></li>
+      <li><strong>Adjust continuously</strong><p>Check and adapt throughout,<br>not after a long delivery cycle.</p></li>
+    </ul>
+  </div>` + takeaway('Keep the expertise and required review. Shorten the feedback loop.'),
+
+  'design-example': `<figure class="value-figure" aria-label="Test the requested chatbot against the customer's task">
+    <div class="value-draft">
+      <div class="value-sheet">
+        <p class="value-request">&ldquo;Build an AI chatbot.&rdquo;</p>
+        <p class="value-principle">Test the option against the customer's task:<br>
+          <strong>a trustworthy revised date and a clear next action.</strong></p>
+      </div>
+      <svg class="value-pencil" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+        <g transform="rotate(39 80 80)">
+          <path d="M62 36H98V125L80 150L62 125Z" fill="#ffd7a6" stroke="#b85a20"
+            stroke-width="3" stroke-linejoin="round"/>
+          <path d="M62 36H98V125H62Z" fill="#f4a44b"/>
+          <path d="M72 38V123M88 38V123" stroke="#ffdda5" stroke-width="4"/>
+          <path d="M62 36V20Q62 10 72 10H88Q98 10 98 20V36Z" fill="#d8c6f0" stroke="#7651aa"
+            stroke-width="3"/>
+          <path d="M62 34H98V47H62Z" fill="#f2edf8" stroke="#7651aa" stroke-width="3"/>
+          <path d="M73 140L80 150L87 140Z" fill="#292239"/>
+        </g>
+      </svg>
+    </div>
+  </figure>` + takeaway('Test value early. Change or stop options that do not help.<br>' +
+    '<span class="value-why">Faster AI coding can mean more rework when the idea is wrong.</span>'),
+
+  'lifecycle-example': `<figure class="context-scene"
+    aria-label="From the same request, guessing leads to work that looks right but may fail later. Relevant context, recorded decisions, executable checks, and expert judgment lead to work checked against your rules.">
+    <div class="context-map">
+      <svg class="context-routes" viewBox="0 0 1088 288" aria-hidden="true" focusable="false">
+        <path class="context-ribbon tone-warm" d="${contextGuessRoute}"/>
+        <path class="context-core tone-warm" d="${contextGuessRoute}"/>
+        <path class="context-ribbon tone-teal" d="${contextInformedRoute}"/>
+        <path class="context-core tone-teal" d="${contextInformedRoute}"/>
+      </svg>
+      <p class="context-start"><span>Same request</span><strong>Add authentication to the checkout flow</strong></p>
+      <p class="context-guess">Guesses that look informed</p>
+      <p class="context-end context-end-guess tone-warm"><span>Looks right.<br>May fail later.</span></p>
+      <ol class="context-gates">
+        ${contextGates.map(([symbol, tone, label]) => `<li class="tone-${tone}">
+          <span class="context-badge" aria-hidden="true">${icon(symbol)}</span><span>${label}</span></li>`).join('')}
+      </ol>
+      <p class="context-end context-end-informed tone-teal"><span>Checked against your rules</span></p>
+    </div>
+  </figure>` + takeaway('The request is the same. The inputs change the work.<br>' +
+    '<span class="context-why">Experts still judge whether the result is right.</span>'),
+
+  'team-support': `<figure class="team-scene"
+    aria-label="HVE-Core is one toolkit of agents, skills, and instructions. It gives six roles a starting point: program manager, UX designer with a Design Thinking coach, architect, operations, data scientist, and engineer. Each role connects to one of the four pillars.">
+    <svg class="team-spokes" viewBox="0 0 1120 288" aria-hidden="true" focusable="false">
+      ${teamRoles.map(teamSpoke).join('')}
+    </svg>
+    <div class="team-hub"><span class="team-hub-icon" aria-hidden="true">${icon('team')}</span><strong>HVE-Core</strong><span>Agents, skills, instructions</span></div>
+    <ul class="team-side team-left">${teamRoles.slice(0, 3).map(teamCard).join('')}</ul>
+    <ul class="team-side team-right">${teamRoles.slice(3).map(teamCard).join('')}</ul>
+    ${teamLegend}
+  </figure>` + takeaway('Give every role a reusable starting point.<br>' +
+    '<span class="team-why">Customize it for your organization.</span>'),
+
+  hve: `<div class="cover-presenter" role="group" aria-label="Presenter">
+    <img class="cover-photo" src="./images/daniel-scott-raynsford.jpg" alt="Daniel Scott-Raynsford">
+    <div class="presenter-copy"><strong>Daniel Scott-Raynsford</strong><span>Sr. Partner Solution Architect • AI &amp; Apps • Microsoft EPS</span></div>
+  </div>`,
 
   handoffs: `<div class="fig cadence-figure" data-cadence data-phase="2" role="group"
     aria-label="Implementation shrinks and accelerates while planning, decisions, review, and human handoffs keep their old pace. The dashed ring shows the earlier implementation cycle.">
@@ -268,13 +349,6 @@ export const leadershipBodies = {
     </div>
     <div class="cadence-notes"><span>Security, quality, and operations checks stay.</span><span>Illustrative rhythms, not measured durations.</span></div>
   </div>` + takeaway('Faster implementation needs faster learning and decisions, not fewer checks.'),
-
-  'dashboard-request': fig('A delivered chatbot still uses an unchanged order record and misses the carrier update from Friday to Monday',
-    grid('1fr 96px 1fr', [
-      panel('spark', 'The requested solution', '“Reduce order calls.<br>Build an AI chatbot.”', 'Chatbot shipped. Same order record.', 'met'),
-      '<div class="gap-link" aria-hidden="true"><i></i><b>≠</b><i></i></div>',
-      panel('person', 'The unresolved customer problem', 'Carrier: now Monday.<br>Chatbot: still Friday.', 'Missing update. No owner.', 'open', 'warm'),
-    ], 'panels')) + takeaway('Faster implementation can multiply solutions to the wrong problem.<br>The outcome: customers know the revised date and what to do next.'),
 
   'feedback-window': fig('More delivery decisions outpace business validation. An agent makes an assumption in the fast implementation loop. The same unvalidated business rule accumulates in behaviour, tests, and later increments. A shared return route runs below the implementation loop and rises to just outside its lower edge.',
     `<div class="amplification-diagram" data-amplification data-copies="3">
@@ -334,6 +408,8 @@ export const leadershipBodies = {
     </div>`, 'readiness-figure') +
     takeaway('More finished code.<br>More unfinished readiness work.'),
 
+  'outcomes-question': '',
+
   'outcomes-response': '',
 
   'hve-model': fig('From serial handoffs to a short circular learning loop around the customer and expert crew, supported by delivery functions', `<div class="model operating-model" data-operating-model data-stage="complete">
@@ -376,60 +452,21 @@ export const leadershipBodies = {
       '<div class="orb"><strong>One jointly owned outcome</strong></div>',
       `<div class="col">${node('Decision owner', '', 'compact')}${node('Shared team duties', '', 'compact')}${node('Mentoring + pairing', '', 'compact')}</div>`,
     ])}</div>
-    ${band('Continuous alignment', 'purple')}`) + takeaway('Distributed expertise. Not separate queues.'),
+    ${band('Continuous alignment', 'purple')}`) + takeaway('Decide when the work needs it, not when the calendar says so.'),
 
-  'team-example': `<div class="team-story">
-    <figure class="team-figure" aria-label="Separate handoffs compared with close multidisciplinary work">
-      <div class="team-comparison">
-        <div class="team-scene"><h3>“My part is done.”</h3>
-          <img class="team-scene-art" src="./images/my-part-is-done.png" width="1536" height="1024"
-            alt="Work is thrown over a wall to someone who lacks its context.">
-        </div>
-        <div class="team-scene shared"><h3>“Our outcome works.”</h3>
-          <img class="team-scene-art" src="./images/shared-goal.png" width="1024" height="1024"
-            alt="A close multidisciplinary crew shares one goal and one piece of work, with expert review retained.">
-        </div>
-      </div>
-    </figure>
-    <ul class="team-reasons" aria-label="Why close teamwork helps">
-      <li><strong>Decide sooner</strong><p>Ask experts directly.<br>Check assumptions together.</p></li>
-      <li><strong>Build alignment and buy-in</strong><p>Share context and decisions.<br>Build agreement as you work.</p></li>
-      <li><strong>Adjust continuously</strong><p>Check and adapt throughout,<br>not after a long delivery cycle.</p></li>
-    </ul>
-  </div>` + takeaway('Keep the expertise and required review. Shorten the feedback loop.'),
-
-  'design-thinking': `<figure class="dt-figure"
-      aria-label="Design Thinking: customer evidence can reopen the Problem, Solution, and Implementation spaces">
+  'design-thinking': `<figure class="dt-figure">
     <img class="dt-art" src="./images/design-thinking-customer-evidence.png" width="1536" height="1024"
       alt="Customer evidence can change any decision.
         Problem: Explore and Focus. Are we solving the right problem?
         Solution: Explore and Focus. Does this idea help people?
         Implementation: Test in real use. Does it work in real use?">
-  </figure>` + takeaway('Use AI speed to test assumptions, not build the wrong thing faster.<br>' +
-    '<span class="dt-context">Lower coding barriers do not replace customer and domain expertise.</span>'),
-
-  'design-example': `<figure class="value-figure" aria-label="Test the requested chatbot against the customer's task">
-    <div class="value-draft">
-      <div class="value-sheet">
-        <p class="value-request">&ldquo;Build an AI chatbot.&rdquo;</p>
-        <p class="value-principle">Test the option against the customer's task:<br>
-          <strong>a trustworthy revised date and a clear next action.</strong></p>
-      </div>
-      <svg class="value-pencil" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
-        <g transform="rotate(39 80 80)">
-          <path d="M62 36H98V125L80 150L62 125Z" fill="#ffd7a6" stroke="#b85a20"
-            stroke-width="3" stroke-linejoin="round"/>
-          <path d="M62 36H98V125H62Z" fill="#f4a44b"/>
-          <path d="M72 38V123M88 38V123" stroke="#ffdda5" stroke-width="4"/>
-          <path d="M62 36V20Q62 10 72 10H88Q98 10 98 20V36Z" fill="#d8c6f0" stroke="#7651aa"
-            stroke-width="3"/>
-          <path d="M62 34H98V47H62Z" fill="#f2edf8" stroke="#7651aa" stroke-width="3"/>
-          <path d="M73 140L80 150L87 140Z" fill="#292239"/>
-        </g>
-      </svg>
-    </div>
-  </figure>` + takeaway('Test value early. Change or stop options that do not help.<br>' +
-    '<span class="value-why">Faster AI coding can mean more rework when the idea is wrong.</span>'),
+    <div class="dt-player" id="max-power-player" hidden></div>
+  </figure>
+  <p class="takeaway">What would show that the fast option helps the customer?</p>
+  <div class="dt-clip-actions routes">
+    <button type="button" data-max-power aria-controls="max-power-player" aria-expanded="false" hidden>Open Max Power clip</button>
+    <a href="${sources.maxpower[1]}" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+  </div>`,
 
   accelerators: `<figure class="accelerator-figure"
     aria-label="Reusable assets feed a capability library, and matching capability icons extend a small team">
@@ -515,8 +552,8 @@ export const leadershipBodies = {
       <path d="M788 2V14Q788 26 776 26H572Q560 26 560 14V8M553 15L560 6L567 15"/>
     </svg>
     <p class="reuse-return-label">Contribute improvements back</p>
-  </figure>` + takeaway('Collate, curate, govern, and share expert practice.<br>' +
-    '<span class="reuse-why">One example process, not a prescription. Reuse does not replace review.</span>'),
+  </figure>` + takeaway('Security reviewer · Last reviewed: Never<br>' +
+    '<span class="reuse-why">Expert guidance needs an owner after version one.</span>'),
 
   'lifecycle-ai': `<figure class="tooling-scene"
     aria-label="Security checks and review happen at every lifecycle stage, and AI assists every stage for seven kinds of role. Experts stay accountable.">
@@ -532,29 +569,8 @@ export const leadershipBodies = {
       ${toolingRoles.map(([name, symbol, tone]) => `<li class="tone-${tone}">${toolingBadge(symbol, tone)}<span>${name}</span></li>`).join('')}
     </ul>
     <p class="tooling-accountable">${icon('check')}<span>Experts stay accountable and set review to match the risk</span></p>
-  </figure>` + takeaway('Continuous checks keep pace only with AI at every stage.<br>' +
-    '<span class="tooling-why">More speed needs more direction, from one shared baseline.</span>'),
-
-  'lifecycle-example': `<figure class="context-scene"
-    aria-label="From the same request, guessing leads to work that looks right but may fail later. Relevant context, recorded decisions, executable checks, and expert judgment lead to work checked against your rules.">
-    <div class="context-map">
-      <svg class="context-routes" viewBox="0 0 1088 288" aria-hidden="true" focusable="false">
-        <path class="context-ribbon tone-warm" d="${contextGuessRoute}"/>
-        <path class="context-core tone-warm" d="${contextGuessRoute}"/>
-        <path class="context-ribbon tone-teal" d="${contextInformedRoute}"/>
-        <path class="context-core tone-teal" d="${contextInformedRoute}"/>
-      </svg>
-      <p class="context-start"><span>Same request</span><strong>Add authentication to the checkout flow</strong></p>
-      <p class="context-guess">Guesses that look informed</p>
-      <p class="context-end context-end-guess tone-warm"><span>Looks right.<br>May fail later.</span></p>
-      <ol class="context-gates">
-        ${contextGates.map(([symbol, tone, label]) => `<li class="tone-${tone}">
-          <span class="context-badge" aria-hidden="true">${icon(symbol)}</span><span>${label}</span></li>`).join('')}
-      </ol>
-      <p class="context-end context-end-informed tone-teal"><span>Checked against your rules</span></p>
-    </div>
-  </figure>` + takeaway('The request is the same. The inputs change the work.<br>' +
-    '<span class="context-why">Experts still judge whether the result is right.</span>'),
+  </figure>` + takeaway('Check early. Check again when the work changes.<br>' +
+    '<span class="tooling-why">Use what you learn in production to choose what to do next.</span>'),
 
   'outcomes-action': '',
 
@@ -567,18 +583,6 @@ export const leadershipBodies = {
     </div>
   </figure>` + takeaway('Principles endure. Technology evolves.<br>' +
     '<span class="framework-why">Choose tools that help. Keep the principles when tools change.</span>'),
-
-  'team-support': `<figure class="team-scene"
-    aria-label="HVE-Core is one toolkit of agents, skills, and instructions. It gives six roles a starting point: program manager, UX designer with a Design Thinking coach, architect, operations, data scientist, and engineer. Each role connects to one of the four pillars.">
-    <svg class="team-spokes" viewBox="0 0 1120 288" aria-hidden="true" focusable="false">
-      ${teamRoles.map(teamSpoke).join('')}
-    </svg>
-    <div class="team-hub"><span class="team-hub-icon" aria-hidden="true">${icon('team')}</span><strong>HVE-Core</strong><span>Agents, skills, instructions</span></div>
-    <ul class="team-side team-left">${teamRoles.slice(0, 3).map(teamCard).join('')}</ul>
-    <ul class="team-side team-right">${teamRoles.slice(3).map(teamCard).join('')}</ul>
-    ${teamLegend}
-  </figure>` + takeaway('Give every role a reusable starting point.<br>' +
-    '<span class="team-why">Customize it for your organization.</span>'),
 
   'hve-core-open': `<figure class="wr-scene"
     aria-label="HVE-Core is open source and maintained by Microsoft. Scan the codes for the GitHub repository and the documentation site. Use what helps, drop the rest, and keep your own workflows.">

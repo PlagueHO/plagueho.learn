@@ -12,6 +12,7 @@ export const sources = {
   fte: ['Frontier Transformation Engineer learning journey', 'https://skillupwithlevelup.com/frontier'],
   specialization: ['Frontier Partner specialization', 'https://partner.microsoft.com/en-us/partnership/specialization/frontier-partner'],
   engineering: ['Engineering Fundamentals Playbook', 'https://microsoft.github.io/code-with-engineering-playbook/'],
+  scrum: ['The Scrum Guide', 'https://scrumguides.org/scrum-guide.html'],
   accelerators: ['HVE Accelerators Hub', 'https://learn.microsoft.com/en-us/industry/playbook/'],
   core: ['HVE-Core documentation', 'https://microsoft.github.io/hve-core/docs/'],
   repo: ['HVE-Core repository', 'https://github.com/microsoft/hve-core'],
@@ -21,6 +22,7 @@ export const sources = {
     'https://github.com/microsoft/hve-core/blob/main/docs/hve-guide/roles/README.md',
   ],
   dt: ['Design Thinking guide', 'https://microsoft.github.io/hve-core/docs/design-thinking/'],
+  maxpower: ['The Max Power Way (optional clip)', 'https://www.youtube.com/watch?v=7P0JM3h7IQk'],
   designcouncil: [
     'Design Council: Framework for Innovation',
     'https://www.designcouncil.org.uk/resources/framework-for-innovation/',

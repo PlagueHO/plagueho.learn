@@ -287,6 +287,10 @@ body[data-speaker-layout] .hve-speaker-notes.hidden .value {
   color: #4e247e;
 }
 
+.hve-slide-remaining[hidden] {
+  display: none;
+}
+
 .hve-slide-remaining strong {
   font-size: inherit;
   font-variant-numeric: tabular-nums;

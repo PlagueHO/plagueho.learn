@@ -97,6 +97,7 @@ export function presenterMarkup() {
       <a href="#/hve">Introduction to HVE</a>
       <a href="#/deep-dive">Diving deeper into HVE-Core</a>
       <a href="#/demo-install">Demos</a>
+      <a href="#/appendix">Appendix</a>
     </nav>
     <section id="presenter-keys" class="presenter-popover" aria-label="Keyboard shortcuts" hidden>
       <strong>Keyboard shortcuts</strong>
@@ -319,7 +320,9 @@ export function setupPresenterControls(deck, { openNotes, closeNotes }) {
     position.textContent = `${String(deck.getSlides().indexOf(deck.getCurrentSlide()) + 1).padStart(2, '0')} / ${deck.getTotalSlides()}`;
     for (const link of toolbar.querySelectorAll('#presenter-sections a')) {
       const current = deck.getCurrentSlide().dataset.part;
-      const matches = link.hash === ({ leadership: '#/hve', 'deep-dive': '#/deep-dive', demos: '#/demo-install' })[current];
+      const matches = link.hash === ({
+        leadership: '#/hve', 'deep-dive': '#/deep-dive', demos: '#/demo-install', appendix: '#/appendix',
+      })[current];
       if (matches) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
