@@ -613,44 +613,6 @@ html.print-pdf .reveal .slides section { height: 720px !important; }
   border: 1px solid var(--cap-edge); border-radius: 20px; background: #ffffff; box-shadow: 0 6px 16px rgba(92, 45, 145, .1);
 }
 
-/* Team pass: one pass for exploring HVE-Core and applying HVE together */
-#team-pass .close-scene { position: relative; display: flex; align-items: center; flex: none; height: 290px; }
-#team-pass .close-scene :where(p, ul, li) { margin: 0; padding: 0; list-style: none; }
-#team-pass .tone-purple { --cap-ink: #5c2d91; --cap-tint: #eee5fa; --cap-edge: #cbb6e8; }
-#team-pass .tone-teal { --cap-ink: #1b786e; --cap-tint: #dcefe9; --cap-edge: #b1d6c9; }
-#team-pass .tone-warm { --cap-ink: #9c3e08; --cap-tint: #ffead7; --cap-edge: #ecc7a8; }
-#team-pass .tone-gold { --cap-ink: #86580f; --cap-tint: #fff1d1; --cap-edge: #e6cd96; }
-#team-pass .tone-slate { --cap-ink: #4a4361; --cap-tint: #f1eef7; --cap-edge: #d7d0e5; }
-#team-pass .close-ticket { width: 100%; filter: drop-shadow(0 12px 22px rgba(92, 45, 145, .2)); }
-#team-pass .close-pass {
-  display: flex; height: 262px; overflow: hidden; border-radius: 26px; background: #ffffff;
-  -webkit-mask: radial-gradient(circle at calc(100% - 250px) 0, #0000 19px, #000 20px), radial-gradient(circle at calc(100% - 250px) 100%, #0000 19px, #000 20px);
-  -webkit-mask-composite: source-in;
-  mask: radial-gradient(circle at calc(100% - 250px) 0, #0000 19px, #000 20px), radial-gradient(circle at calc(100% - 250px) 100%, #0000 19px, #000 20px);
-  mask-composite: intersect;
-}
-#team-pass .close-main { display: flex; flex: 1; flex-direction: column; min-width: 0; }
-#team-pass .close-band { display: flex; flex: none; align-items: center; justify-content: space-between; height: 70px; padding: 0 28px; background: #5c2d91; color: #ffffff; }
-#team-pass .close-band-title { display: inline-flex; align-items: center; gap: 14px; font-size: 32px; font-weight: 700; line-height: 1; }
-#team-pass .close-chip { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--cap-ink); color: #ffffff; }
-#team-pass .close-chip .ico { display: block; width: 30px; height: 30px; margin: 0; color: #ffffff; }
-#team-pass .close-band .close-chip { width: 44px; height: 44px; background: rgba(255, 255, 255, .2); }
-#team-pass .close-band .close-chip .ico { width: 26px; height: 26px; }
-#team-pass .close-pillars { display: inline-flex; align-items: center; gap: 10px; }
-#team-pass .close-badge { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #ffffff; color: var(--cap-ink); font-size: 23px; font-weight: 800; line-height: 1; }
-#team-pass .close-fields { display: grid; flex: 1; grid-template-columns: 1fr 1fr; align-content: center; gap: 22px 24px; padding: 0 28px; }
-#team-pass .close-field { display: flex; align-items: center; gap: 16px; min-width: 0; }
-#team-pass .close-text { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
-#team-pass .close-text span { color: var(--muted); font-size: 21px; font-weight: 500; line-height: 1.1; }
-#team-pass .close-text strong { color: var(--ink); font-size: 27px; font-weight: 700; line-height: 1.1; }
-#team-pass .close-stub {
-  display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 250px; padding: 0 22px;
-  border-left: 3px solid #e3daf2; background: #f1eef7; text-align: center;
-}
-#team-pass .close-stub strong { color: var(--ink); font-size: 28px; font-weight: 700; line-height: 1.1; }
-#team-pass .close-stub > span:last-child { color: var(--muted); font-size: 21px; font-weight: 500; line-height: 1.2; }
-#team-pass .takeaway { font-size: 28px; }
-
 /* Four structural pillars, revealed one complete challenge-to-practice column at a time. */
 #constraints-pillars .pillar-figure { gap: 0; }
 #constraints-pillars .pillar-columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; height: 306px; }
