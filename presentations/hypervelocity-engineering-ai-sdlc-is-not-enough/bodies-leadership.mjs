@@ -181,20 +181,6 @@ function routes(items) {
   return `<nav class="routes">${items.join('')}</nav>`;
 }
 
-const closeFields = [
-  ['purple', 'team', 'Team', 'One team'],
-  ['gold', 'flag', 'Outcome', 'One real outcome'],
-  ['teal', 'book', 'Read first', 'Official documentation'],
-  ['warm', 'person', 'Then use', 'Your role guide'],
-];
-
-const closeField = ([tone, symbol, name, value]) => `<li class="close-field tone-${tone}">` +
-  `<span class="close-chip" aria-hidden="true">${icon(symbol)}</span>` +
-  `<span class="close-text"><span>${name}</span><strong>${value}</strong></span></li>`;
-
-const closePillars = teamPillars.map(([tone, number]) =>
-  `<b class="close-badge tone-${tone}">${number}</b>`).join('');
-
 const openTargets = [
   { tone: 'purple', symbol: 'code', title: 'GitHub repo', host: 'github.com', path: '/microsoft/hve-core',
     url: 'https://github.com/microsoft/hve-core', label: 'QR code for the HVE-Core repository on GitHub' },
@@ -589,21 +575,4 @@ export const leadershipBodies = {
     <div class="wr-qrs">${openTargets.map(openQrCard).join('')}</div>
     <ul class="wr-facts">${openFacts.map(openFact).join('')}</ul>
   </figure>` + routes(['<a href="#/deep-dive">HVE-Core: A practical starter guide →</a>', '<button type="button" data-action="pause">Pause for questions</button>']),
-
-  'team-pass': `<figure class="close-scene"
-    aria-label="Explore HVE-Core through the official documentation, then use your role guide. Apply HVE together with one team on one real outcome, guided by the four numbered pillars. A live demo follows.">
-    <div class="close-ticket"><div class="close-pass">
-      <div class="close-main">
-        <p class="close-band"><span class="close-band-title"><span class="close-chip" aria-hidden="true">${icon('team')}</span>Team pass</span>
-          <span class="close-pillars" aria-hidden="true">${closePillars}</span></p>
-        <ul class="close-fields">${closeFields.map(closeField).join('')}</ul>
-      </div>
-      <div class="close-stub tone-slate">
-        <span class="close-chip" aria-hidden="true">${icon('layers')}</span>
-        <strong>Live demo</strong>
-        <span>See one change, end to end.</span>
-      </div>
-    </div></div>
-  </figure>` + takeaway('Start with one team and one real outcome.')
-    + routes(['<a href="#/apex-decision">Putting it all together →</a>', '<button type="button" data-action="pause">Pause for questions</button>']),
 };

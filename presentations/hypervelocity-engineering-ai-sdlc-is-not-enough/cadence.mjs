@@ -27,8 +27,8 @@ const mergedRoutes = new Map([
   ['#/toolkit', '#/plugin-model'],
   ['#/context', '#/rpi'],
   ['#/demo-route', '#/apex-decision'],
-  ['#/demo-install', '#/apex-baseline'],
-  ['#/demo-discovery', '#/demo-rpi'],
+  ['#/demo-install', '#/demo-setup'],
+  ['#/demo-discovery', '#/demo-handoff'],
 ]);
 
 export function mergedSlideHash(hash) {

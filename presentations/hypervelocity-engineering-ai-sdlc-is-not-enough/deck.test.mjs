@@ -851,7 +851,7 @@ test('merged slide hashes preserve the corresponding phase without adding sectio
   assert.equal(mergedSlideHash('#/team-pass'), '#/recap');
   for (const [previous, replacement] of [
     ['handoff-contract', 'demo-rpi'], ['toolkit', 'plugin-model'], ['context', 'rpi'],
-    ['demo-route', 'apex-decision'], ['demo-install', 'apex-baseline'], ['demo-discovery', 'demo-rpi'],
+    ['demo-route', 'apex-decision'], ['demo-install', 'demo-setup'], ['demo-discovery', 'demo-handoff'],
   ]) {
     assert.equal(mergedSlideHash(`#/${previous}`), `#/${replacement}`);
     assert.ok(byId[replacement]);

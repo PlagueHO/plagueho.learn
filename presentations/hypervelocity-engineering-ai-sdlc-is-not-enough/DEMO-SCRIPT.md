@@ -29,10 +29,16 @@ Open the printed URL and show Signal Feed. The [public mock dashboard](https://a
 
 ### Slide 25: Build with RPI
 
-Paste into the Copilot session:
+In rehearsal, run this prompt in a separate Apex checkout and keep the result as a labelled fallback. During the demo, paste it into the Copilot session for the baseline checkout:
 
 ```text
 /rpi phase=full mode=manual Research the existing app first, then plan and build a Mark as read action and an Unread only filter for Signal Feed. Keep the existing feed order, timestamps, and severity labels. Make this a local demo without a backend, and test the new behavior.
+
+Add a labelled Load demo example control that shows these two fictional events in order, newest first:
+- 10:05 INFO: Weather bulletin. No action required.
+- 10:00 OPS: Sector Alpha assignment. Team acknowledgment still required.
+
+Keep the example visible until reset, regardless of new feed events. Add a Reset demo example control that restores the normal feed. Test loading, marking the assignment as read, filtering it out, and resetting the example.
 ```
 
 Show the research and plan. Approve the plan if it fits the demo:
@@ -45,7 +51,9 @@ Show the diff, actual test results, review, and feature. If RPI identifies the o
 
 ### Slide 26: Revisit with DT Coach
 
-Use a prepared synthetic example: mark an older unacknowledged assignment as read, then enable **Unread only**. It disappears, but still needs action. The example is fictional.
+Select **Load demo example**. Mark the 10:00 assignment as read, then enable **Unread only**. The assignment disappears, but still needs action. The example is fictional. Select **Reset demo example** to restore the normal feed.
+
+If the example is not available, use the labelled rehearsed result. Do not claim that the live walkthrough succeeded.
 
 Start a new Copilot session or use `/clear`, then paste:
 

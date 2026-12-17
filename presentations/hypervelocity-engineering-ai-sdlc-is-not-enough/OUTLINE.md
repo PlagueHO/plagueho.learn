@@ -156,7 +156,7 @@ The outcome is: an incoming dispatcher can identify updates that still need acti
 The [fragmented-picture email](https://github.com/AmieDD/Apex-Dynamics-Response-Systems/blob/main/docs/pre-prototype/02-email-chain-fragmented-picture.md) distinguishes a latest message from a team-acknowledged state. Label this as fictional teaching evidence, not customer research or live validation.
 
 The candidate feature is a plausible Signal Feed "Mark as read" and "Unread only" workflow. A user can clear the feed; it feels like being caught up. The demo deliberately tests that assumption: an older unacknowledged assignment disappears once read, even though it still needs action.
-The feature can pass its own tests and still fail the handoff outcome. No action or acknowledgment is implied by read state; the baseline does not provide that state. The fixture is synthetic and labelled.
+The feature can pass its own tests and still fail the handoff outcome. No action or acknowledgment is implied by read state; the baseline does not provide that state. The RPI prompt in the demo script requests a labelled synthetic example and controls to load and reset it. Rehearse it in a separate checkout for use as a fallback.
 
 | Slide | Demo stage | Action | Evidence to show | Minutes |
 |---|---|---|---|---:|
