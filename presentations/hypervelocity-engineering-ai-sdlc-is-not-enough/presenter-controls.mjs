@@ -7,7 +7,7 @@ import {
   ANNOTATION_COLOURS, ANNOTATION_TOOLS, ANNOTATION_WIDTHS, DEFAULT_ANNOTATION_WIDTH, setupAnnotations,
 } from './annotations.mjs';
 
-const THEMES = ['flowing-blend', 'flowing-dark'];
+const THEMES = ['flowing-blend', 'flowing-dark', 'github-octocat'];
 const HIDE_DELAY = 1800;
 const ICONS = {
   sections: '<path d="M4 5h16M4 12h16M4 19h16"/>',
@@ -88,6 +88,7 @@ export function presenterMarkup() {
     <div class="presenter-group" role="group" aria-label="Settings">
       <label class="presenter-theme"><span>Theme</span><select aria-label="Presentation theme">
         <option value="flowing-blend">Flowing blend</option><option value="flowing-dark">Flowing dark</option>
+        <option value="github-octocat">GitHub Octocat</option>
       </select></label>
       ${button('keys', 'Keyboard shortcuts', 'aria-expanded="false" aria-controls="presenter-keys"')}
       ${button('present', 'Present mode (P)', 'aria-pressed="false"')}
@@ -95,8 +96,8 @@ export function presenterMarkup() {
     </div>
     <nav id="presenter-sections" class="presenter-popover" aria-label="Presentation sections" hidden>
       <a href="#/hve">Introduction to HVE</a>
-      <a href="#/deep-dive">Diving deeper into HVE-Core</a>
-      <a href="#/demo-install">Demos</a>
+      <a href="#/deep-dive">HVE-Core: A practical starter guide</a>
+      <a href="#/apex-decision">Putting it all together</a>
       <a href="#/appendix">Appendix</a>
     </nav>
     <section id="presenter-keys" class="presenter-popover" aria-label="Keyboard shortcuts" hidden>
@@ -235,7 +236,7 @@ export function setupPresenterControls(deck, { openNotes, closeNotes }) {
   function applyTheme() {
     const theme = themeFromUrl(window.location.href);
     if (!theme) {
-      showNotice('Unknown theme. Select Flowing blend or Flowing dark to recover.');
+      showNotice('Unknown theme. Select Flowing blend, Flowing dark, or GitHub Octocat to recover.');
       select.selectedIndex = -1;
       return;
     }
@@ -321,7 +322,7 @@ export function setupPresenterControls(deck, { openNotes, closeNotes }) {
     for (const link of toolbar.querySelectorAll('#presenter-sections a')) {
       const current = deck.getCurrentSlide().dataset.part;
       const matches = link.hash === ({
-        leadership: '#/hve', 'deep-dive': '#/deep-dive', demos: '#/demo-install', appendix: '#/appendix',
+        leadership: '#/hve', 'deep-dive': '#/deep-dive', demos: '#/apex-decision', appendix: '#/appendix',
       })[current];
       if (matches) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');

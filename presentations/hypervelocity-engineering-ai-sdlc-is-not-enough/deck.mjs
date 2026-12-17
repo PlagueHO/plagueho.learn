@@ -27,8 +27,8 @@ function links(keys) {
 export const chapters = ['The outcome gap', 'How HVE changes the work', 'Making it real'];
 
 const partLabels = {
-  'deep-dive': '<b>Diving deeper into HVE-Core</b>',
-  demos: '<b>Demos</b> · Public teaching scenario',
+  'deep-dive': '<b>Section 2</b> · HVE-Core: A practical starter guide',
+  demos: '<b>Section 3</b> · Putting it all together',
   appendix: '<b>Appendix</b> · Optional discussion',
 };
 
@@ -65,9 +65,12 @@ function topChrome({ id, part, chapter }) {
 }
 
 function chapterKicker(chapter) {
-  const total = chapter.total ?? chapters.length;
-  const label = total === 1 ? `Chapter ${chapter.number}` : `Chapter ${chapter.number} of ${total}`;
-  return `<p class="kicker"><b>${label}</b>${steps('kicker-bar', step => step === chapter.number, total)}</p>`;
+  return `<p class="kicker"><b>Chapter ${chapter.number} of ${chapters.length}</b>${steps('kicker-bar',
+    step => step === chapter.number)}</p>`;
+}
+
+function sectionKicker(number) {
+  return `<p class="kicker"><b>Section ${number}</b>${steps('kicker-bar', step => step === number, 3)}</p>`;
 }
 
 function withChapters(list) {
@@ -75,9 +78,7 @@ function withChapters(list) {
   return list.map(slide => {
     if (slide.chapter) current = slide.chapter;
     const divider = Boolean(slide.chapter);
-    const chapter = slide.part === 'leadership'
-      ? { number: current, total: chapters.length }
-      : slide.chapter ? { number: slide.chapter, total: slide.chapterCount } : undefined;
+    const chapter = slide.part === 'leadership' ? { number: current, total: chapters.length } : undefined;
     return { ...slide, chapter, divider };
   });
 }
@@ -102,7 +103,7 @@ export function renderSlides() {
     ${waveBackground(slide.wave || 'cover-cradle', slide.id)}
     ${pillarNumbers[slide.id] ? `<svg class="pillar-backdrop" viewBox="0 0 1280 720" aria-hidden="true" focusable="false"><text x="64" y="700" text-anchor="start" font-size="585" font-weight="650">${pillarNumbers[slide.id]}</text></svg>` : ''}
     ${topChrome(slide)}
-    ${slide.divider ? chapterKicker(slide.chapter) : ''}
+    ${slide.sectionNumber ? sectionKicker(slide.sectionNumber) : slide.divider ? chapterKicker(slide.chapter) : ''}
     <h2>${slide.title}</h2><div class="slide-content">${slide.body}</div>
     ${bottomChrome(index + 1, slides.length, slide.id)}
     <aside class="notes">${slide.notes.split('\n').map(line => `<p>${escapeHtml(line.trim())}</p>`).join('')}${links(slide.sources)}</aside>

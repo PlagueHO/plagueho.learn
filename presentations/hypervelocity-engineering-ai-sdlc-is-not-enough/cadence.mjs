@@ -16,9 +16,19 @@ const keyPhrases = [
 const mergedRoutes = new Map([
   ['#/ai-implementation', '#/handoffs/0'],
   ['#/outcome-waiting', '#/handoffs/1'],
-  ['#/cost', '#/practitioner-workflow'],
-  ['#/outcome-measures', '#/practitioner-workflow'],
-  ['#/adoption-commitments', '#/customize'],
+  ['#/cost', '#/recap'],
+  ['#/outcome-measures', '#/recap'],
+  ['#/adoption-commitments', '#/review'],
+  ['#/team-pass', '#/recap'],
+  ['#/handoff-contract', '#/demo-rpi'],
+  ['#/practitioner-workflow', '#/dt-coach'],
+  ['#/customize', '#/review'],
+  ['#/maintain-toolkit', '#/plugin-model'],
+  ['#/toolkit', '#/plugin-model'],
+  ['#/context', '#/rpi'],
+  ['#/demo-route', '#/apex-decision'],
+  ['#/demo-install', '#/apex-baseline'],
+  ['#/demo-discovery', '#/demo-rpi'],
 ]);
 
 export function mergedSlideHash(hash) {

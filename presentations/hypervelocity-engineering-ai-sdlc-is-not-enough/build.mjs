@@ -35,6 +35,7 @@ await Promise.all([
     'theme.css',
     'presenter-controls.css',
     'flowing-dark.css',
+    'github-octocat.css',
     'presenter-controls.mjs',
     'presentation.mjs',
     'annotations.mjs',

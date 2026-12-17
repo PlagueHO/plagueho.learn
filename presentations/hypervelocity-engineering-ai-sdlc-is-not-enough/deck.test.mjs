@@ -52,7 +52,7 @@ test('introduction sources and spoken paragraphs remain separate in the rendered
 
 test('the shorter introduction preserves the practitioner and demo durations', () => {
   assert.equal(new Set(slides.map(slide => slide.id)).size, slides.length);
-  for (const [part, count, minutes] of [['leadership', 16, 18], ['deep-dive', 13, 30], ['demos', 5, 30]]) {
+  for (const [part, count, minutes] of [['leadership', 16, 18], ['deep-dive', 5, 10], ['demos', 6, 20]]) {
     const section = slides.filter(slide => slide.part === part);
     assert.equal(section.length, count);
     assert.equal(section.reduce((sum, item) => sum + item.minutes, 0), minutes);
@@ -66,10 +66,8 @@ test('slide order follows the approved narrative and pillar examples', () => {
     'hve', 'outcomes-question', 'handoffs', 'feedback-window', 'production-early', 'outcomes-response', 'hve-model',
     'constraints-pillars', 'teams', 'design-thinking', 'accelerators', 'accelerator-example',
     'lifecycle-ai', 'outcomes-action', 'framework-toolkit', 'hve-core-open',
-    'deep-dive', 'plugin-model', 'rpi', 'context', 'toolkit', 'dt-coach', 'handoff-contract',
-    'review', 'practitioner-workflow', 'customize', 'maintain-toolkit',
-    'team-pass', 'demo-route', 'demo-install',
-    'demo-discovery', 'demo-handoff', 'demo-rpi', 'recap',
+    'deep-dive', 'plugin-model', 'rpi', 'dt-coach', 'review',
+    'apex-decision', 'demo-setup', 'apex-baseline', 'demo-rpi', 'demo-handoff', 'recap',
   ]);
   assert.equal(byId.hve.title, 'Hypervelocity Engineering<em>Why adding AI to the SDLC is not enough</em>');
   assert.equal((byId.hve.title.match(/<em>/g) ?? []).length, 1);
@@ -198,148 +196,80 @@ test('the framework and toolkit slide distinguishes methods from technology', ()
 });
 
 
-test('practitioner allocations fit 30 minutes and the published full duration includes demos', async () => {
-  const practitioner = slides.filter(slide => slide.part === 'deep-dive');
-  assert.deepEqual(practitioner.map(slide => slide.minutes), [0.5, 2.5, 3.5, 2.25, 1.75, 3.5, 3.5, 2.5, 3.5, 2.25, 1.75, 1.25, 1.25]);
+test('the published full duration includes the demo and preserves time for live DT Coach', async () => {
   const { presentation } = JSON.parse(await readFile(new URL('./package.json', import.meta.url), 'utf8'));
-  assert.equal(presentation.duration, 78);
-  assert.match(presentation.info, /78 minutes, including demos/);
-  for (const id of ['cost', 'adoption-commitments', 'outcome-measures']) assert.equal(byId[id], undefined);
-  assert.equal(byId['deep-dive'].body, '');
+  assert.equal(presentation.duration, 48);
+  assert.match(presentation.info, /48 minutes/);
+  const demo = slides.filter(slide => slide.part === 'demos');
+  const build = demo.findIndex(slide => slide.id === 'demo-rpi');
+  assert.equal(demo.slice(0, build + 1).reduce((sum, item) => sum + item.minutes, 0), 14);
+  assert.equal(byId['demo-handoff'].minutes, 4);
 });
 
-test('installation and maintenance show runnable commands with current host limits', () => {
-  for (const command of [
-    'copilot plugin marketplace add microsoft/hve-core',
-    'copilot plugin install hve-core@hve-core',
-  ]) assert.ok(text(byId['plugin-model'].body).includes(command), command);
-  assert.match(byId['plugin-model'].body, /\/agent[\s\S]*DT Coach[\s\S]*RPI Agent[\s\S]*rpi-research/);
-  assert.match(byId['plugin-model'].notes, /new Copilot session/);
-  assert.match(byId['plugin-model'].notes, /one install route to avoid duplicate agents/);
-  assert.match(byId['plugin-model'].notes, /\/hve-core:rpi-research/);
-  for (const id of ['plugin-model', 'demo-install']) {
-    assert.match(byId[id].notes, /VS Code picks up CLI-installed plugins/);
-    assert.match(byId[id].notes, /instructions load through applyTo/i);
-    assert.doesNotMatch(byId[id].notes, /instructions are not applied automatically|Copilot app, and VS Code/);
-    assert.match(byId[id].notes, /no claim about the Copilot desktop app|does not establish the behavior of the Copilot desktop app/);
+test('the guide and demo show a runnable installation and a new-session check', () => {
+  for (const id of ['plugin-model', 'demo-setup']) {
+    const body = byId[id].body;
+    assert.match(body, /<code>copilot plugin marketplace add microsoft\/hve-core\ncopilot plugin install hve-core@hve-core<\/code>/);
+    assert.match(body, /new (?:Copilot )?session[\s\S]*<code>rpi<\/code> and <code>design-thinking<\/code>/);
   }
-  const update = text(byId['maintain-toolkit'].body);
-  assert.ok(update.indexOf('copilot plugin marketplace update hve-core') <
-    update.indexOf('copilot plugin update hve-core@hve-core'));
-  assert.match(update, /copilot plugin marketplace update hve-core/);
-  assert.match(update, /copilot plugin update hve-core@hve-core/);
-  assert.match(byId['maintain-toolkit'].notes, /without a release gate or release attestation/);
-  assert.match(byId['maintain-toolkit'].notes, /Reload VS Code after instruction updates/);
+  assert.match(byId['plugin-model'].body, /<dt>Core<\/dt>[\s\S]*<dt>Planning<\/dt>[\s\S]*<dt>Delivery<\/dt>[\s\S]*<dt>Trust &amp; Safety<\/dt>/);
+  assert.match(byId['plugin-model'].notes, /All or the focused plugins you need, not both/);
 });
 
-test('the first RPI task has agreed intent, approval, durable artifacts, and follow-up', () => {
-  assert.match(byId.rpi.body, /Select RPI Agent[\s\S]*illustrative starter request/);
-  assert.match(byId.rpi.notes, /intent and acceptance criteria are already agreed/);
-  assert.match(byId.rpi.notes, /Do not treat the original chatbot request as an approved solution/);
-  assert.match(byId.rpi.body, /wait for approval before implementation/);
-  assert.match(byId.rpi.notes, /Execution complete is not acceptance/);
-  assert.match(byId.rpi.body, /defects, decisions, evidence gaps, and residual work/);
-  assert.match(byId.rpi.body, /Not every task needs every phase/);
-  assert.match(byId.rpi.notes, /supports \/rpi coordination, RPI Agent, and direct phase skills/);
-  for (const path of [
-    '.copilot-tracking/research/<date>/<slug>-research.md',
-    '.copilot-tracking/plans/<date>/<slug>-plan.md',
-    '.copilot-tracking/changes/<date>/<slug>-changes.md',
-    '.copilot-tracking/reviews/logs/<date>/<slug>-review.md',
-  ]) assert.ok(byId.context.notes.includes(path), path);
-  assert.match(byId.context.body, /Resume from files, not memory/);
-  assert.match(byId.context.notes, /ownership, access limits, and freshness/);
-  assert.match(byId.context.body, /Shared does not mean public/);
+test('the RPI guide starts with optional research and keeps standalone phases in order', () => {
+  assert.match(byId.rpi.body, /\/rpi phase=research[\s\S]*\/rpi phase=plan[\s\S]*\/rpi phase=implement[\s\S]*\/rpi phase=review/);
+  assert.equal((byId.rpi.body.match(/class="node rpi"/g) ?? []).length, 4);
+  assert.equal((byId.rpi.body.match(/class="clear-hop"/g) ?? []).length, 3);
+  assert.match(byId.rpi.body, /Between standalone phases, use <code>\/clear<\/code>/i);
+  assert.match(byId.rpi.body, /Start at Plan<\/strong> if the change is clear/);
+  assert.doesNotMatch(byId.rpi.body, /Follow-up/);
+  assert.doesNotMatch(byId.rpi.notes, /Follow-up/);
+  assert.match(byId.rpi.notes, /approve the scope before implementation/);
+  assert.match(byId.rpi.notes, /fresh context by default/);
+  assert.match(byId.rpi.body, /GitHub Copilot app[\s\S]*RPI Workflow canvas<\/strong> opens beside chat/);
+  assert.match(byId.rpi.notes, /passes your input to the agent; the agent updates the files/);
 });
 
-test('DT and UX have concrete requests, labelled artifacts, flexible evidence, and human decisions', () => {
+test('Design Thinking frames a user problem before and after the build', () => {
   const slide = byId['dt-coach'];
-  assert.match(slide.body, /Select DT Coach[\s\S]*Friday-to-Monday[\s\S]*Prepare questions/);
-  assert.match(slide.body, /Select UX UI Designer[\s\S]*map the current order-update journey/);
-  assert.match(slide.body, /Save it; do not publish/);
-  for (const input of ['co-work', 'email questions', 'permitted replies', 'supplied documents', 'WorkIQ meeting transcripts']) {
-    assert.ok(slide.notes.includes(input), input);
-  }
-  assert.match(slide.notes, /configured connector, permission, and an explicit request/);
-  assert.match(slide.notes, /Reported evidence is not direct observation or customer validation/);
-  assert.match(slide.notes, /map-journey/);
-  assert.match(slide.notes, /\.copilot-tracking\/ux-artifacts\//);
-  assert.match(slide.notes, /observed, reported, assumed, and unresolved/);
-  assert.match(slide.notes, /product owner and customer\/domain experts must review/);
-  assert.match(slide.notes, /All requests and expected outputs here are illustrative/);
+  assert.match(slide.body, /\/design-thinking<\/code> starts DT Coach[\s\S]*Before coding[\s\S]*After coding/);
+  assert.match(slide.notes, /\/design-thinking mode=rpi-handoff/);
 });
 
-test('requirements and reviewed DT handoffs keep gaps visible and enter research, not build', () => {
-  const slide = byId['handoff-contract'];
-  for (const label of ['BRD Builder', 'PRD Builder', 'UX artifact', 'Reviewed DT handoff', 'rpi-research']) {
-    assert.ok(text(slide.body).includes(label), label);
-  }
-  assert.match(slide.body, /Source: supplied teaching case[\s\S]*Assumed: update path[\s\S]*Unknown: confirmed owner/);
-  assert.match(slide.notes, /business justification, objectives, stakeholder needs/);
-  assert.match(slide.notes, /features, measurable requirements, acceptance criteria/);
-  assert.match(slide.notes, /Neither document nor both documents are mandatory/);
-  assert.match(slide.notes, /timing, authoritative source, failure behavior, and owner/);
-  for (const exit of ['Problem Statement Complete', 'Concept Validated', 'Implementation Spec Ready']) {
-    assert.ok(slide.notes.includes(exit), exit);
-  }
-  assert.match(slide.notes, /All enter rpi-research/);
-  assert.match(slide.notes, /not validated requirements/);
-  for (const confidence of ['validated', 'assumed', 'unknown', 'conflicting']) {
-    assert.match(slide.body, new RegExp(confidence, 'i'));
-  }
-});
-
-test('specialist support keeps planning, assessment, and expert acceptance separate', () => {
+test('specialist guidance gives engineers a command and a concrete prompt for each task', () => {
   const slide = byId.review;
-  for (const agent of ['Security Planner', 'Security Reviewer', 'RAI Planner', 'RAI Reviewer']) {
-    assert.ok(slide.notes.includes(agent), agent);
-  }
-  assert.match(slide.notes, /audit, diff, or plan mode/);
-  assert.match(slide.notes, /plan risk is not a verified vulnerability in current code/);
-  assert.match(slide.notes, /An AI coding assistant does not automatically make the product an AI system/);
-  assert.match(slide.notes, /failed, skipped, and blocked checks/);
-  assert.match(slide.notes, /required independent assurance/);
-  assert.match(slide.notes, /human acceptance pending/);
-  for (const key of ['securityplan', 'securityreview', 'raiplan', 'raireview']) assert.ok(slide.sources.includes(key), key);
+  for (const [skill, prompt] of [
+    ['/security mode=planning', 'Threat-model file uploads'],
+    ['/security mode=review', 'Check this diff'],
+    ['/backlog mode=decompose', 'Draft work items'],
+    ['/ux-design mode=artifact op=sketch-structure', 'Sketch a dispatcher handoff screen'],
+    ['/accessibility mode=review', 'Check keyboard access'],
+    ['/responsible-ai mode=review', 'Can people review and override'],
+  ]) assert.ok(slide.body.includes(`<code>${skill}</code></td><td>${prompt}`), skill);
+  assert.match(slide.notes, /A qualified owner still reviews/);
 });
 
-test('the connected example retains feedback, honest measurement, and the separate demo', () => {
-  const slide = byId['practitioner-workflow'];
-  assert.match(slide.body, /trustworthy revised date \+ a clear next action/);
-  assert.match(slide.body, /DT → rpi-research/);
-  assert.match(slide.body, /Feedback can reopen the problem, options, or implementation/);
-  assert.match(slide.notes, /not necessarily a chatbot/);
-  assert.match(slide.notes, /one illustrative route, not a mandatory pipeline/);
-  assert.match(slide.notes, /supplies no results/);
-  assert.match(slide.notes, /human time, and total cost/);
-  assert.match(slide.notes, /tool-limit handling, and AI cost/);
-  assert.match(slide.notes, /suitable comparison before attributing a gain/);
-  assert.match(byId['demo-route'].notes, /leave the illustrative order-update case/);
-  assert.match(byId['demo-route'].notes, /route stays unchanged/);
-  assert.match(byId['demo-route'].notes, /own 30-minute budget/);
-  assert.match(byId['demo-rpi'].notes, /Run \/clear between every stage/);
-  for (const item of slides.filter(item => item.part === 'deep-dive')) {
-    assert.doesNotMatch(`${item.title} ${item.body} ${item.notes}`, /manufacturing|quality.dashboard|voice.guided repair/i);
-  }
+test('the Apex demonstration builds a plausible feature, then tests the original problem', () => {
+  assert.match(byId['apex-decision'].body, /before the next radio call/);
+  assert.match(byId['apex-baseline'].body, /npm run dev[\s\S]*apex-signal-feed-baseline\.png[\s\S]*Mock data/);
+  assert.match(byId['demo-rpi'].body, /\/rpi phase=full mode=manual[\s\S]*Mark as read[\s\S]*Unread only/);
+  assert.match(byId['demo-rpi'].notes, /explicitly approve/);
+  assert.match(byId['demo-rpi'].notes, /labelled prepared results/);
+  assert.match(byId['demo-handoff'].body, /Unread only hides it[\s\S]*assignment still needs action/);
+  assert.match(byId['demo-handoff'].body, /\/design-thinking project-slug=kaiju-dispatch-handoff/);
+  assert.match(byId['demo-handoff'].notes, /A coach response is not user validation/);
+  assert.match(byId.recap.body, /Feature check[\s\S]*User check[\s\S]*Needs action/);
+  const demoText = slides.filter(({ part }) => part === 'demos').map(({ title, body, notes }) =>
+    `${title} ${body} ${notes}`).join(' ');
+  assert.doesNotMatch(demoText, /Single-Save|chooseCityToSave|Bremerton|Olympia|which city/i);
 });
 
-test('customization and maintenance keep local knowledge governed beside upstream assets', () => {
-  assert.match(byId.customize.notes, /Do not edit installed upstream assets/);
-  for (const path of [
-    '.github/copilot-instructions.md', '.github/instructions/<topic>.instructions.md',
-    '.github/skills/<skill-name>/SKILL.md',
-  ]) assert.ok(byId.customize.notes.includes(path), path);
-  assert.match(byId.customize.notes, /security requirements beside the shared OWASP methods/);
-  assert.match(byId.customize.notes, /private and access-controlled/);
-  assert.match(byId.customize.notes, /spec-driven development or other working practices/);
-  assert.match(byId.customize.notes, /Detailed customization and distribution are outside this session/);
-  assert.match(byId['maintain-toolkit'].notes, /owners, source dates, access, compatibility checks, and review dates/);
-  assert.match(byId['maintain-toolkit'].notes, /Update or retire/);
-  assert.match(byId['maintain-toolkit'].notes, /upstream contribution process/);
-  assert.match(byId['maintain-toolkit'].notes, /not a stable platform or production dependency/);
-  assert.match(byId['team-pass'].notes, /Practical starter checklist/);
-  assert.match(byId.toolkit.notes, /read-only backlog-plan from mutating backlog-execute/);
-  assert.match(byId.toolkit.notes, /Data Science and Engineering Coach/);
+test('the baseline screenshot and its license ship locally', async () => {
+  const image = await readFile(new URL('./dist/images/apex-signal-feed-baseline.png', import.meta.url));
+  assert.equal(image.toString('ascii', 1, 4), 'PNG');
+  assert.match(byId['apex-baseline'].body, /alt="Apex Signal Feed with mock updates[^"]+"/);
+  const license = await readFile(new URL('./dist/images/apex-signal-feed-license.txt', import.meta.url), 'utf8');
+  assert.match(license, /MIT License\r?\n\r?\nCopyright \(c\) 2026 Apex Dynamics Response Systems/);
 });
 
 test('assumption motion shows a business decision carried into later implementation', async () => {
@@ -915,11 +845,20 @@ test('leaving the slide or page cancels motion and re-entry restores native frag
 test('merged slide hashes preserve the corresponding phase without adding sections', async () => {
   assert.equal(mergedSlideHash('#/ai-implementation'), '#/handoffs/0');
   assert.equal(mergedSlideHash('#/outcome-waiting'), '#/handoffs/1');
-  assert.equal(mergedSlideHash('#/cost'), '#/practitioner-workflow');
-  assert.equal(mergedSlideHash('#/outcome-measures'), '#/practitioner-workflow');
-  assert.equal(mergedSlideHash('#/adoption-commitments'), '#/customize');
+  assert.equal(mergedSlideHash('#/cost'), '#/recap');
+  assert.equal(mergedSlideHash('#/outcome-measures'), '#/recap');
+  assert.equal(mergedSlideHash('#/adoption-commitments'), '#/review');
+  assert.equal(mergedSlideHash('#/team-pass'), '#/recap');
+  for (const [previous, replacement] of [
+    ['handoff-contract', 'demo-rpi'], ['toolkit', 'plugin-model'], ['context', 'rpi'],
+    ['demo-route', 'apex-decision'], ['demo-install', 'apex-baseline'], ['demo-discovery', 'demo-rpi'],
+  ]) {
+    assert.equal(mergedSlideHash(`#/${previous}`), `#/${replacement}`);
+    assert.ok(byId[replacement]);
+  }
+  assert.equal(mergedSlideHash('#/practitioner-workflow'), '#/dt-coach');
   for (const hash of ['', '#/outcomes-question', '#/handoffs', '#/handoffs/0', '#/teams', '#/unknown', '#/cost/0',
-    '#/practitioner-workflow']) {
+    '#/dt-coach']) {
     assert.equal(mergedSlideHash(hash), hash);
   }
   const presentation = await readFile(new URL('./presentation.mjs', import.meta.url), 'utf8');
@@ -1278,32 +1217,6 @@ test('the cover includes the Microsoft mark and a locally built presenter photo'
   assert.deepEqual([...built.subarray(0, 3)], [0xff, 0xd8, 0xff]);
 });
 
-test('the customer stays inside the loop and the team pass works alone', () => {
-  assert.match(text(byId.recap.body), /Customer \+ expert crew/);
-  assert.match(byId.recap.body, /data-hve-loop/);
-  for (const id of ['recap']) {
-    assert.match(byId[id].body, /data-hve-loop/);
-    assert.match(byId[id].body, /Idea/);
-    assert.match(byId[id].body, /Validation/);
-    assert.match(byId[id].body, /Engineering/);
-    assert.match(byId[id].body, /Feedback/);
-  }
-  const pass = byId['team-pass'];
-  const close = text(pass.body);
-  assert.match(pass.title, /Explore HVE-Core/);
-  assert.match(pass.title, /Apply HVE together/);
-  for (const phrase of ['One team', 'One real outcome', 'Official documentation', 'Your role guide',
-    'Live demo', 'See one change, end to end.', 'Start with one team and one real outcome']) {
-    assert.ok(close.includes(phrase), `team pass names "${phrase}"`);
-  }
-  assert.equal((pass.body.match(/class="close-badge /g) ?? []).length, 4);
-  for (const route of ['#/demo-install', 'data-action="pause"']) {
-    assert.ok(pass.body.includes(route), `team pass routes to ${route}`);
-  }
-  assert.ok(!pass.body.includes('#/deep-dive'));
-  assert.doesNotMatch(`${pass.title} ${pass.body} ${pass.notes}`, /Optional session|Not required to board/);
-});
-
 test('chapter labels mark leadership dividers and open the HVE-Core section', () => {
   assert.deepEqual(chapters, ['The outcome gap', 'How HVE changes the work', 'Making it real']);
   const rendered = renderSlides();
@@ -1335,28 +1248,19 @@ test('chapter labels mark leadership dividers and open the HVE-Core section', ()
     assert.ok(html.indexOf('class="kicker"') < html.indexOf('<h2>'));
     assert.equal(byId[id].className, 'section-divider');
   }
-  assert.equal((rendered.match(/<p class="kicker"><b>Chapter/g) ?? []).length, 4);
-  const deepDive = byId['deep-dive'];
-  assert.equal(deepDive.chapter, 1);
-  assert.equal(deepDive.chapterCount, 1);
-  assert.equal(deepDive.className, 'section-divider');
-  assert.equal(deepDive.title, 'HVE-Core<br><em>A practical starter guide.</em>');
-  const deepDiveHtml = section('deep-dive');
-  const deepDiveKicker = deepDiveHtml.match(/<p class="kicker">([\s\S]*?)<\/p>/)[1];
-  assert.equal(text(deepDiveKicker.match(/<b>([\s\S]*?)<\/b>/)[1]), 'Chapter 1');
-  assert.equal((deepDiveKicker.match(/<u class="on"><\/u>/g) ?? []).length, 1);
-  assert.equal((deepDiveKicker.match(/<u/g) ?? []).length, 1);
-  assert.ok(deepDiveHtml.indexOf('class="kicker"') < deepDiveHtml.indexOf('<h2>'));
-  const deeper = section('deep-dive').match(/<header class="chrome-top">[\s\S]*?<\/header>/)[0];
-  assert.match(deeper, /<span class="part-label"><b>Diving deeper into HVE-Core<\/b><\/span>/);
-  const demos = section('demo-install').match(/<header class="chrome-top">[\s\S]*?<\/header>/)[0];
-  assert.match(demos, /<span class="part-label"><b>Demos<\/b> · Public teaching scenario<\/span>/);
-  for (const header of [deeper, demos, section('team-pass').match(/<header class="chrome-top">[\s\S]*?<\/header>/)[0]]) {
+  assert.equal((rendered.match(/<p class="kicker"><b>Chapter/g) ?? []).length, 3);
+  for (const [id, number] of [['deep-dive', 2], ['apex-decision', 3]]) {
+    const html = section(id);
+    assert.match(byId[id].className, /\bsection-divider\b/);
+    assert.match(html, new RegExp(`<p class="kicker"><b>Section ${number}</b>`));
+    assert.doesNotMatch(html, /Chapter/);
+    const header = html.match(/<header class="chrome-top">[\s\S]*?<\/header>/)[0];
     assert.doesNotMatch(header, /hdr-bar|Chapter \d of 3/);
   }
   assert.match(section('hve'), /class="cover-brand"/);
   assert.doesNotMatch(section('hve'), /class="chrome-top"|class="kicker"/);
-  assert.match(presenterMarkup(), /<a href="#\/deep-dive"[^>]*>Diving deeper into HVE-Core<\/a>/);
+  assert.match(presenterMarkup(), /<a href="#\/deep-dive"[^>]*>HVE-Core: A practical starter guide<\/a>/);
+  assert.match(presenterMarkup(), /<a href="#\/apex-decision"[^>]*>Putting it all together<\/a>/);
   assert.doesNotMatch(rendered, /Optional HVE-Core/);
 });
 
@@ -1364,7 +1268,7 @@ test('the chapter header, kicker, and wrap slide styles ship in the theme', asyn
   const theme = await readFile(new URL('./theme.css', import.meta.url), 'utf8');
   for (const selector of ['.hdr-bar', '.hdr-bar u.on', '.section-divider .kicker', '.kicker-bar', '.kicker-bar u.on',
     '#hve-core-open .wr-scene',
-    '#hve-core-open .wr-qr', '#hve-core-open .wr-code svg', '#hve-core-open .wr-facts', '#team-pass .close-scene']) {
+    '#hve-core-open .wr-qr', '#hve-core-open .wr-code svg', '#hve-core-open .wr-facts', '.guide-visual']) {
     assert.ok(theme.includes(selector), `theme defines ${selector}`);
   }
   assert.doesNotMatch(theme, /leadership-close/);
@@ -1390,7 +1294,7 @@ test('the leadership wrap keeps two QR codes and explains who can use the toolki
   assert.equal((slide.body.match(/class="wr-fact /g) ?? []).length, 3);
   assert.ok(slide.body.includes('aria-label="QR code for the HVE-Core repository on GitHub"'));
   assert.ok(slide.body.includes('aria-label="QR code for the HVE-Core documentation site"'));
-  for (const route of ['href="#/deep-dive"', 'Diving deeper into HVE-Core', 'data-action="pause"']) {
+  for (const route of ['href="#/deep-dive"', 'HVE-Core: A practical starter guide', 'data-action="pause"']) {
     assert.ok(slide.body.includes(route), `wrap slide includes ${route}`);
   }
   assert.ok(text(`${slide.title} ${slide.body}`).split(/\s+/).length <= 85);
@@ -1535,9 +1439,8 @@ test('slide timings match the approved outline allocations', async () => {
   const currentOutline = outline.split('## Appendix:')[0];
   const numberedRows = [...currentOutline.matchAll(/^\| (\d+) \|/gm)].map(([, number]) => Number(number));
   const slideNumbers = slides.flatMap((slide, index) => slide.part === 'appendix' ? [] : [index + 1]);
-  const practitionerStart = slides.findIndex(slide => slide.id === 'deep-dive');
-  assert.deepEqual(numberedRows, [...slideNumbers, ...slideNumbers.slice(practitionerStart)]);
-  for (const [letter, part] of [['A', 'leadership'], ['B', 'deep-dive']]) {
+  assert.deepEqual(numberedRows, slideNumbers);
+  for (const [letter, part] of [['A', 'leadership'], ['B', 'deep-dive'], ['C', 'demos']]) {
     const section = outline.split(`## Part ${letter}:`)[1].split('\n## ')[0];
     const timings = section.split('\n').filter(row => /^\| \d+ \|/.test(row))
       .map(row => Number(row.split('|').at(part === 'leadership' ? 3 : -2).trim()));
@@ -1563,6 +1466,7 @@ test('speaker notes escape text and the build uses local runtime assets', async 
     'theme.css',
     'presenter-controls.css',
     'flowing-dark.css',
+    'github-octocat.css',
     'presenter-controls.mjs',
     'presentation.mjs',
     'annotations.mjs',

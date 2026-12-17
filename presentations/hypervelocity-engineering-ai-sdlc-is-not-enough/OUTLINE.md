@@ -8,12 +8,12 @@
 | Subtitle | Why adding AI to the SDLC is not enough |
 | Presenter | Daniel Scott-Raynsford |
 | Audience | Technical leaders, engineering managers, and senior engineers |
-| Format | Standalone leadership section, "Diving deeper into HVE-Core" practitioner section, then separate demos |
-| Content duration | 18 minutes Introduction to HVE + 30 minutes Diving deeper into HVE-Core |
-| Demo and Q&A duration | 30 minutes live demo; Q&A allocation not yet set |
-| Status | Shortened leadership introduction; practitioner guide and demo route retained |
+| Format | Introduction to HVE, HVE-Core starter guide, and a live Apex Dynamics demonstration |
+| Content duration | 18 minutes Introduction to HVE + 10 minutes HVE-Core starter guide |
+| Demo and Q&A duration | 20 minutes live demo; Q&A allocation not yet set |
+| Status | Leadership retained; practical guide introduces the tools and the demo applies them to Apex Dynamics |
 
-The 42-slide deck includes 16 leadership slides, 13 HVE-Core practitioner slides, five demo support slides, and eight optional Appendix slides. The leadership section has three chapters. The HVE-Core section starts with its own Chapter 1 divider.
+The 35-slide deck includes 16 leadership slides, five HVE-Core starter guide slides, six demo slides, and eight optional Appendix slides. The three leadership chapters stay within Section 1. The starter guide and the demo open with Section 2 and Section 3 dividers.
 
 The independent Reveal.js deck implements this outline. The original [Slidev presentation](../hypervelocity-engineering/slides.md) remains unchanged.
 
@@ -23,9 +23,7 @@ The [slide-by-slide visual and animation plan](#slide-by-slide-visual-and-animat
 
 Attendees can explain why responsible AI coding and efficient token use are necessary but not sufficient. They can use the four pillars to organize teams around outcomes, improve decision and validation capacity, provide maintained production-ready starting points, and enable every role with suitable AI tools. They can plan a measured change in how work is owned and delivered, not merely a tool rollout.
 
-The practitioner section starts with CLI plugin installation and a first bounded RPI task. Attendees then learn which tools improve discovery, UX, requirements, and assurance. They leave with starter requests, durable artifacts, an adaptable workflow, and a way to maintain shared knowledge.
-
-The demos connect problem understanding to a bounded implementation through one public teaching scenario.
+The starter guide shows how to install the plugin, run an RPI change, question a feature request with Design Thinking, and prompt specialist skills. The demo builds an unread filter for the fictional Apex Dynamics dashboard, then returns to the dispatcher’s problem to test the feature choice.
 
 ## Narrative thesis
 
@@ -54,11 +52,11 @@ HVE describes these practices, not a toolchain. HVE-Core is one way to get start
 | Part | Slides | Duration |
 |---|---|---:|
 | Introduction to HVE | 1-16 | 18 min |
-| Diving deeper into HVE-Core | 17-29 | 30 min |
-| Demos | 30-34 | 30 min |
-| Appendix | 35-42 | Not scheduled |
+| HVE-Core: A practical starter guide | 17-21 | 10 min |
+| Putting it all together | 22-27 | 20 min |
+| Appendix | 28-35 | Not scheduled |
 
-The 78-minute plan includes the live demo. Unplanned Q&A is separate. `slide-meta.mjs` stores the allocations for scheduled slides. The speaker schedule starts the practitioner guide at 18 minutes and the demos at 48 minutes.
+The 48-minute plan includes the live demo. Unplanned Q&A is separate. `slide-meta.mjs` stores the allocations for scheduled slides. The speaker schedule starts the practitioner guide at 18 minutes and the demos at 28 minutes.
 
 The chapter bar marks the outcome gap on slides 2-5, how HVE changes the work on slides 6-13, and making it real on slides 14-16. The outcome question on slide 2 opens the first chapter before the handoffs animation.
 
@@ -125,25 +123,17 @@ The [current HVE-Core guidance](https://github.com/microsoft/hve-core#readme) re
 
 Speaker notes explain the observations and decisions behind the visuals. They keep seven `<click>` cues separate from spoken text: two on slide 3, one on slide 7, and four on slide 8. Leave time for reveals and responses. Use the on-slide question if the clip cannot play.
 
-## Part B: Diving deeper into HVE-Core
+## Part B: HVE-Core: A practical starter guide
 
-The 13 slides total 30 minutes. This is our practical extension, not a reconstruction of the speakers' main presentation. Each slide answers a requirement established in Part A. Do not restart the session with a disconnected product introduction. Rehearse the shorter allocations before delivery.
+Five slides total 10 minutes. Start with installation. Explain how to build and check a known change, how to check the problem before choosing a change, and where to get specialist guidance.
 
 | Slide | Title | Main message | Visual | Minutes |
 |---|---|---|---|---:|
-| 17 | HVE-Core: a practitioner's guide | Connect the introduction to four practical actions: install, try, inspect, and adapt. Put instructions on the next slide, not inside the hidden divider body. | Existing chapter-divider style | 0.5 |
-| 18 | Install once. Find your tools. | Register the CLI marketplace, install the plugin, open a new session, and confirm discovery. Require Copilot CLI and authorized access. Plugin instructions load by `applyTo`; documented hosts are CLI and VS Code. | Two real commands and one discovery check | 2.5 |
-| 19 | Start with one agreed task. | Select RPI Agent and give a bounded order-update request with agreed criteria. Explain Research, Plan, Implement, Review, follow-up, and their outputs. Reuse adequate evidence; not every task needs every phase. | Starter request above the existing RPI chain | 3.5 |
-| 20 | Keep the evidence, not just the chat. | Inspect saved research, plan, changes, and review. Carry source, assumption, criterion, owner, and decision into later sessions. Shared knowledge can remain access-controlled. | Four artifact cards and a resume request | 2.25 |
-| 21 | Choose support for the job. | Connect to AI tools for everyone and reusable accelerators. Give most attention to discovery/UX and Security/RAI. Briefly show backlog, data science, and utilities. Define agents, skills, instructions, and tools in notes. | Four concise need-to-capability rows | 1.75 |
-| 22 | Improve the question with DT and UX. | DT Coach can support co-work, email questions, or supplied documents and permitted WorkIQ transcripts. Iterate discovery. UX/UI Designer turns evidence into a journey and states; people review the gaps. | Two starter requests with a clear evidence return path | 3.5 |
-| 23 | Make the handoff inspectable. | BRD explains business justification; PRD records product requirements and criteria. Show optional documents beside a reviewed UX/DT handoff. Every official DT exit targets `rpi-research`; no mandatory BRD-plus-PRD pipeline. | Small artifact excerpts, confidence markers, and research target | 3.5 |
-| 24 | Bring assurance into every stage. | Show Security Planner/Reviewer and RAI Planner/Reviewer with inputs, outputs, and expert decisions. Apply product RAI only where AI is in scope. Tests do not replace specialist review or acceptance. | Two specialist paths with evidence and owners | 2.5 |
-| 25 | Follow one example, not one rule. | Connect evidence, DT/UX, optional requirements, reviewed handoff, RPI, assurance, acceptance, and feedback. Keep the chatbot an option, not an accepted decision. Check customer benefit and delivery cost without invented results. | One order-update route with a feedback loop | 3.5 |
-| 26 | Add your knowledge beside the toolkit. | Layer organizational instructions and skills beside the plugin. Add local security requirements alongside OWASP. Keep existing spec-driven workflows and required governance. Do not edit installed upstream files. | Upstream and local assets joined by reviewed task context | 2.25 |
-| 27 | Keep the toolkit and knowledge current. | Refresh the marketplace and update the installed plugin separately. Review upstream changes and local checks, then contribute suitable improvements. Owners update or retire organizational assets. | Two update commands and a maintenance loop | 1.75 |
-| 28 | Explore HVE-Core. Apply HVE together. | Leave with one outcome, one bounded task, one saved handoff, and expert review. Retain the team pass, official documentation, role guides, and separate demo link. | Existing team pass; practical starter list in notes | 1.25 |
-| 29 | From problem understanding to implementation | Explicitly switch to the fictional Apex Dynamics case. Keep install, DT Coach, short PRD with no BRD, and one bounded RPI pass. Name fallbacks and return paths. | Existing four demo stages | 1.25 |
+| 17 | HVE-Core: A practical starter guide | Open Section 2. | Section divider | 0.25 |
+| 18 | Install HVE-Core | Register the marketplace and install All. Find `/rpi` and `/design-thinking` in a new session. Show examples from Core, Planning, Delivery, and Trust & Safety. | Selectable commands and short capability list | 2.25 |
+| 19 | Build and check a change with RPI | Research unknowns, get plan approval, implement and test, then review. Show where to read plans and answer decisions in the Copilot app. | Four phase boxes with `/clear` for standalone phases | 3 |
+| 20 | Design Thinking: Solve the right problem | Start `/design-thinking` with the user’s problem. Ask what would make the user’s task easier, then check it again after implementation. | One question and two points to ask it | 2 |
+| 21 | Bring specialist guidance | Run specific skills before writing code and during implementation: security planning and review, backlog, UI and UX, accessibility, and Responsible AI. | Skill and example prompt beside each task | 2.5 |
 
 Use the current [HVE-Core documentation](https://microsoft.github.io/hve-core/docs/) for capability names. Use the [CLI plugin guide](https://microsoft.github.io/hve-core/docs/getting-started/methods/cli-plugins/) for installation behavior. Explain that marketplace refresh and plugin update are separate actions.
 
@@ -156,31 +146,28 @@ Use the current [HVE-Core documentation](https://microsoft.github.io/hve-core/do
 | Reusable accelerators | Owned instructions, domain skills, reviewed guidance, and executable checks beside the plugin | Current organizational knowledge, access rules, architecture, operational readiness, and solution-specific assurance |
 | AI throughout delivery under expert direction | Research, planning, implementation, review, and follow-up workflows | Judgment, tradeoffs, specialist accountability, and customer acceptance |
 
-End this section by returning to the same loop. The demo shows one pass with reviewed evidence and return paths. It does not prove that the organization has adopted all four pillars.
+## Part C: Putting it all together
 
-## Part C: separate demos
+Use the public [Apex Dynamics Response Systems](https://github.com/AmieDD/Apex-Dynamics-Response-Systems) repository for the demo. It is a fully mocked React Kaiju Defense Network dashboard.
 
-Use the public [Apex Dynamics Response Systems](https://github.com/PlagueHO/Apex-Dynamics-Response-Systems) repository for all five demo stages. It is a fully mocked React Kaiju Defense Network dashboard.
+The demonstration introduces one fictional Apex Dynamics case at its opening. [DEMO-SCRIPT.md](./DEMO-SCRIPT.md) holds the route, commands, prompts, and fallbacks.
 
-The practitioner section uses the order-update case. Slide 29 switches to the fictional Apex Dynamics demonstration. [DEMO-SCRIPT.md](./DEMO-SCRIPT.md) holds the demo route, commands, prompts, and fallbacks.
+The outcome is: an incoming dispatcher can identify updates that still need action before the next radio call. The fictional [dispatcher interview](https://github.com/AmieDD/Apex-Dynamics-Response-Systems/blob/main/docs/pre-prototype/04-interview-sabien-arink.md) describes a handoff where an assigned team had not acknowledged and another waited for route clearance.
+The [fragmented-picture email](https://github.com/AmieDD/Apex-Dynamics-Response-Systems/blob/main/docs/pre-prototype/02-email-chain-fragmented-picture.md) distinguishes a latest message from a team-acknowledged state. Label this as fictional teaching evidence, not customer research or live validation.
 
-The demo scenario is the application's single-save decision. A coin flip picks the city that the AI agent saves, with no reason given. The demo asks who can defend that choice. It uses the fictional stakeholder documents in the repository as evidence. Label them as teaching material, not customer research, new interviews, or live user validation.
+The candidate feature is a plausible Signal Feed "Mark as read" and "Unread only" workflow. A user can clear the feed; it feels like being caught up. The demo deliberately tests that assumption: an older unacknowledged assignment disappears once read, even though it still needs action.
+The feature can pass its own tests and still fail the handoff outcome. No action or acknowledgment is implied by read state; the baseline does not provide that state. The fixture is synthetic and labelled.
 
-The route is a 30 minute pass: install, DT Coach, PRD Builder with no BRD, then one bounded RPI phase. A BRD is the right artifact when a business case is needed. The demo skips it to save time.
+| Slide | Demo stage | Action | Evidence to show | Minutes |
+|---|---|---|---|---:|
+| 22 | Putting it all together | Introduce Section 3 and the dispatcher handoff. | Name the task: find updates that still need action before the next radio call. | 0.75 |
+| 23 | 1. Install HVE-Core in Copilot | Switch to the terminal and show the install. Switch to Copilot and confirm the skills. | Runnable commands and actual session discovery. | 1.25 |
+| 24 | 2. Run Apex Dynamics | Run `npm run dev`. Show the Signal Feed. | A real capture from the public mock dashboard, plus the running app during the demo. | 2 |
+| 25 | 3. Build an unread filter with RPI | Use `/rpi phase=full mode=manual`. Read and approve the plan, show the diff and tests, then inspect the review. | Feature behavior and actual checks, or a labelled prepared fallback. | 10 |
+| 26 | 4. Revisit the problem with DT Coach | Show the older assignment disappear in the synthetic walkthrough. Run `/design-thinking`. | Use a prompt about the user’s task and what to test, not a request to implement the next feature. | 4 |
+| 27 | Test what the dispatcher needs | Propose a separate Needs action view as a hypothesis. | Compare the feature check with a dispatcher task. Name who will run that task with users. | 2 |
 
-| Slide | Demo stage | Action | Evidence to show |
-|---|---|---|---|
-| 30 | Install HVE-Core through the CLI marketplace | Register `microsoft/hve-core`, install `hve-core@hve-core`, and confirm DT Coach, PRD Builder, and the RPI skills load. Recommend this route even for VS Code users. | Discoverable capabilities and the limits of plugin instruction loading |
-| 31 | Understand the problem with DT Coach | Start a project in plain language. Run two short rounds: who relies on the decision, then the stakeholder evidence in the repository. Stop at Method 3. | Reviewed problem statement, stakeholders, and open gaps |
-| 32 | Hand off, then write a short PRD | Ask for the Problem Statement Complete handoff and review it. Run PRD Builder from the handoff with no BRD. | Confidence markers, marked gaps, and a PRD with scope, success criteria, and exclusions |
-| 33 | Follow the RPI process | Research, plan with an approval point, implement the first phase only, then review. Run `/clear` between stages. Name what phase two still needs. | Traceable artifacts, actual diff and test results, and open work |
-| 34 | What did the evidence establish? | Return to the opening question and pillars. Explain what was checked and what still needs a decision. Separate demonstrated process support from unproven customer validation, organizational adoption, production readiness, and delivery gains. | Practical evidence, limits, and next decisions; no transformation or readiness guarantee |
-
-The [handoff tutorial](https://microsoft.github.io/hve-core/docs/design-thinking/tutorial-handoff-to-rpi/) illustrates the later implementation-space exit. Use the [integration reference](https://microsoft.github.io/hve-core/docs/design-thinking/dt-rpi-integration/) for the selected Methods 1-3 exit. Do not imply that concept validation, prototype testing, or Methods 4-9 have occurred.
-
-The handoff enters PRD Builder and then research with broad questions about the design. It does not authorize production implementation. If research invalidates the framing, return to DT rather than force progress.
-
-Show this route as one pass through the continuous HVE loop, not a one-way delivery pipeline. Pause at the problem statement, the PRD, and the plan approval. Do not invent live customer validation. Return new evidence to the next problem or plan.
+This teaching sequence uses RPI first and DT Coach after review. This is not a formal DT-to-RPI handoff. In real work, involve users before you choose a feature.
 
 ### Installation demonstration
 
@@ -201,17 +188,18 @@ The documented registration tracks `main`, without a release gate or release att
 
 Follow the current [RPI guide](https://microsoft.github.io/hve-core/docs/rpi/). Explain research readiness, planning and critique, approved implementation, review, and follow-up. Reuse adequate evidence instead of repeating research.
 
-The live demo implements the first plan phase only. Phase two is a human confirm or override gate. It stays open and is named in the recap. This demonstration deliberately shows the full process.
+The live demo implements a bounded read-state feature. A human explicitly approves the plan as a learning experiment, not a production solution. If RPI identifies the gap, record it; do not pretend it missed it. The protected DT return makes the distinction between feature completion and outcome validation visible.
 
-The demo runs `/clear` between the research, plan, implement, and review stages so that each stage reads the previous artifact, not the chat history. This is a demo choice, not a universal reset rule. Do not make every task execute every lifecycle stage.
+The demo uses `/rpi phase=full mode=manual` when the host supports it. The standalone route is `/rpi phase=research` when needed, `/rpi phase=plan`, `/rpi phase=implement` after explicit approval, and `/rpi phase=review`. Use `/clear` between standalone phases in the same chat and pass the relevant artifact paths.
+The full workflow can manage context itself; manual clears are not required. Review uses fresh context by default; files carry decisions. Do not make every task execute every phase.
 
 ### Preparation still required
 
-- Set the Q&A allocation. The demo has a 30 minute budget.
+- Set the Q&A allocation. The demo has a 20 minute budget.
 - Rehearse the whole flow twice and save labelled fallback artifacts for each live stage.
-- Verify the CLI syntax, the plugin contents, the agent names, and the cross-tool install claim.
-- Confirm the phase ID in the generated plan before running `rpi-implement`.
-- Fill the recap callouts from the rehearsal or the actual run.
+- Verify the CLI syntax and skill discovery on the presentation machine.
+- Confirm the read-state feature and explicit approval in the generated plan before running `/rpi phase=implement`.
+- Report the feature check results from the actual run or a labelled fallback.
 - Use [DEMO-SCRIPT.md](./DEMO-SCRIPT.md) as the runbook. The original deck's demo script is not this route.
 
 Marginalia, the memory-agent walkthrough, and the separate backlog demonstration are outside this route. Keep long prompts and output excerpts in presenter support or fallback material, not dense main-path slides.
@@ -222,13 +210,13 @@ Use the Q&A to qualify the main story, not to turn every question into a main-pa
 
 | Question | Treatment |
 |---|---|
-| Must we replace our current development toolkit? | Slides 15 and 26: keep working methods and layer useful capabilities beside them |
-| Does better AI remove the need for explicit context? | Slides 9 and 20: retain relevant evidence, source access, and recorded decisions |
-| Who checks the growing volume of output? | Slides 13 and 24: risk-based checks, specialist review, independent assurance, and accountable humans |
-| What happens when organizational approvals remain slow? | Slides 9 and 25: make waiting and decision ownership visible; a toolkit cannot supply authority |
-| How do we keep capability after an engagement? | Slides 9, 12, and 26: share practices and maintain artifacts under named ownership |
-| Are toolkit instructions current and evaluated? | Slides 12 and 27: review changes and run checks; curation is not proof of fitness |
-| How do we estimate or control AI cost? | Slide 25: compare outcome, quality, waiting, rework, human effort, and total cost against a suitable baseline |
+| Must we replace our current development toolkit? | Slides 15 and 18: keep working methods and layer useful capabilities beside them |
+| Does better AI remove the need for explicit context? | Slides 9 and 19: retain relevant evidence, source access, and recorded decisions |
+| Who checks the growing volume of output? | Slides 13 and 21: risk-based checks, specialist review, independent assurance, and accountable humans |
+| What happens when organizational approvals remain slow? | Slides 9 and 21: make waiting and decision ownership visible; a toolkit cannot supply authority |
+| How do we keep capability after an engagement? | Slides 9 and 12: share practices and maintain artifacts under named ownership |
+| Are toolkit instructions current and evaluated? | Slides 12 and 18: review changes and run checks; curation is not proof of fitness |
+| How do we estimate or control AI cost? | Compare outcome, quality, waiting, rework, human effort, and total cost against a suitable baseline |
 | Does the method apply beyond code or AI products? | Slide 13: discovery and operations can use the same delivery principles |
 | Must we abandon Agile, DevOps, or two-week planning? | Slide 9: retain useful practices; let decisions, feedback, and releases happen when the work needs them |
 | Does HVE reject AI SDLC approaches? | Slides 2 and 15: the issue is tool adoption without changed practices, not the label |
@@ -241,13 +229,15 @@ Use an independent light presentation with large left-aligned headings, restrain
 
 The selected background is *E: Flowing blend*. It combines Mist's diffuse lavender, peach, and rose haze with Silk's pale ribbon bands and fine lines. Use it throughout with a quiet central content area and no automatic motion in the background. Keep the existing type, purple and warm accents, navigation, and 1280 x 720 canvas.
 
+Flowing blend remains the default. Flowing dark and GitHub Octocat are optional themes in the presenter toolbar. GitHub Octocat uses a charcoal canvas, GitHub blue and purple with pink accents, and original branch artwork. It keeps the same slide content and branding.
+
 The selected cover layout is *A: Wide title*. Use the full subtitle *Why adding AI to the SDLC is not enough* in plain type. Do not add a second subtitle, question, or scope line. Put Daniel Scott-Raynsford's GitHub photo beside his name and role, with the Microsoft logo above. Keep the business question and session scope in speaker notes.
 
-Slides 2, 6, and 14 use the same quiet divider style. Each has a chapter kicker and three progress marks above a centered title. Keep the warm emphasis on better outcomes and better business outcomes. Omit the usual header, footer, and body content.
+Slides 2, 6, and 14 use the same quiet divider style with chapter labels. Slide 17 opens Section 2. Slide 22 opens Section 3 and adds the Apex Dynamics scenario below the title.
 
 The top bar appears on content slides. Chapter dividers use the kicker instead.
 
-The left side shows the title *Hypervelocity Engineering • Why adding AI to the SDLC is not enough*. The right side shows the part label in the same font, slightly smaller than before. On leadership slides the label names the chapter ("Chapter n of 3" and the chapter name) with three progress marks. In the deeper section it reads "Diving deeper into HVE-Core". In the demos it reads "Demos".
+The left side shows the presentation title. The right side shows the chapter name in Section 1 and the section title in Sections 2 and 3.
 
 Slide 16 keeps two QR cards beside three short facts. The codes link to the HVE-Core repository and the documentation site, and each card prints its address. Links support the deeper section and a pause for questions.
 
@@ -300,11 +290,10 @@ Reuse these compositions rather than introduce a new visual language on every sl
 | Visual thread | Slides | Continuity requirement |
 |---|---|---|
 | Delivery work and waiting | 3-5 and 7 | Show the speed gap, one rule spreading, and separate features waiting. The learning loop is the response. Retain required assurance. |
-| Customer-and-crew learning loop | 7, 25, and 34 | Use the clockwise reading order: idea, validation, engineering, feedback. Supporting functions are not serial gates. |
-| Shared ownership and reviewed evidence | 9 and 19-24 | Distinguish the question, evidence or artifact, responsible people, and decision. |
+| Customer-and-crew learning loop | 7, 20, and 26-27 | Use the original user task to check the result after engineering. |
+| Shared ownership and reviewed evidence | 9, 21, and 25-27 | Distinguish the question, evidence or artifact, responsible people, and decision. |
 | Maintained starting points | 11-12 | Distinguish production foundations, local rules, expert maintenance, and required assurance. |
-| Delivery measurement | 25 | Compare outcomes against the team's own baseline. Include human effort and AI cost. |
-| Method, tools, and demonstration route | 15, 17-18, and 28-33 | Keep human commitments separate from optional tooling. The demo route marker is navigation. |
+| Method, tools, and demonstration | 15 and 17-27 | Keep human commitments separate from tooling. Use command and prompt text to cue each live switch. |
 
 ### Introduction visual plan: slides 1-16
 
@@ -315,33 +304,7 @@ Reuse these compositions rather than introduce a new visual language on every sl
 | 9-13 | Keep the pillar art. Give Design Thinking an optional clip with its customer evidence diagram. Keep the question visible without playback. |
 | 14-16 | Keep the Chapter 3 divider, framework-to-toolkit comparison, and two-QR wrap. |
 
-### Deeper section visual plan: slides 17-29
-
-| Slide | Decision and reason | Required composition | Build and static treatment |
-|---|---|---|---|
-| 17 | Static divider | Practitioner's guide title in the established divider style; no hidden body instructions | Complete in overview and print |
-| 18 | Static command panel | Two install commands, prerequisites, and a new-session discovery check; no simulated success | Commands remain selectable text |
-| 19 | Static starter request and RPI chain | Four phases with artifacts and human checkpoints; an illustrative bounded request | Full flow, no mandatory phase or reset claim |
-| 20 | Static artifact map | Four saved-file roles and a resume request; source, access, owner, and freshness remain visible | No real private files or fabricated evidence |
-| 21 | Static capability map | Four need-to-tool rows, with focus on DT/UX and Security/RAI; supporting capabilities stay brief | No fixed asset count or full inventory |
-| 22 | Static two-panel prompt pair | DT Coach and UX/UI Designer requests for the order-update case; human-supplied evidence and gaps | Explicitly illustrative; no invented interviews |
-| 23 | Static artifact excerpts | BRD/PRD distinction, UX recovery state, source and confidence labels, reviewed handoff to research | No compulsory document chain or implied approval |
-| 24 | Static parallel assurance paths | Security and AI-system RAI inputs, planner/reviewer outputs, and expert decision owners | Continuous support; no automatic certification |
-| 25 | Static worked loop | Evidence -> DT/UX -> requirements -> reviewed handoff -> RPI -> acceptance -> feedback | One example, not a universal process; no invented metrics |
-| 26 | Static upstream/local comparison | Plugin beside organizational instructions, knowledge, and domain skills; owner/check/update loop | Solid shaded panels; no installed-file edits |
-| 27 | Static update panel | Marketplace refresh and plugin update commands; review, check, share, maintain | No stable-release or automatic-compatibility promise |
-| 28 | Existing team pass | Documentation, role guide, one team/outcome, and demo/pause routes; practical checklist in notes | No adoption or readiness guarantee |
-| 29 | Existing demo route | Clearly named Apex Dynamics transition and four demo stages | Separate fictional case; same demo behavior |
-
-### Demo visual plan: slides 30-34
-
-| Slide | Decision and reason | Required composition | Build and static treatment |
-|---|---|---|---|
-| 30 | Live demo. Real discovery and installation are clearer than a second diagram of the steps. | Full-size CLI view and the small route marker from slide 29. Show the marketplace registration, the plugin install, and capability discovery. Keep the recommended-route note short and visible. | No added diagram or animation. If the live path fails, use clearly labelled prepared capture and output. Do not present the capture as a successful live install. |
-| 31 | Live demo. Reviewing the evidence and framing is the visual explanation. | DT Coach interaction for two short rounds. Show the coin-flip quote and the stakeholder evidence one at a time. Keep source labels and open gaps visible. | No added diagram or animation. The route marker shows the current stage. The stakeholder documents are fictional teaching material, not new interviews or live customer validation. |
-| 32 | Live demo. The actual handoff and PRD show what carries forward better than an animated file transfer. | Readable Problem Statement Complete handoff beside the PRD Builder entry. Inspect confidence markers and marked gaps. Show the PRD scope, success criteria, and exclusions. | No added diagram or animation. Use a labelled prepared handoff or PRD if needed. Do not animate a transfer or show acceptance ticks before the real review. |
-| 33 | Live demo. The artifact and checks, not a progress animation, establish what happened. | Show one current RPI artifact or check result at a time. Make the plan approval, the phase one diff, the test results, the review findings, and the open phase two readable. The chain shows a `/clear` command on each hop between stages. | Static `/clear` connectors on the RPI chain. No added animation. Show actual results and failures. Label fallback artifacts and incomplete work; do not run a simulated success sequence behind the live tool. |
-| 34 | Static diagram. Return to the opening model while keeping demonstrated evidence and unproven claims distinct. | Reuse the customer-and-crew loop. Attach a few concise evidence callouts from the actual demonstration and a separate remaining-decisions area. Leave customer validation, organizational adoption, production readiness, and delivery gains unproven unless evidence establishes them. | No animation. Keep evidence and limits visible together for questions. Fill callouts only after rehearsal or the actual run; do not use decorative completion ticks. |
+The Section 2 and 3 tables specify the visuals and live transitions. Keep command text selectable. Keep the Signal Feed screenshot local so it displays offline.
 
 ## Appendix: optional discussion slides
 
@@ -349,14 +312,14 @@ The Appendix follows the demo recap. Open it from the Sections menu when a quest
 
 | Slide | Topic | Named route |
 |---|---|---|
-| 35 | Appendix divider | `#/appendix` |
-| 36 | How responsibility changed across software delivery eras | `#/delivery-eras` |
-| 37 | More output and the same delivery gaps | `#/agentic-cracks` |
-| 38 | The order-tracking chatbot that still says Friday | `#/dashboard-request` |
-| 39 | Expertise stays. Handoffs change. | `#/team-example` |
-| 40 | Validate value, not just delivery | `#/design-example` |
-| 41 | Context, checks, and expert judgment | `#/lifecycle-example` |
-| 42 | HVE-Core support for the whole team | `#/team-support` |
+| 28 | Appendix divider | `#/appendix` |
+| 29 | How responsibility changed across software delivery eras | `#/delivery-eras` |
+| 30 | More output and the same delivery gaps | `#/agentic-cracks` |
+| 31 | The order-tracking chatbot that still says Friday | `#/dashboard-request` |
+| 32 | Expertise stays. Handoffs change. | `#/team-example` |
+| 33 | Validate value, not just delivery | `#/design-example` |
+| 34 | Context, checks, and expert judgment | `#/lifecycle-example` |
+| 35 | HVE-Core support for the whole team | `#/team-support` |
 
 ## Evidence and publication policy
 
@@ -370,6 +333,6 @@ Use [RESEARCH-NOTES.md](./RESEARCH-NOTES.md) for the claim-to-source map and cur
 
 ## Current status
 
-Slides 1-16 introduce HVE, slides 17-29 cover HVE-Core, and slides 30-34 support the demos. Slides 35-42 are optional.
+Slides 1-16 introduce HVE, slides 17-21 cover HVE-Core, and slides 22-27 support the demo. Slides 28-35 are optional.
 
-Issue #67 restructures the practitioner section and its speaker notes. Keep those changes out of the leadership section unless a later decision explicitly reopens it. Live demo rehearsal and runbook preparation remain separate from this presentation issue.
+Issue #101 restructures the practitioner section and its speaker notes. Keep those changes out of the leadership section unless a later decision explicitly reopens it. The live rehearsal remains to be completed before delivery.

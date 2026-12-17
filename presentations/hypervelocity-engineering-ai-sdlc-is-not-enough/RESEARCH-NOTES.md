@@ -1,10 +1,12 @@
 ## Hypervelocity Engineering research notes
 
-Public evidence and claim limits for the Reveal.js presentation. The approved sequence is in [OUTLINE.md](./OUTLINE.md); speaker notes remain in `slide-meta.mjs`. Initial checks ran on 2026-10-29 and 2026-10-30. Issue #67 checks used current HVE-Core docs and repository commit `f425e943bf228052a23e6bc4810b5faef030314f` (2026-11-06).
+Public evidence and claim limits for the Reveal.js presentation. The approved sequence is in [OUTLINE.md](./OUTLINE.md); speaker notes remain in `slide-meta.mjs`. Initial checks ran on 2026-10-29 and 2026-10-30. Issue #67 checks used HVE-Core commit `f425e943bf228052a23e6bc4810b5faef030314f` (2026-11-06). Issue #101 updates RPI, Design Thinking, and canvas guidance against [HVE-Core commit `27a844a1d8720c8c4e8ba1d49a687695dbdbfedd`](https://github.com/microsoft/hve-core/tree/27a844a1d8720c8c4e8ba1d49a687695dbdbfedd).
 
 ## Scope and source boundary
 
-The leadership section presents HVE as an engineering operating model: a small expert multidisciplinary crew works with the customer in a tight idea, validation, engineering, and feedback loop. The four pillars make this model work. FDE is supporting delivery context. A separate section, Diving deeper into HVE-Core, explains the toolkit, followed by the agreed public teaching demo.
+The leadership section presents HVE as an operating model. A small crew of experts works with the customer to test ideas, build changes, and act on feedback. FDE provides delivery context.
+
+The HVE-Core starter guide explains the toolkit. The Apex Dynamics demo shows how to build a feature and check whether it solves the user's problem.
 
 Private photos, transcripts, and the supplied internal-source research guide are for planning only. Do not publish those files, non-public quotations, internal customer figures, or local source paths. Public wording and original diagrams must rest on public evidence. Do not reproduce private slide designs.
 
@@ -24,7 +26,7 @@ The public pages' HTML was checked because simplified text extraction omitted th
 
 The deck presents HVE as an operating model for shared ownership, continuous value validation, reusable expertise, and expert-led AI support. It distinguishes AI-assisted delivery from an AI-powered product and keeps customer evidence, human judgment, and required assurance visible.
 
-The 42-slide deck has an 18-minute leadership section (slides 1-16), a 30-minute HVE-Core starter guide (slides 17-29), a 30-minute demo (slides 30-34), and an untimed Appendix (slides 35-42). The Appendix keeps seven earlier slides and their public source references. The practitioner order-update example and separate Apex Dynamics demo remain unchanged.
+The 35-slide deck has an 18-minute leadership section (slides 1-16), a 10-minute HVE-Core starter guide (slides 17-21), a 20-minute demo (slides 22-27), and an untimed Appendix (slides 28-35). The demo uses the public [Apex Dynamics dashboard](https://github.com/AmieDD/Apex-Dynamics-Response-Systems). The Appendix keeps its seven earlier discussion slides.
 
 ### Use of the supplied guide
 
@@ -44,7 +46,7 @@ Adopt these distinctions in the outline:
 - Prototype scope and readiness must be explicit. Do not teach the guide's suggestion that security or compliance can simply be deferred until after prototyping.
 - Readiness includes customer time, bounded scope, data, access, maintained foundations, and known dependencies. Make these conditions visible without turning them into a rigid engagement template.
 
-Keep the recurring loop in the DT-to-RPI route of the deeper section. It is one pass with reviewed evidence and return paths, not a claim that research, engineering, and customer feedback happen only once.
+The demo builds a plausible feature before using DT Coach to revisit the problem. This order demonstrates the gap between a feature check and a user check. In real work, bring in users when you frame the problem.
 
 ### Quantitative cautions
 
@@ -72,7 +74,7 @@ Do not repeat a universal exponential context-cost claim, a guaranteed first-pas
 | CLI plugin behavior | Marketplace registration, installation, updates, discovery, and instruction-loading limits | [CLI plugin guide](https://microsoft.github.io/hve-core/docs/getting-started/methods/cli-plugins/) |
 | Design Thinking | Three spaces, nine methods, DT Coach, and supported handoffs | [Design Thinking guide](https://microsoft.github.io/hve-core/docs/design-thinking/) |
 | DT coaching and evidence | Nonlinear coaching; questions and reported material do not replace observation and conversation | [DT Coach](https://microsoft.github.io/hve-core/docs/design-thinking/dt-coach/), [Design research](https://microsoft.github.io/hve-core/docs/design-thinking/method-02-design-research/) |
-| UX support | Select UX UI Designer; request evidence-labelled journey or structure artifacts; review gaps before later actions | [UX UI Designer](https://microsoft.github.io/hve-core/docs/reference/agents/project-planning/ux-ui-designer/), [UX artifacts](https://microsoft.github.io/hve-core/docs/reference/skills/design-thinking/ux-artifacts/) |
+| UX support | Use `/ux-design mode=artifact op=sketch-structure` for a screen structure sketch; review evidence gaps before accepting the design | [UX Design skill](https://github.com/microsoft/hve-core/blob/main/plugins/planning/skills/ux-design/SKILL.md) |
 | Requirements support | BRD covers the business case and stakeholder needs; PRD covers product requirements and criteria | [BRD and PRD builders](https://microsoft.github.io/hve-core/docs/agents/project-planning/brd-prd-builders/) |
 | Security support | Planner develops models and controls; Reviewer supports scoped audit, diff, and plan assessments with evidence limits | [Security planning](https://microsoft.github.io/hve-core/docs/agents/security/), [Security Reviewer](https://microsoft.github.io/hve-core/docs/reference/agents/security/security-reviewer/) |
 | Product Responsible AI support | Planner scopes impacts and controls; Reviewer assesses supported frameworks while human acceptance stays open | [RAI planning](https://microsoft.github.io/hve-core/docs/agents/rai-planning/), [RAI Reviewer](https://microsoft.github.io/hve-core/docs/reference/agents/rai-planning/rai-reviewer/) |
@@ -113,21 +115,28 @@ The installation demo must follow the current CLI plugin guide rather than the o
 
 Installed CLI shell help confirms the plugin and marketplace command surface. The outline does not claim that installation or interactive marketplace behavior was rehearsed. Verify exact slash syntax before recording commands or screenshots.
 
-## Order-update illustration and reviewed handoffs
+## Apex demonstration and Design Thinking
 
-Continue the leadership example: the carrier changes Friday to Monday, the order record still says Friday, and nobody owns the update. The desired outcome is a trustworthy revised date and clear next action. The chatbot remains a proposed option, not an approved solution.
+The public Apex prototype includes a Signal Feed. The desired outcome is that an incoming dispatcher can identify updates that still need action before the next radio call.
+The fictional [dispatcher interview](https://github.com/AmieDD/Apex-Dynamics-Response-Systems/blob/main/docs/pre-prototype/04-interview-sabien-arink.md) describes an assigned team that had not acknowledged and another waiting for route clearance.
+The [fragmented-picture email](https://github.com/AmieDD/Apex-Dynamics-Response-Systems/blob/main/docs/pre-prototype/02-email-chain-fragmented-picture.md) distinguishes latest message from team-acknowledged state.
+
+The screenshot on slide 24 shows the Signal Feed on the running [public mock dashboard](https://amiedd.github.io/Apex-Dynamics-Response-Systems/). The [Pages deployment revision](https://github.com/AmieDD/Apex-Dynamics-Response-Systems/tree/689b5d79f2617a2b5bf8a2a921be2df83af90a95) identifies its source. The build includes the cropped image and [MIT notice](./images/apex-signal-feed-license.txt).
+
+The candidate feature is "Mark as read" plus "Unread only" in the existing [Signal Feed](https://github.com/AmieDD/Apex-Dynamics-Response-Systems/blob/main/src/components/SignalFeed.tsx). It is plausible, but reading an older unacknowledged assignment would hide it even though action remains outstanding.
+The walkthrough fixture is synthetic and explicitly labelled; it is not an upstream event, real user research, or a validated solution.
 
 All new requests, journeys, requirements, and artifact excerpts are illustrative. No interviews, WorkIQ queries, customer validation, specialist approval, or measured results were produced for this content task. WorkIQ would need a configured connector, permission, and an explicit request. Reported material is not direct observation.
 
-The first RPI exercise assumes intent and criteria are already agreed for one bounded task. Later DT and UX examples show how to proceed when framing or design is uncertain. This teaching order does not require implementation before discovery.
+The RPI exercise sets the scope and test criteria for one bounded feature. The DT Coach exercise asks what still needs to be learned from dispatchers. This teaching order does not require implementation before discovery.
 
-UX UI Designer routes an explicit journey request to `ux-artifacts` with `mode=map-journey`. It retains observed, reported, assumed, and unresolved evidence classes. A later `sketch-structure` action or external publication is a separate request. The product owner and customer/domain experts must review the artifact and missing evidence.
+Slide 21 shows a screen sketch request to the UX Design skill. It does not show a validated design. The product owner and domain experts must review the sketch and test it with users.
 
 Use BRD Builder for business justification, objectives, and stakeholder needs. Use PRD Builder for features, measurable requirements, acceptance criteria, and exclusions. Neither document nor both documents are mandatory. The shown criterion still needs agreement on timing, authoritative source, failure behavior, and owner.
 
-All three DT exits enter `rpi-research`: *Problem Statement Complete*, *Concept Validated*, and *Implementation Spec Ready*. Later exits supply more evidence; they do not bypass research. Preserve `validated`, `assumed`, `unknown`, and `conflicting` markers without inventing validation.
+For a formal handoff outside this demo, all three DT exits enter `/rpi phase=research`: *Problem Statement Complete*, *Concept Validated*, and *Implementation Spec Ready*. Later exits supply more evidence; they do not bypass research. Preserve `validated`, `assumed`, `unknown`, and `conflicting` markers without inventing validation.
 
-The separate Apex Dynamics demo keeps the *Problem Statement Complete* route after Methods 1-3. It does not become an order-update demonstration. Return to DT or UX when research or feedback changes the framing or reveals missing stakeholders.
+The Apex Dynamics demo reserves four minutes for DT Coach after RPI Review. It does not require an existing DT project or a formal DT-to-RPI handoff. In real work, return to DT when review or user feedback exposes an assumption.
 
 ## Current RPI behavior
 
@@ -137,16 +146,30 @@ The separate Apex Dynamics demo keeps the *Problem Statement Complete* route aft
 - Implementation follows approved work and records real changes and validation.
 - Review compares the implementation evidence with requirements and decisions. Keep completed execution separate from acceptance.
 - Follow-up routes defects, decisions, evidence gaps, and residual work to the correct next action.
-- Direct phase skills and the user-selected RPI Agent are different entry surfaces.
-- The current overview supports `/rpi` coordination. Do not repeat older claims that it was universally retired.
-- A new chat or `/clear` can improve clarity. It does not require restarting the lifecycle or repeating adequate research.
+- The current public entry is `/rpi`, with phase selectors `plan`, `implement`, `review`, `research`, and `full`; the standalone Plan command stops at approval.
+- `/rpi phase=full mode=manual` coordinates the workflow and opens the RPI Workflow canvas when supported. Review uses fresh context by default.
+- Files carry durable context. Recommend `/clear` between standalone phases in the same chat; pass the relevant artifact paths. The coordinated workflow can manage context itself, so manual resets are not required there. Do not repeat adequate research.
 - The demo intentionally shows the full process. Do not imply every task must run every phase.
 
-Use current `rpi-*` skills instead of the old `task-*` prompt-command walkthrough. Verify exact names, paths, and host behavior again during demo preparation.
+Use current `/rpi phase=...` syntax rather than old phase-command walkthroughs. Verify exact names, paths, and host behavior again during demo preparation.
+
+The [GitHub Copilot app canvas guide](https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-canvas-extensions) defines a canvas as a shared interactive surface in the right side panel. The [HVE-Core canvas catalog](https://microsoft.github.io/hve-core/docs/plugins/hve-core/#canvases) lists RPI Workflow, Code Review, and Session Log.
+
+The [RPI canvas guide](https://microsoft.github.io/hve-core/docs/rpi/rpi-workflow-canvas/) documents how to read plans, inspect checks, and send decisions to the session. Slide 19 explains the panel. The demo can show it when the host supports it.
+
+The [Code Review canvas guide](https://microsoft.github.io/hve-core/docs/agents/code-review/canvas/) and [Session Log source](https://github.com/microsoft/hve-core/blob/main/plugins/base/extensions/session-log/README.md) distinguish review feedback and recorded session inspection. The canvas never edits RPI's tracking files; the session does.
 
 ## Specialist and maintenance boundaries
 
-Security and RAI planners develop scope, risks, controls, and owned follow-up. Their reviewers support `audit`, `diff`, and `plan` modes. Select the named agent rather than inventing a slash command. Plan risks are not verified current-code vulnerabilities. Keep excluded, failed, skipped, and blocked assessments visible.
+Slide 21 shows a prompt for each of these skills:
+
+- [Security](https://github.com/microsoft/hve-core/blob/main/plugins/trust-and-safety/skills/security/SKILL.md)
+- [Backlog](https://github.com/microsoft/hve-core/blob/main/plugins/delivery/skills/backlog/SKILL.md)
+- [UX Design](https://github.com/microsoft/hve-core/blob/main/plugins/planning/skills/ux-design/SKILL.md)
+- [Accessibility](https://github.com/microsoft/hve-core/blob/main/plugins/trust-and-safety/skills/accessibility/SKILL.md)
+- [Responsible AI](https://github.com/microsoft/hve-core/blob/main/plugins/trust-and-safety/skills/responsible-ai/SKILL.md)
+
+The skills can route work to specialist agents. A security plan identifies risks and controls. It does not establish that a vulnerability exists. Report excluded, failed, skipped, and blocked checks.
 
 Product RAI work depends on whether the product is an AI system or option. Using an AI coding assistant does not settle that question. Human acceptance and required independent assurance remain with qualified people.
 

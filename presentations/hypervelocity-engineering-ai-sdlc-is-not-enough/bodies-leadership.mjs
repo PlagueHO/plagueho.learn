@@ -588,7 +588,7 @@ export const leadershipBodies = {
     aria-label="HVE-Core is open source and maintained by Microsoft. Scan the codes for the GitHub repository and the documentation site. Use what helps, drop the rest, and keep your own workflows.">
     <div class="wr-qrs">${openTargets.map(openQrCard).join('')}</div>
     <ul class="wr-facts">${openFacts.map(openFact).join('')}</ul>
-  </figure>` + routes(['<a href="#/deep-dive">Diving deeper into HVE-Core →</a>', '<button type="button" data-action="pause">Pause for questions</button>']),
+  </figure>` + routes(['<a href="#/deep-dive">HVE-Core: A practical starter guide →</a>', '<button type="button" data-action="pause">Pause for questions</button>']),
 
   'team-pass': `<figure class="close-scene"
     aria-label="Explore HVE-Core through the official documentation, then use your role guide. Apply HVE together with one team on one real outcome, guided by the four numbered pillars. A live demo follows.">
@@ -605,5 +605,5 @@ export const leadershipBodies = {
       </div>
     </div></div>
   </figure>` + takeaway('Start with one team and one real outcome.')
-    + routes(['<a href="#/demo-install">Demos →</a>', '<button type="button" data-action="pause">Pause for questions</button>']),
+    + routes(['<a href="#/apex-decision">Putting it all together →</a>', '<button type="button" data-action="pause">Pause for questions</button>']),
 };

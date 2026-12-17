@@ -26,7 +26,7 @@ if (initialTheme) document.documentElement.dataset.theme = initialTheme;
 else {
   const notice = document.querySelector('#startup-error');
   notice.hidden = false;
-  notice.textContent = 'Unknown theme. Use ?theme=flowing-blend or ?theme=flowing-dark to recover.';
+  notice.textContent = 'Unknown theme. Use ?theme=flowing-blend, ?theme=flowing-dark, or ?theme=github-octocat to recover.';
 }
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -16,7 +16,7 @@ import {
 import { mergedSlideHash } from './cadence.mjs';
 import { slides, renderSlides } from './deck.mjs';
 
-test('one shared toolbar contains all tools, two themes, and valid section routes', () => {
+test('one shared toolbar contains all tools, three themes, and valid section routes', () => {
   const markup = presenterMarkup();
   for (const id of [
     'sections', 'previous', 'next', 'overview', 'notes', 'pause', 'zoom',
@@ -26,7 +26,8 @@ test('one shared toolbar contains all tools, two themes, and valid section route
     assert.match(markup, new RegExp(`data-player="${id}" aria-label="[^"]+" title="[^"]+"`));
   }
   const themes = markup.match(/<select aria-label="Presentation theme">([\s\S]*?)<\/select>/)[1];
-  assert.equal((themes.match(/<option /g) ?? []).length, 2);
+  assert.equal((themes.match(/<option /g) ?? []).length, 3);
+  assert.match(themes, /<option value="github-octocat">GitHub Octocat<\/option>/);
   assert.equal((markup.match(/role="group"/g) ?? []).length, 7);
   assert.match(markup, /<a href="#\/appendix">Appendix<\/a>/);
   for (const [, id] of markup.matchAll(/href="#\/([^"]+)"/g)) assert.ok(slides.some(slide => slide.id === id));
@@ -246,7 +247,7 @@ test('navigation boundaries include phases on the first and last slide', () => {
 test('theme URLs keep subpaths, query parameters, legacy links, and native phase hashes', () => {
   const href = 'https://example.test/talks/hve/?print-pdf&other=value#/handoffs/1';
   assert.equal(themeFromUrl(href), 'flowing-blend');
-  for (const theme of ['flowing-blend', 'flowing-dark']) {
+  for (const theme of ['flowing-blend', 'flowing-dark', 'github-octocat']) {
     const route = themeUrl(href, theme);
     const url = new URL(route, 'https://example.test');
     assert.equal(url.pathname, '/talks/hve/');
@@ -265,8 +266,8 @@ test('theme URLs keep subpaths, query parameters, legacy links, and native phase
     'https://example.test');
   assert.equal(mergedSlideHash(legacy.hash), '#/handoffs/1');
   for (const [hash, target] of [
-    ['#/cost', '#/practitioner-workflow'], ['#/outcome-measures', '#/practitioner-workflow'],
-    ['#/adoption-commitments', '#/customize'],
+    ['#/cost', '#/recap'], ['#/outcome-measures', '#/recap'],
+    ['#/adoption-commitments', '#/review'],
   ]) {
     const url = new URL(themeUrl(`https://example.test/talks/hve/?print-pdf${hash}`, 'flowing-dark'),
       'https://example.test');
@@ -335,12 +336,38 @@ test('dark theme text and control pairs have readable contrast', async () => {
   assert.match(css, /:root\[data-theme="flowing-dark"\] body \{ background: var\(--paper\); color: var\(--ink\); \}/);
 });
 
-test('the built shell ships player assets and both themes without remote dependencies', async () => {
+test('GitHub Octocat uses Primer-style contrast and a distinct original branch treatment', async () => {
+  const css = await readFile(new URL('./github-octocat.css', import.meta.url), 'utf8');
+  const palette = Object.fromEntries([...css.matchAll(/--([\w-]+): (#[\da-f]{6});/g)]
+    .map(([, name, value]) => [name, value]));
+  const luminance = hex => hex.slice(1).match(/../g).map(value => {
+    const channel = parseInt(value, 16) / 255;
+    return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
+  }).reduce((sum, channel, index) => sum + channel * [.2126, .7152, .0722][index], 0);
+  for (const [foreground, background] of [
+    ['ink', 'paper'], ['muted', 'paper'], ['purple', 'paper'], ['warm-ink', 'warm-tint'],
+    ['ink', 'control-surface'], ['muted', 'control-surface'], ['purple', 'control-surface'],
+    ['pressed-ink', 'purple'], ['purple', 'purple-tint'], ['github-blue', 'paper'],
+    ['github-green', 'paper'], ['warm-ink', 'paper'],
+  ]) {
+    const light = luminance(palette[foreground]);
+    const dark = luminance(palette[background]);
+    assert.ok((Math.max(light, dark) + .05) / (Math.min(light, dark) + .05) >= 4.5,
+      `${foreground} on ${background}`);
+  }
+  assert.match(css, /:root\[data-theme="github-octocat"\] body \{ background: var\(--paper\); color: var\(--ink\); \}/);
+  assert.match(css, /\.slide-wave > g:not\(\.octocat-branches\) \{ display: none; \}/);
+  assert.match(css, /\.slide-wave \.octocat-branches \{ display: inline; \}/);
+  assert.match(renderSlides(), /<g class="octocat-branches"[^>]*>[\s\S]*?stroke="#58a6ff"[\s\S]*?stroke="#bc8cff"[\s\S]*?stroke="#f778ba"/);
+});
+
+test('the built shell ships player assets and all themes without remote dependencies', async () => {
   const shell = await readFile(new URL('./dist/index.html', import.meta.url), 'utf8');
-  for (const asset of ['presenter-controls.css', 'flowing-dark.css']) assert.ok(shell.includes(`href="./${asset}"`));
+  for (const asset of ['presenter-controls.css', 'flowing-dark.css', 'github-octocat.css']) assert.ok(shell.includes(`href="./${asset}"`));
   const runtime = await readFile(new URL('./dist/presentation.mjs', import.meta.url), 'utf8');
   assert.match(runtime, /keyboardCondition: keyboardAllowed/);
-  for (const asset of ['presenter-controls.mjs', 'presenter-controls.css', 'flowing-dark.css']) {
+  assert.ok(shell.indexOf('flowing-dark.css') < shell.indexOf('github-octocat.css'));
+  for (const asset of ['presenter-controls.mjs', 'presenter-controls.css', 'flowing-dark.css', 'github-octocat.css']) {
     const source = await readFile(new URL(`./${asset}`, import.meta.url), 'utf8');
     assert.equal(await readFile(new URL(`./dist/${asset}`, import.meta.url), 'utf8'), source);
     assert.doesNotMatch(source, /(?:import .*from|@import|url\()['"]?https?:/);

@@ -5,8 +5,8 @@
  */
 export const PART_NAMES = {
   leadership: 'Introduction to HVE',
-  'deep-dive': 'Diving deeper into HVE-Core',
-  demos: 'Demos',
+  'deep-dive': 'HVE-Core: A practical starter guide',
+  demos: 'Putting it all together',
 };
 
 const NOTE_FONTS = {
@@ -264,6 +264,14 @@ export function setupSpeakerTiming(deck, view = window) {
     }
   }
 
+  function syncTheme() {
+    const root = popup?.document.documentElement;
+    if (!root) return;
+    const theme = view.document?.documentElement?.dataset.theme
+      ?? new URL(view.location.href).searchParams.get('theme') ?? 'flowing-blend';
+    if (root.dataset.theme !== theme) root.dataset.theme = theme;
+  }
+
   function render() {
     const slide = deck.getCurrentSlide();
     if (slide !== currentSlide) {
@@ -271,6 +279,7 @@ export function setupSpeakerTiming(deck, view = window) {
       entered = timer.elapsed();
     }
     if (!panel || popup.closed || failed) return;
+    syncTheme();
     try {
       const index = deck.getSlides().indexOf(currentSlide);
       const state = timingStatus(schedule, index, timer.elapsed());
@@ -394,6 +403,7 @@ export function setupSpeakerTiming(deck, view = window) {
     stylesheet.rel = 'stylesheet';
     stylesheet.href = new URL('./speaker-timing.css', view.location.href).href;
     candidate.document.head.append(stylesheet);
+    syncTheme();
     panel.addEventListener('click', event => {
       const action = event.target.closest('button[data-timer]')?.dataset.timer;
       if (!action) return;

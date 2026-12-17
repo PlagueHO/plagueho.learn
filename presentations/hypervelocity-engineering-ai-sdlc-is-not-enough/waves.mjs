@@ -57,6 +57,17 @@ export function waveBackground(preset, instanceId = preset) {
       `<path d="M-120 ${485 + i * 12}C210 ${280 + i * 12} 60 ${845 + i * 8} 670 ${676 + i * 8}S1170 ${440 + i * 9} 1410 ${580 + i * 11}"/>`
       + `<path d="M${750 + i * 14} -80C${580 + i * 12} 120 1350 ${-80 + i * 12} 1190 ${210 + i * 10}"/>`).join('')}
   </g>`;
+  const branches = `<g class="octocat-branches" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 2H450" stroke="#58a6ff" stroke-width="4"/>
+    <path d="M450 2H850" stroke="#bc8cff" stroke-width="4"/>
+    <path d="M850 2H1280" stroke="#f778ba" stroke-width="4"/>
+    <path d="M-8 700H64q28 0 28-28v-18" stroke="#58a6ff"/>
+    <path d="M92 654v-12q0-22 22-22h64" stroke="#bc8cff"/>
+    <path d="M92 672q0 28 28 28h116" stroke="#f778ba"/>
+    <circle cx="92" cy="654" r="7" fill="#0d1117" stroke="#58a6ff"/>
+    <circle cx="178" cy="620" r="7" fill="#0d1117" stroke="#bc8cff"/>
+    <circle cx="236" cy="700" r="7" fill="#0d1117" stroke="#f778ba"/>
+  </g>`;
   return `<svg class="slide-wave" data-wave="${preset}" data-style="flowing-blend" viewBox="0 0 1280 720"
-    preserveAspectRatio="none" aria-hidden="true">${defs}${haze}${bands}${lines}</svg>`;
+    preserveAspectRatio="none" aria-hidden="true">${defs}${haze}${bands}${lines}${branches}</svg>`;
 }

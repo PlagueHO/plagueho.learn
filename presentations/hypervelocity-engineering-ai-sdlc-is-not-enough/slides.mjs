@@ -7,7 +7,8 @@ import { slideMeta } from './slide-meta.mjs';
 import { leadershipBodies } from './bodies-leadership.mjs';
 import { coreBodies } from './bodies-core.mjs';
 
-const bodies = { ...leadershipBodies, ...coreBodies };
+const bodies = Object.fromEntries(Object.entries({ ...leadershipBodies, ...coreBodies })
+  .filter(([id]) => !['team-pass', 'handoff-contract', 'practitioner-workflow', 'customize', 'maintain-toolkit'].includes(id)));
 
 export const slides = slideMeta.map(meta => {
   const body = bodies[meta.id];
