@@ -22,60 +22,60 @@
   --shadow: 0 6px 18px rgba(0, 0, 0, .22);
 }
 :root[data-theme="flowing-dark"] body { background: var(--paper); color: var(--ink); }
-:root[data-theme="flowing-dark"] .slide-wave { opacity: .35; }
-:root[data-theme="flowing-dark"] :is(.hdr-bar, .kicker-bar) u { background: var(--rule); }
-:root[data-theme="flowing-dark"] :is(.hdr-bar, .kicker-bar) u.on { background: var(--purple); }
-:root[data-theme="flowing-dark"] .cover-brand { color: var(--muted); }
-:root[data-theme="flowing-dark"] .skip-link { background: var(--control-surface); }
-:root[data-theme="flowing-dark"] .reveal :where(
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .slide-wave { opacity: .35; }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) :is(.hdr-bar, .kicker-bar) u { background: var(--rule); }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) :is(.hdr-bar, .kicker-bar) u.on { background: var(--purple); }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .cover-brand { color: var(--muted); }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .skip-link { background: var(--control-surface); }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .reveal :where(
   .node, .chip, .ret > span, .cell.work, .rule-output, .rule-tag, .sw-work,
   .panel, .panel .status.open, .gap-link b, .loop .step, .record,
   .routes a, .routes button, .command, .quote, .clear-hop code
 ) { background: var(--control-surface); }
-:root[data-theme="flowing-dark"] :is(.notes-panel, .notes-panel button) {
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) :is(.notes-panel, .notes-panel button) {
   background: var(--control-surface);
 }
-:root[data-theme="flowing-dark"] .reveal :is(.node.warm, .panel.warm) {
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .reveal :is(.node.warm, .panel.warm) {
   background: var(--warm-tint); border-color: var(--warm);
 }
-:root[data-theme="flowing-dark"] .reveal :is(.node.ghost, .boundary, .support) {
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .reveal :is(.node.ghost, .boundary, .support) {
   background: var(--purple-tint);
 }
-:root[data-theme="flowing-dark"] .reveal .cell.fast { background: var(--purple-tint); }
-:root[data-theme="flowing-dark"] .reveal :is(.cell.wait, .sw-wait) {
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .reveal .cell.fast { background: var(--purple-tint); }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .reveal :is(.cell.wait, .sw-wait) {
   background: repeating-linear-gradient(135deg, var(--warm-tint) 0 8px, #503527 8px 16px);
   border-color: var(--warm);
 }
-:root[data-theme="flowing-dark"] .reveal :is(
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .reveal :is(
   .node.purple, .band.purple, .cell.impl, .cell.key, .num, .loop .crew,
   .learning-centre, .orb, .stop b, .routes a:first-child
 ) { background: var(--solid-purple); color: #ffffff; }
-:root[data-theme="flowing-dark"] .reveal .node.purple .chip { background: #ffffff24; }
-:root[data-theme="flowing-dark"] #design-example .value-sheet { background: var(--control-surface); }
-:root[data-theme="flowing-dark"] #design-example .value-sheet::after {
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .reveal .node.purple .chip { background: #ffffff24; }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) #design-example .value-sheet { background: var(--control-surface); }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) #design-example .value-sheet::after {
   background: linear-gradient(45deg, var(--purple-tint) 48%, var(--paper) 50%);
 }
-:root[data-theme="flowing-dark"] #design-example .value-request {
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) #design-example .value-request {
   background: linear-gradient(transparent 78%, #573721 78%, #573721 94%, transparent 94%);
 }
 
 /* These per-card variables override the light palette defined on slide-specific classes. */
-:root[data-theme="flowing-dark"] .tone-purple {
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .tone-purple {
   --cap-ink: #c6a2f5 !important; --cap-tint: #312342 !important; --cap-edge: #806294 !important;
 }
-:root[data-theme="flowing-dark"] .tone-teal {
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .tone-teal {
   --cap-ink: #83d6be !important; --cap-tint: #19392f !important; --cap-edge: #548b7a !important;
 }
-:root[data-theme="flowing-dark"] .tone-warm {
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .tone-warm {
   --cap-ink: #ffb47e !important; --cap-tint: #39271e !important; --cap-edge: #ac7652 !important;
 }
-:root[data-theme="flowing-dark"] .tone-gold {
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .tone-gold {
   --cap-ink: #ebc575 !important; --cap-tint: #3a301b !important; --cap-edge: #a88a4e !important;
 }
-:root[data-theme="flowing-dark"] .tone-slate {
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .tone-slate {
   --cap-ink: #c4b8db !important; --cap-tint: #302939 !important; --cap-edge: #887a99 !important;
 }
-:root[data-theme="flowing-dark"] :is(
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) :is(
   #accelerators .accelerator-asset-art, #accelerators .accelerator-book,
   #accelerators .accelerator-capability-icon, #accelerator-example .reuse-pin,
   #lifecycle-ai .tooling-badge, #lifecycle-example .context-start,
@@ -84,21 +84,21 @@
   #team-support .team-card, #team-support .team-badge:not(.team-solid), #team-support .team-hub,
   #hve-core-open .wr-qr, #hve-core-open .wr-fact, #team-pass .close-pass, #team-pass .close-badge
 ) { background: var(--control-surface); }
-:root[data-theme="flowing-dark"] #accelerators .accelerator-library { background: var(--purple-tint); }
-:root[data-theme="flowing-dark"] #accelerators .accelerator-team p { color: #83d6be; }
-:root[data-theme="flowing-dark"] #accelerator-example .reuse-ribbon { stroke: var(--purple-tint); }
-:root[data-theme="flowing-dark"] #lifecycle-ai .tooling-ribbon {
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) #accelerators .accelerator-library { background: var(--purple-tint); }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) #accelerators .accelerator-team p { color: #83d6be; }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) #accelerator-example .reuse-ribbon { stroke: var(--purple-tint); }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) #lifecycle-ai .tooling-ribbon {
   background: linear-gradient(90deg, var(--purple-tint), #19392f 52%, var(--warm-tint));
 }
-:root[data-theme="flowing-dark"] #lifecycle-ai .tooling-mark-note { color: #83d6be; stroke: #83d6be; }
-:root[data-theme="flowing-dark"] #lifecycle-example .context-core.tone-teal { stroke: #83d6be; }
-:root[data-theme="flowing-dark"] #lifecycle-example .context-guess { color: var(--warm-ink); }
-:root[data-theme="flowing-dark"] #lifecycle-example .context-ribbon.tone-warm { stroke: var(--warm-tint); }
-:root[data-theme="flowing-dark"] #lifecycle-example .context-ribbon.tone-teal { stroke: #19392f; }
-:root[data-theme="flowing-dark"] :is(
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) #lifecycle-ai .tooling-mark-note { color: #83d6be; stroke: #83d6be; }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) #lifecycle-example .context-core.tone-teal { stroke: #83d6be; }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) #lifecycle-example .context-guess { color: var(--warm-ink); }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) #lifecycle-example .context-ribbon.tone-warm { stroke: var(--warm-tint); }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) #lifecycle-example .context-ribbon.tone-teal { stroke: #19392f; }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) :is(
   #team-support .team-hub-icon .ico, #team-support .team-hub strong, #outcome-measures .outcome-act strong
 ) { color: var(--purple); }
-:root[data-theme="flowing-dark"] :is(
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) :is(
   #framework-toolkit .framework-chip, #framework-toolkit .framework-chip .ico,
   #framework-toolkit .framework-flag, #team-support .team-chip, #team-support .team-chip .ico,
   #team-support .team-solid, #adoption-commitments .adoption-tick,
@@ -107,9 +107,41 @@
   #outcome-measures .outcome-chip .ico, #hve-core-open .st-chip, #hve-core-open .st-chip .ico,
   #team-pass .close-chip, #team-pass .close-chip .ico
 ) { color: var(--pressed-ink); }
-:root[data-theme="flowing-dark"] #team-pass .close-band .close-chip { color: #ffffff; }
-:root[data-theme="flowing-dark"] #team-pass .close-band .close-chip .ico { color: #ffffff; }
-:root[data-theme="flowing-dark"] #outcome-measures .outcome-act .outcome-chip { background: #c4b8db; }
-:root[data-theme="flowing-dark"] #team-pass .close-stub { background: var(--purple-tint); }
-:root[data-theme="flowing-dark"] .reveal .pause-overlay { background: var(--paper); }
-:root[data-theme="flowing-dark"] .reveal .pause-overlay .resume-button { color: var(--ink); }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) #team-pass .close-band .close-chip { color: #ffffff; }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) #team-pass .close-band .close-chip .ico { color: #ffffff; }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) #outcome-measures .outcome-act .outcome-chip { background: #c4b8db; }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) #team-pass .close-stub { background: var(--purple-tint); }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) :is(
+  .guide-area, .specialist-frame, .demo-scenario-card, .demo-prompt-shell,
+  .guide-pill-link, .guide-links a, .guide-links button,
+  .rpi-visual .rpi-chain .node.rpi, .rpi-visual .rpi-chain .clear-hop code
+) { background: var(--control-surface); }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .guide-links .guide-link-primary {
+  background: var(--solid-purple); border-color: var(--solid-purple); color: #ffffff;
+}
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .guide-quote-stage {
+  background: linear-gradient(135deg, var(--control-surface) 55%, var(--warm-tint));
+}
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .guide-terminal {
+  background: #0f0c18; border-color: var(--rule);
+}
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) :is(
+  .guide-chip, .guide-chip .ico, .demo-route-strip b, .demo-checkpoints li::before
+) { color: var(--pressed-ink); }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .specialist-prompts tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, .03);
+}
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .rpi-visual .rpi-chain > .node.rpi:nth-child(1) {
+  --cap-ink: #c4b8db; --cap-tint: #302939; --cap-edge: #887a99;
+}
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .rpi-visual .rpi-chain > .node.rpi:nth-child(3) {
+  --cap-ink: #c6a2f5; --cap-tint: #312342; --cap-edge: #806294;
+}
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .rpi-visual .rpi-chain > .node.rpi:nth-child(5) {
+  --cap-ink: #83d6be; --cap-tint: #19392f; --cap-edge: #548b7a;
+}
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .rpi-visual .rpi-chain > .node.rpi:nth-child(7) {
+  --cap-ink: #ffb47e; --cap-tint: #39271e; --cap-edge: #ac7652;
+}
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .reveal .pause-overlay { background: var(--paper); }
+:root:is([data-theme="flowing-dark"], [data-theme="github-octocat"]) .reveal .pause-overlay .resume-button { color: var(--ink); }

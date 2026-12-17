@@ -367,6 +367,33 @@ body[data-speaker-layout="default"] .hve-preview-divider {
   width: 4px;
 }
 
+:root[data-theme="github-octocat"] { color-scheme: dark; }
+:root[data-theme="github-octocat"] .hve-speaker-timing,
+:root[data-theme="github-octocat"] body[data-speaker-layout] .hve-speaker-notes,
+:root[data-theme="github-octocat"] .hve-notes-header {
+  color: #f0f6fc; background: #0d1117; border-color: #30363d;
+}
+:root[data-theme="github-octocat"] .hve-speaker-timing { background: #161b22; }
+:root[data-theme="github-octocat"] :is(.hve-timing-label, .hve-slide-position, .hve-slide-allocation) { color: #9198a1; }
+:root[data-theme="github-octocat"] :is(.hve-slide-allocation strong, .hve-slide-remaining, .hve-notes-header button, .hve-notes-header select) { color: #58a6ff; }
+:root[data-theme="github-octocat"] .hve-speaker-timing button { color: #bc8cff; background: #161b22; border-color: #6e7681; }
+:root[data-theme="github-octocat"] .hve-speaker-timing button:focus-visible,
+:root[data-theme="github-octocat"] .hve-notes-header :is(button, select):focus-visible,
+:root[data-theme="github-octocat"] .hve-total-track:focus-visible { outline-color: #58a6ff; }
+:root[data-theme="github-octocat"] .hve-total-track progress::-webkit-progress-bar { background: #30363d; }
+:root[data-theme="github-octocat"] .hve-total-track progress::-webkit-progress-value { background: #bc8cff; }
+:root[data-theme="github-octocat"] .hve-total-track progress::-moz-progress-bar { background: #bc8cff; }
+:root[data-theme="github-octocat"] .hve-part-marker { background: #9198a1; }
+:root[data-theme="github-octocat"] .hve-speaker-timing[data-pace="behind"] .hve-pace,
+:root[data-theme="github-octocat"] .hve-notes-header[data-urgent="true"] .hve-slide-remaining { color: #ff9ecb; }
+:root[data-theme="github-octocat"] .hve-notes-header[data-urgent="true"][data-paused="false"] .hve-slide-remaining { animation-name: hve-github-countdown-pulse; }
+@keyframes hve-github-countdown-pulse { 50% { color: #f778ba; } }
+:root[data-theme="github-octocat"] .hve-speaker-timing[data-pace="ahead"] .hve-pace { color: #58a6ff; }
+:root[data-theme="github-octocat"] .hve-speaker-timing[data-pace="on-time"] .hve-pace { color: #3fb950; }
+:root[data-theme="github-octocat"] .hve-slide-cue { color: #e3b341; }
+:root[data-theme="github-octocat"] .hve-preview-divider::after { background: #30363d; }
+:root[data-theme="github-octocat"] .hve-preview-divider:is(:hover, :focus-visible)::after { background: #58a6ff; }
+
 .hve-preview-divider:focus-visible {
   outline: 2px solid #6b3ca1;
   outline-offset: -2px;

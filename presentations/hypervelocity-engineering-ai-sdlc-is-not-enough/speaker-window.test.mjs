@@ -22,7 +22,7 @@ const elements = slides.map(slide => ({
 }));
 const indexOf = id => slides.findIndex(slide => slide.id === id);
 const practitioner = indexOf('deep-dive');
-const demo = indexOf('demo-install');
+const demo = indexOf('apex-decision');
 
 test('only the native Upcoming receiver hides presentation controls', () => {
   const preview = (search, role) => ({
@@ -112,10 +112,10 @@ test('the Default preview divider supports dragging, keyboard limits, and one in
   assert.equal(properties.get('--hve-current-width'), '50%');
 });
 
-test('the schedule starts the practitioner guide at 18 minutes and the demo at 48', () => {
+test('the schedule starts the practitioner guide at 18 minutes and the demo at 28', () => {
   const schedule = createSchedule(elements);
-  assert.equal(schedule.total, 4680);
-  assert.deepEqual(schedule.parts.map(({ start, duration }) => [start, duration]), [[0, 1080], [1080, 1800], [2880, 1800]]);
+  assert.equal(schedule.total, 2880);
+  assert.deepEqual(schedule.parts.map(({ start, duration }) => [start, duration]), [[0, 1080], [1080, 600], [1680, 1200]]);
   let start = 0;
   for (const [index, entry] of schedule.entries.entries()) {
     assert.equal(entry.start, start);
@@ -123,8 +123,8 @@ test('the schedule starts the practitioner guide at 18 minutes and the demo at 4
     assert.equal(entry.end, start += entry.duration);
   }
   assert.equal(schedule.entries[practitioner].start, 1080);
-  assert.equal(schedule.entries[demo].start, 2880);
-  assert.equal(schedule.entries[indexOf('recap')].end, 4680);
+  assert.equal(schedule.entries[demo].start, 1680);
+  assert.equal(schedule.entries[indexOf('recap')].end, 2880);
   assert.equal((renderSlides().match(/data-timing="/g) ?? []).length, indexOf('appendix'));
 });
 
@@ -179,13 +179,13 @@ test('progress uses time, clamps at the boundaries, and reports total overrun', 
   assert.equal(timingStatus(schedule, 0, 0).totalProgress, 0);
   assert.equal(timingStatus(schedule, practitioner, 1080).partProgress, 0);
   assert.equal(timingStatus(schedule, 0, 1080).partProgress, 100);
-  assert.equal(timingStatus(schedule, practitioner, 2340).totalProgress, 50);
-  assert.equal(timingStatus(schedule, practitioner, 1980).partProgress, 50);
-  assert.equal(timingStatus(schedule, demo, 2880).partProgress, 0);
+  assert.equal(timingStatus(schedule, practitioner, 1440).totalProgress, 50);
+  assert.equal(timingStatus(schedule, practitioner, 1380).partProgress, 50);
+  assert.equal(timingStatus(schedule, demo, 1680).partProgress, 0);
   assert.equal(timingStatus(schedule, demo, 0).partProgress, 0);
-  assert.equal(timingStatus(schedule, indexOf('recap'), 4680).totalProgress, 100);
-  assert.equal(timingStatus(schedule, indexOf('recap'), 4745).totalProgress, 100);
-  assert.equal(timingStatus(schedule, indexOf('recap'), 4745).overrun, 65);
+  assert.equal(timingStatus(schedule, indexOf('recap'), 2880).totalProgress, 100);
+  assert.equal(timingStatus(schedule, indexOf('recap'), 2945).totalProgress, 100);
+  assert.equal(timingStatus(schedule, indexOf('recap'), 2945).overrun, 65);
   assert.throws(() => timingStatus(schedule, slides.length, 0), /outside the timing plan/);
   assert.throws(() => timingStatus(schedule, 0, -1), /non-negative/);
 });
@@ -201,7 +201,7 @@ test('pace uses the slide window with inclusive 30-second allowance boundaries',
   assert.equal(timingStatus(schedule, chapterTwo, end + 30).pace, 'On time');
   assert.equal(timingStatus(schedule, chapterTwo, end + 30.01).pace, 'Behind / Speed up');
   assert.equal(timingStatus(schedule, 0, 1800).pace, 'Behind / Speed up');
-  assert.equal(timingStatus(schedule, demo, 1800).pace, 'Ahead / Slow down');
+  assert.equal(timingStatus(schedule, demo, 1500).pace, 'Ahead / Slow down');
 });
 
 test('click cues are escaped text at exactly the seven required advance points', () => {
@@ -302,6 +302,7 @@ function popupFixture(setup = setupSpeakerTiming) {
     let divider = null;
     const head = [];
     const document = {
+      documentElement: { dataset: {} },
       createElement: tag => { const node = createElement(tag); node.ownerDocument = document; return node; },
       querySelector: selector => ({
         '.speaker-controls-time': native, '.speaker-controls-notes': notes, '.hve-preview-divider': divider,
@@ -329,6 +330,20 @@ function popupFixture(setup = setupSpeakerTiming) {
     change: index => { current = elements[index]; listeners.slidechanged(); },
   };
 }
+
+test('the speaker popup follows GitHub Octocat without changing the other theme styles', () => {
+  const fixture = popupFixture();
+  const popup = fixture.popup();
+  fixture.view.document = { documentElement: { dataset: { theme: 'github-octocat' } } };
+  fixture.connect(popup);
+  assert.equal(popup.document.documentElement.dataset.theme, 'github-octocat');
+  fixture.view.document.documentElement.dataset.theme = 'flowing-blend';
+  fixture.advance(250);
+  assert.equal(popup.document.documentElement.dataset.theme, 'flowing-blend');
+  fixture.view.document.documentElement.dataset.theme = 'github-octocat';
+  fixture.advance(250);
+  assert.equal(popup.document.documentElement.dataset.theme, 'github-octocat');
+});
 
 test('periodic timing values stay readable without live announcements or unchanged text writes', t => {
   t.mock.timers.enable({ apis: ['Date'], now: new Date(2026, 10, 9, 12, 0).getTime() });
@@ -365,7 +380,7 @@ test('periodic timing values stay readable without live announcements or unchang
   fixture.advance(54000);
   assert.equal(node('elapsed').textContent, '0:55');
   assert.equal(node('part-percent').textContent, '5.1%');
-  assert.equal(node('total-duration').textContent, '1:18:00');
+  assert.equal(node('total-duration').textContent, '48:00');
   assert.equal(node('part-percent').textWrites, 3);
   assert.equal(node('total-duration').textWrites, 1);
   assert.notEqual(node('clock').textContent, clock);
@@ -403,8 +418,8 @@ test('speaker popup controls share one timer across jumps, pause, closure, and r
   assert.match(value('status'), /Paused/);
   fixture.change(practitioner);
   assert.equal(value('start'), '18:00');
-  assert.equal(value('part'), 'Diving deeper into HVE-Core (30:00)');
-  assert.equal(value('total-duration'), '1:18:00');
+  assert.equal(value('part'), 'HVE-Core: A practical starter guide (10:00)');
+  assert.equal(value('total-duration'), '48:00');
   fixture.change(0);
   assert.equal(value('start'), '0:00');
   fixture.click(first, 'toggle');
@@ -570,7 +585,7 @@ test('notes header follows slide position and allocation without replacing nativ
   popup.noteValue.innerHTML = '<p>New native note content.</p>';
   popup.notes.classList.add('hidden');
   fixture.change(indexOf('recap'));
-  assert.equal(read('position'), `Slide 34 / ${slides.length}`);
+  assert.equal(read('position'), `Slide ${indexOf('recap') + 1} / ${slides.length}`);
   assert.equal(popup.header, header);
   assert.equal(popup.noteValue.markup, '<p>New native note content.</p>');
   assert.equal(popup.notes.classList.contains('hve-speaker-notes'), true);
@@ -588,7 +603,7 @@ test('appendix slides have no countdown or pace and keep the elapsed timer runni
   fixture.advance(5000);
   assert.equal(read('slide', 'countdown'), '1:55');
   fixture.change(indexOf('appendix'));
-  assert.equal(read('slide', 'position'), `Slide 35 / ${slides.length}`);
+  assert.equal(read('slide', 'position'), `Slide ${indexOf('appendix') + 1} / ${slides.length}`);
   assert.equal(read('time', 'part-number'), 'Appendix');
   assert.equal(read('time', 'pace'), 'Not scheduled');
   assert.equal(read('slide', 'duration'), 'Not scheduled');
@@ -598,7 +613,7 @@ test('appendix slides have no countdown or pace and keep the elapsed timer runni
   fixture.change(indexOf('team-support'));
   fixture.advance(8000);
   assert.equal(read('time', 'elapsed'), '0:13');
-  assert.equal(read('time', 'total-duration'), '1:18:00');
+  assert.equal(read('time', 'total-duration'), '48:00');
   assert.equal(remaining.hidden, true);
   fixture.change(indexOf('recap'));
   assert.equal(read('time', 'part-number'), 'Part 3/3');
@@ -709,7 +724,7 @@ test('slide visits restart only the countdown and preserve it across closure and
   const remaining = () => next.nodes.get('[data-slide="countdown"]').textContent;
   assert.equal(remaining(), formatTiming(slides[practitioner].minutes * 60 - 3));
   assert.equal(next.nodes.get('[data-time="elapsed"]').textContent, '0:10');
-  assert.equal(next.nodes.get('[data-time="total-duration"]').textContent, '1:18:00');
+  assert.equal(next.nodes.get('[data-time="total-duration"]').textContent, '48:00');
   assert.equal(next.nodes.get('[data-time="pace"]').textContent, 'Ahead');
   fixture.connect(next, 'heartbeat');
   fixture.advance(1000);

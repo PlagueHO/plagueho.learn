@@ -1,0 +1,90 @@
+/*
+ * GitHub Octocat: charcoal canvas, GitHub branch accents, and Primer-style controls.
+ * Parameters: data-theme="github-octocat" on the document root.
+ * Usage: load after flowing-dark.css. The source artwork and brand marks stay unchanged.
+ */
+:root[data-theme="github-octocat"] {
+  color-scheme: dark;
+  --paper: #0d1117;
+  --ink: #f0f6fc;
+  --muted: #9198a1;
+  --purple: #bc8cff;
+  --purple-tint: #271b3b;
+  --warm: #f778ba;
+  --warm-tint: #3b2031;
+  --warm-ink: #ff9ecb;
+  --rule: #30363d;
+  --edge: #6e7681;
+  --dash: #8b949e;
+  --control-surface: #161b22;
+  --pressed-ink: #0d1117;
+  --solid-purple: #6e40c9;
+  --github-blue: #58a6ff;
+  --github-green: #3fb950;
+  --shadow: 0 8px 24px rgba(1, 4, 9, .5);
+  --r-main-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --r-heading-font: var(--r-main-font);
+  --r-link-color: var(--github-blue);
+}
+:root[data-theme="github-octocat"] body { background: var(--paper); color: var(--ink); }
+:root[data-theme="github-octocat"] ::selection { color: var(--pressed-ink); background: var(--purple); }
+:root[data-theme="github-octocat"] a { color: var(--github-blue); }
+:root[data-theme="github-octocat"] a:hover { color: var(--warm-ink); }
+:root[data-theme="github-octocat"] .wordmark { color: var(--muted); }
+:root[data-theme="github-octocat"] .reveal code { color: var(--github-blue); font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; }
+:root[data-theme="github-octocat"] .slide-wave { opacity: 1; }
+:root[data-theme="github-octocat"] .slide-wave > g:not(.octocat-branches) { display: none; }
+:root[data-theme="github-octocat"] .slide-wave .octocat-branches { display: inline; }
+:root[data-theme="github-octocat"] .reveal .slides > section {
+  background: radial-gradient(ellipse at 94% 0%, #1d2335 0, transparent 37%), var(--paper);
+  box-shadow: inset 0 -1px 0 var(--rule);
+}
+:root[data-theme="github-octocat"] .reveal :is(
+  .node, .guide-terminal, .guide-area, .guide-verify, .guide-note, .guide-note-stack,
+  .guide-quote-stage, .guide-timing-card, .specialist-frame, .demo-scenario-card,
+  .demo-window, .demo-prompt-shell, .demo-checkpoints li, .demo-gap-banner, .panel
+) {
+  border-radius: 10px;
+}
+:root[data-theme="github-octocat"] .demo-prompt-shell .guide-terminal.attached { border-radius: 0; }
+:root[data-theme="github-octocat"] .guide-terminal { background: #010409; border-color: var(--rule); }
+:root[data-theme="github-octocat"] .guide-terminal-bar { background: #161b22; border-bottom-color: var(--rule); }
+:root[data-theme="github-octocat"] .reveal .guide-command code { color: #e6edf3; }
+:root[data-theme="github-octocat"] .specialist-prompts code {
+  background: rgba(88, 166, 255, .14); color: var(--github-blue);
+}
+:root[data-theme="github-octocat"] .rpi-visual .rpi-chain > .node.rpi:nth-child(1) {
+  --cap-ink: #58a6ff; --cap-tint: #132b45; --cap-edge: #388bfd;
+}
+:root[data-theme="github-octocat"] .rpi-visual .rpi-chain > .node.rpi:nth-child(3) {
+  --cap-ink: #bc8cff; --cap-tint: #271b3b; --cap-edge: #8b63c9;
+}
+:root[data-theme="github-octocat"] .rpi-visual .rpi-chain > .node.rpi:nth-child(5) {
+  --cap-ink: #3fb950; --cap-tint: #132c1d; --cap-edge: #347d39;
+}
+:root[data-theme="github-octocat"] .rpi-visual .rpi-chain > .node.rpi:nth-child(7) {
+  --cap-ink: #ff9ecb; --cap-tint: #3b2031; --cap-edge: #b75487;
+}
+:root[data-theme="github-octocat"] .guide-pill-link,
+:root[data-theme="github-octocat"] .guide-links :is(a, button) { color: var(--github-blue); }
+:root[data-theme="github-octocat"] .guide-links .guide-link-primary { color: #ffffff; }
+:root[data-theme="github-octocat"] .presenter-toolbar { border-radius: 12px; box-shadow: var(--shadow); }
+:root[data-theme="github-octocat"] .presenter-toolbar button { border-radius: 6px; }
+:root[data-theme="github-octocat"] .presenter-toolbar button:focus-visible { outline-color: var(--github-blue); }
+:root[data-theme="github-octocat"] .presenter-theme select { color: var(--github-blue); }
+:root[data-theme="github-octocat"] .tone-purple { --cap-ink: #bc8cff !important; --cap-tint: #271b3b !important; --cap-edge: #8b63c9 !important; }
+:root[data-theme="github-octocat"] .tone-teal { --cap-ink: #3fb950 !important; --cap-tint: #132c1d !important; --cap-edge: #347d39 !important; }
+:root[data-theme="github-octocat"] .tone-warm { --cap-ink: #ff9ecb !important; --cap-tint: #3b2031 !important; --cap-edge: #b75487 !important; }
+:root[data-theme="github-octocat"] .tone-gold { --cap-ink: #e3b341 !important; --cap-tint: #3b2e10 !important; --cap-edge: #9e6a03 !important; }
+:root[data-theme="github-octocat"] .tone-slate { --cap-ink: #58a6ff !important; --cap-tint: #132b45 !important; --cap-edge: #388bfd !important; }
+:root[data-theme="github-octocat"] #accelerators .accelerator-team p,
+:root[data-theme="github-octocat"] #lifecycle-ai .tooling-mark-note { color: var(--github-green); stroke: var(--github-green); }
+:root[data-theme="github-octocat"] #lifecycle-ai .tooling-ribbon { background: linear-gradient(90deg, var(--purple-tint), #132c1d 52%, var(--warm-tint)); }
+:root[data-theme="github-octocat"] #lifecycle-example .context-core.tone-teal { stroke: var(--github-green); }
+:root[data-theme="github-octocat"] #lifecycle-example .context-ribbon.tone-teal { stroke: #132c1d; }
+:root[data-theme="github-octocat"] .reveal .cell.wait { background: repeating-linear-gradient(135deg, var(--warm-tint) 0 8px, #572b43 8px 16px); }
+:root[data-theme="github-octocat"] #design-example .value-request { background: linear-gradient(transparent 78%, #572b43 78%, #572b43 94%, transparent 94%); }
+:root[data-theme="github-octocat"] #outcome-measures .outcome-act .outcome-chip { background: var(--purple); }
+@media print {
+  :root[data-theme="github-octocat"] { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
